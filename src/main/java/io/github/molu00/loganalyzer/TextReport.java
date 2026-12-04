@@ -98,6 +98,7 @@ public class TextReport {
             }
             out.println("【知識庫】回覆使用單位（內部信件）：");
             out.println("  " + a.reply());
+            out.println("  （回覆中不寫錯誤碼；使用單位來信截圖已出現錯誤碼時，再對應說明）");
             if (a.needsEscalation()) {
                 out.println("【知識庫】無法排除時轉介：" + a.escalateTo());
             }
