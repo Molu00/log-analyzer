@@ -15,7 +15,7 @@ import java.util.Locale;
  *   - 錯誤碼完全相符：+10（錯誤碼是最明確的線索）
  *   - 關鍵字標籤相符：+5
  *   - 出現在症狀、原因、處理方式裡：+2
- *   - 出現在手機型號、電信商、驗證方式：+1
+ *   - 出現在裝置、手機型號、電信商、驗證方式：+1
  *
  * 比對時會忽略大小寫、空白和連字號，所以輸入「wifi」也找得到「Wi-Fi」。
  */
@@ -48,7 +48,7 @@ public class CaseSearch {
                 best = 5;
             } else if (containsAny(term, c.symptom(), c.cause(), c.handling())) {
                 best = 2;
-            } else if (containsAny(term, c.model(), c.carrier(), c.method(), c.id())) {
+            } else if (containsAny(term, c.model(), c.device(), c.carrier(), c.method(), c.id())) {
                 best = 1;
             }
             total += best;

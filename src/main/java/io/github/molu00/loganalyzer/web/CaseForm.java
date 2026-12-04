@@ -4,14 +4,16 @@ import io.github.molu00.loganalyzer.cases.CaseRecord;
 import java.time.LocalDate;
 import org.springframework.format.annotation.DateTimeFormat;
 
-/** 新增案件表單的欄位。 */
+/** 新增／編輯案件表單的欄位。 */
 public class CaseForm {
 
+    private String id;
     @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
     private LocalDate date;
     private String errorCode = "";
     private String method = "MOBILE_ID";
     private String carrier = "";
+    private String device = "手機";
     private String model = "";
     private String os = "";
     private String keywords = "";
@@ -22,10 +24,45 @@ public class CaseForm {
     private String escalatedTo = "-";
     private String status = "結案";
 
-    CaseRecord toDraft() {
-        return new CaseRecord(null, date, clean(errorCode), clean(method), clean(carrier), clean(model), clean(os),
+    /**
+     * 轉成案件紀錄。憑證類驗證不需要電信商與裝置資訊，一律存成「-」；
+     * 用電腦驗證時也不需要手機型號與系統版本。
+     */
+    CaseRecord toRecord() {
+        boolean mobile = CaseRecord.usesDevice(method);
+        boolean handset = mobile && !"電腦".equals(device);
+        return new CaseRecord(id, date, clean(errorCode), clean(method),
+                mobile ? clean(carrier) : "-",
+                mobile ? clean(device) : "-",
+                handset ? clean(model) : "-",
+                handset ? clean(os) : "-",
                 clean(keywords), clean(symptom), clean(cause), clean(handling), clean(reply), clean(escalatedTo),
                 clean(status));
+    }
+
+    /** 編輯時，把既有案件帶進表單；「-」顯示成空白。 */
+    static CaseForm from(CaseRecord c) {
+        CaseForm f = new CaseForm();
+        f.id = c.id();
+        f.date = c.date();
+        f.errorCode = blank(c.errorCode());
+        f.method = c.method();
+        f.carrier = blank(c.carrier());
+        f.device = c.device().equals("-") ? "手機" : c.device();
+        f.model = blank(c.model());
+        f.os = blank(c.os());
+        f.keywords = blank(c.keywords());
+        f.symptom = blank(c.symptom());
+        f.cause = blank(c.cause());
+        f.handling = blank(c.handling());
+        f.reply = blank(c.reply());
+        f.escalatedTo = c.escalatedTo();
+        f.status = c.status();
+        return f;
+    }
+
+    private static String blank(String s) {
+        return "-".equals(s) ? "" : s;
     }
 
     /** 空白欄位存成「-」，CSV 用 Excel 開啟時比較好看。 */
@@ -33,6 +70,10 @@ public class CaseForm {
         return s == null || s.isBlank() ? "-" : s.strip();
     }
 
+    public String getId() { return id; }
+    public void setId(String id) { this.id = id; }
+    public String getDevice() { return device; }
+    public void setDevice(String device) { this.device = device; }
     public LocalDate getDate() { return date; }
     public void setDate(LocalDate date) { this.date = date; }
     public String getErrorCode() { return errorCode; }

@@ -9,6 +9,10 @@ import java.util.List;
  *
  * 只記錄排查需要的資訊（症狀、原因、處理方式、回覆內容），不記錄任何個資。
  *
+ * 驗證裝置、手機型號、系統版本、電信商只有「門號認證」才有意義；
+ * 憑證類驗證（自然人憑證、金融憑證）這些欄位一律為「-」。
+ *
+ * @param device      驗證裝置：手機、平板、電腦
  * @param keywords    搜尋用的關鍵字，多個時用頓號「、」分隔，例如「Wi-Fi、平板」
  * @param escalatedTo 有轉介時填對象（電信商、驗證服務廠商），沒有則為「-」
  */
@@ -18,6 +22,7 @@ public record CaseRecord(
         String errorCode,
         String method,
         String carrier,
+        String device,
         String model,
         String os,
         String keywords,
@@ -30,6 +35,18 @@ public record CaseRecord(
 
     public List<String> keywordList() {
         return Arrays.stream(keywords.split("[、,，]")).map(String::strip).filter(s -> !s.isEmpty()).toList();
+    }
+
+    /** 結案以外的狀態（處理中、等待廠商回覆）都算未結案。 */
+    public boolean open() {
+        return !CLOSED.equals(status);
+    }
+
+    public static final String CLOSED = "結案";
+
+    /** 只有門號認證需要記錄電信商與裝置資訊。 */
+    public static boolean usesDevice(String method) {
+        return "MOBILE_ID".equals(method);
     }
 
     public boolean escalated() {

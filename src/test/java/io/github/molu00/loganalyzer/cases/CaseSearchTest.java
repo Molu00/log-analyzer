@@ -25,8 +25,8 @@ class CaseSearchTest {
     @Test
     void 輸入錯誤碼_找到所有同錯誤碼的案件() {
         List<String> ids = ids("E4001");
-        assertEquals(3, ids.size());
-        assertTrue(ids.containsAll(List.of("C-2025-001", "C-2025-002", "C-2025-003")));
+        assertEquals(4, ids.size());
+        assertTrue(ids.containsAll(List.of("C-2025-001", "C-2025-002", "C-2025-003", "C-2026-001")));
     }
 
     @Test

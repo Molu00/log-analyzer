@@ -12,15 +12,23 @@
   <div class="flash" th:if="${message}" th:text="${message}"></div>
   <p><a href="javascript:history.back()">← 回上一頁</a></p>
   <h1 th:text="${c.symptom()}"></h1>
+  <p>
+    <span class="status" th:if="${c.open()}" th:text="${c.status()}"></span>
+    <a class="btn secondary" th:href="@{/cases/{id}/edit(id=${c.id()})}"
+       th:text="${c.open()} ? '更新進度／結案' : '編輯案件'">編輯案件</a>
+  </p>
 
   <div class="card">
     <dl>
       <dt>案件編號</dt><dd th:text="${c.id()}"></dd>
       <dt>日期</dt><dd th:text="${c.date()}"></dd>
-      <dt>錯誤碼</dt><dd><span class="code" th:text="${c.errorCode()}"></span> <span th:text="${errorName}"></span></dd>
-      <dt>驗證方式</dt><dd th:text="${c.method()}"></dd>
-      <dt>電信商</dt><dd th:text="${c.carrier()}"></dd>
-      <dt>手機</dt><dd th:text="|${c.model()}（OS ${c.os()}）|"></dd>
+      <dt>錯誤碼</dt>
+      <dd th:if="${c.errorCode() == '-'}">（截圖上沒有錯誤碼）</dd>
+      <dd th:unless="${c.errorCode() == '-'}"><span class="code" th:text="${c.errorCode()}"></span> <span th:text="${errorName}"></span></dd>
+      <dt>驗證方式</dt><dd th:text="${methodName}"></dd>
+      <th:block th:if="${c.carrier() != '-'}"><dt>電信商</dt><dd th:text="${c.carrier()}"></dd></th:block>
+      <th:block th:if="${c.device() != '-'}"><dt>驗證裝置</dt><dd th:text="${c.device()}"></dd></th:block>
+      <th:block th:if="${c.model() != '-'}"><dt>手機</dt><dd th:text="|${c.model()}（OS ${c.os()}）|"></dd></th:block>
       <dt>關鍵字</dt><dd><span class="tag" th:each="k : ${c.keywordList()}" th:text="${k}"></span></dd>
       <dt>狀態</dt><dd th:text="${c.status()}"></dd>
     </dl>
@@ -34,8 +42,9 @@
   <p class="note" th:if="${c.escalated()}" th:text="|曾轉介：${c.escalatedTo()}|"></p>
 
   <h2>回覆使用單位</h2>
-  <div class="reply" id="reply" th:text="${c.reply()}"></div>
-  <p>
+  <div class="reply" id="reply" th:text="${c.reply()}" th:if="${c.reply() != '-'}"></div>
+  <p class="note" th:if="${c.reply() == '-'}">尚未回覆。</p>
+  <p th:if="${c.reply() != '-'}">
     <button class="btn secondary" type="button" onclick="copyReply(this)">複製回覆內容</button>
     <span class="note">回覆中不寫錯誤碼；來信截圖已出現錯誤碼時，再對應說明。</span>
   </p>

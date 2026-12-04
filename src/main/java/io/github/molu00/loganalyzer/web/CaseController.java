@@ -41,11 +41,23 @@ public class CaseController {
 
     /** 搜尋頁：輸入錯誤碼或關鍵字，列出最相近的歷史案件。 */
     @GetMapping("/cases")
-    public String list(@RequestParam(defaultValue = "") String q, Model model) throws IOException {
+    public String list(@RequestParam(defaultValue = "") String q,
+                       @RequestParam(defaultValue = "all") String status, Model model) throws IOException {
         List<CaseRecord> all = repository.findAll();
+        List<CaseRecord> filtered = all.stream()
+                .filter(c -> switch (status) {
+                    case "open" -> c.open();
+                    case "closed" -> !c.open();
+                    default -> true;
+                })
+                .toList();
         model.addAttribute("q", q);
-        model.addAttribute("hits", search.search(all, q));
-        model.addAttribute("total", all.size());
+        model.addAttribute("status", status);
+        model.addAttribute("hits", search.search(filtered, q));
+        model.addAttribute("total", filtered.size());
+        model.addAttribute("countAll", all.size());
+        model.addAttribute("countOpen", all.stream().filter(CaseRecord::open).count());
+        model.addAttribute("countClosed", all.stream().filter(c -> !c.open()).count());
         model.addAttribute("searching", !q.isBlank());
         // 搜尋字串裡有錯誤碼時，一併顯示知識庫的排查步驟
         java.util.Arrays.stream(q.strip().split("\\s+"))
@@ -64,6 +76,12 @@ public class CaseController {
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "找不到案件 " + id));
         model.addAttribute("c", c);
         model.addAttribute("errorName", ErrorCodes.zhDescription(c.errorCode()));
+        model.addAttribute("methodName", switch (c.method()) {
+            case "MOBILE_ID" -> "門號認證";
+            case "CITIZEN_CERT" -> "自然人憑證";
+            case "FIN_CERT" -> "金融憑證";
+            default -> c.method();
+        });
         kb.find(c.errorCode()).ifPresent(a -> model.addAttribute("article", a));
         return "case-detail";
     }
@@ -82,6 +100,42 @@ public class CaseController {
     @PostMapping("/cases")
     public String create(@ModelAttribute("form") CaseForm form, Model model, RedirectAttributes redirect)
             throws IOException {
+        form.setId(null);
+        if (!validate(form, model)) {
+            return "case-form";
+        }
+        CaseRecord saved = repository.add(form.toRecord());
+        redirect.addFlashAttribute("message", "已新增案件 " + saved.id());
+        return "redirect:/cases/" + saved.id();
+    }
+
+    /** 編輯案件：補上廠商回覆、最終原因，或把狀態改為結案。 */
+    @GetMapping("/cases/{id}/edit")
+    public String editForm(@PathVariable String id, Model model) throws IOException {
+        CaseRecord c = repository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "找不到案件 " + id));
+        model.addAttribute("form", CaseForm.from(c));
+        addFormOptions(model);
+        return "case-form";
+    }
+
+    @PostMapping("/cases/{id}")
+    public String update(@PathVariable String id, @ModelAttribute("form") CaseForm form, Model model,
+                         RedirectAttributes redirect) throws IOException {
+        if (repository.findById(id).isEmpty()) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "找不到案件 " + id);
+        }
+        form.setId(id);
+        if (!validate(form, model)) {
+            return "case-form";
+        }
+        repository.update(form.toRecord());
+        redirect.addFlashAttribute("message", "已更新案件 " + id);
+        return "redirect:/cases/" + id;
+    }
+
+    /** 檢查必填欄位與個資；有問題時把錯誤訊息放進畫面，回傳 false。 */
+    private boolean validate(CaseForm form, Model model) {
         List<String> errors = new ArrayList<>();
         if (form.getDate() == null) {
             errors.add("請填寫日期");
@@ -90,24 +144,22 @@ public class CaseController {
             errors.add("請填寫症狀");
         }
         if (isBlank(form.getCause())) {
-            errors.add("請填寫原因");
+            errors.add("請填寫原因（尚未確定可先寫「調查中」）");
         }
         if (isBlank(form.getHandling())) {
-            errors.add("請填寫處理方式");
+            errors.add("請填寫處理方式（尚未完成可先寫目前進度）");
         }
         List<String> pii = PersonalDataGuard.findPersonalData(form.getKeywords(), form.getSymptom(),
-                form.getCause(), form.getHandling(), form.getReply());
+                form.getCause(), form.getHandling(), form.getReply(), form.getModel(), form.getCarrier());
         if (!pii.isEmpty()) {
             errors.add("內容疑似包含個資（" + String.join("、", pii) + "），請刪除或改用遮罩後再存檔");
         }
-        if (!errors.isEmpty()) {
-            model.addAttribute("errors", errors);
-            addFormOptions(model);
-            return "case-form";
+        if (errors.isEmpty()) {
+            return true;
         }
-        CaseRecord saved = repository.add(form.toDraft());
-        redirect.addFlashAttribute("message", "已新增案件 " + saved.id());
-        return "redirect:/cases/" + saved.id();
+        model.addAttribute("errors", errors);
+        addFormOptions(model);
+        return false;
     }
 
     private void addFormOptions(Model model) {

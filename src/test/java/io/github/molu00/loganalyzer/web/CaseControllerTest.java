@@ -61,7 +61,7 @@ class CaseControllerTest {
                         .param("date", "2026-12-01").param("errorCode", "E4001").param("method", "MOBILE_ID")
                         .param("symptom", "測試症狀").param("cause", "測試原因").param("handling", "測試處理"))
                 .andExpect(status().is3xxRedirection())
-                .andExpect(redirectedUrl("/cases/C-2026-001"));
+                .andExpect(redirectedUrl("/cases/C-2026-003"));
 
         assertEquals(before + 1, repo.findAll().size());
     }
@@ -82,8 +82,63 @@ class CaseControllerTest {
 
     @Test
     void 必填欄位沒填時不會存檔() throws Exception {
+        int before = repo.findAll().size();
         mvc.perform(post("/cases").param("date", "2026-12-01"))
                 .andExpect(view().name("case-form"));
-        assertTrue(repo.findAll().stream().noneMatch(c -> c.date().getYear() == 2026));
+        assertEquals(before, repo.findAll().size());
+    }
+
+    @Test
+    void 憑證驗證時_電信商與裝置資訊一律不存() throws Exception {
+        mvc.perform(post("/cases")
+                        .param("date", "2026-12-01").param("method", "FIN_CERT")
+                        .param("carrier", "TEL-A").param("device", "手機").param("model", "Nova-8").param("os", "14")
+                        .param("symptom", "症狀").param("cause", "原因").param("handling", "處理"))
+                .andExpect(status().is3xxRedirection());
+
+        var saved = repo.findById("C-2026-003").orElseThrow();
+        assertEquals("-", saved.carrier());
+        assertEquals("-", saved.device());
+        assertEquals("-", saved.model());
+    }
+
+    @Test
+    void 用電腦驗證時_不存手機型號() throws Exception {
+        mvc.perform(post("/cases")
+                        .param("date", "2026-12-01").param("method", "MOBILE_ID").param("carrier", "TEL-A")
+                        .param("device", "電腦").param("model", "Nova-8").param("os", "14")
+                        .param("symptom", "症狀").param("cause", "原因").param("handling", "處理"))
+                .andExpect(status().is3xxRedirection());
+
+        var saved = repo.findById("C-2026-003").orElseThrow();
+        assertEquals("電腦", saved.device());
+        assertEquals("TEL-A", saved.carrier());
+        assertEquals("-", saved.model());
+    }
+
+    @Test
+    void 處理中分頁只列出未結案的案件() throws Exception {
+        var result = mvc.perform(get("/cases").param("status", "open"))
+                .andExpect(status().isOk())
+                .andExpect(model().attribute("countOpen", 2L))
+                .andReturn();
+        @SuppressWarnings("unchecked")
+        var hits = (java.util.List<CaseSearch.Hit>) result.getModelAndView().getModel().get("hits");
+        assertTrue(hits.stream().allMatch(h -> h.record().open()));
+        assertEquals(2, hits.size());
+    }
+
+    @Test
+    void 更新進度並結案() throws Exception {
+        mvc.perform(post("/cases/C-2026-001")
+                        .param("date", "2026-11-26").param("method", "MOBILE_ID").param("carrier", "TEL-B")
+                        .param("device", "手機").param("model", "Nova-9").param("os", "14")
+                        .param("symptom", "症狀").param("cause", "廠商確認：門號已攜碼").param("handling", "處理")
+                        .param("escalatedTo", "驗證服務廠商").param("status", "結案"))
+                .andExpect(redirectedUrl("/cases/C-2026-001"));
+
+        var updated = repo.findById("C-2026-001").orElseThrow();
+        assertEquals("結案", updated.status());
+        assertEquals("廠商確認：門號已攜碼", updated.cause());
     }
 }

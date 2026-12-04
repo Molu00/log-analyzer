@@ -10,7 +10,13 @@
 <header th:replace="~{layout :: header}"></header>
 <main>
   <h1>搜尋歷史案件</h1>
+  <nav class="tabs">
+    <a th:href="@{/cases(q=${q}, status='all')}" th:classappend="${status == 'all'} ? 'active'" th:text="|全部（${countAll}）|"></a>
+    <a th:href="@{/cases(q=${q}, status='open')}" th:classappend="${status == 'open'} ? 'active'" th:text="|處理中（${countOpen}）|"></a>
+    <a th:href="@{/cases(q=${q}, status='closed')}" th:classappend="${status == 'closed'} ? 'active'" th:text="|已結案（${countClosed}）|"></a>
+  </nav>
   <form class="search" action="/cases" method="get">
+    <input type="hidden" name="status" th:value="${status}">
     <input type="search" name="q" th:value="${q}" placeholder="輸入錯誤碼或關鍵字，例如：E4001、wifi、平板、維修" autofocus>
     <button class="btn" type="submit">搜尋</button>
   </form>
@@ -23,14 +29,15 @@
   </section>
 
   <p class="note" th:if="${searching}" th:text="|找到 ${#lists.size(hits)} 筆相關案件（共 ${total} 筆）|"></p>
-  <p class="note" th:unless="${searching}" th:text="|全部案件 ${total} 筆，最新的排在前面|"></p>
+  <p class="note" th:unless="${searching}" th:text="|共 ${total} 筆，最新的排在前面|"></p>
 
   <a class="card" th:each="h : ${hits}" th:href="@{/cases/{id}(id=${h.record().id()})}">
     <div class="meta">
       <span th:text="${h.record().id()}"></span>
       <span th:text="${h.record().date()}"></span>
-      <span class="code" th:text="${h.record().errorCode()}"></span>
+      <span class="code" th:text="${h.record().errorCode() == '-'} ? '無錯誤碼' : ${h.record().errorCode()}"></span>
       <span th:text="${h.record().method()} + ' / ' + ${h.record().carrier()}"></span>
+      <span class="status" th:if="${h.record().open()}" th:text="${h.record().status()}"></span>
       <span class="score" th:if="${searching}" th:text="|相符度 ${h.score()}|"></span>
     </div>
     <div class="title" th:text="${h.record().symptom()}"></div>
