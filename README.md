@@ -33,6 +33,23 @@ java -jar target/log-analyzer.jar analyze sample-data/verify-service.log --maint
 java -jar target/log-analyzer.jar user sample-data/verify-service.log "F22****318" --out case.md
 ```
 
+## 用 Docker 執行
+
+不用安裝 Java，有 Docker 就能執行。
+
+```bash
+docker build -t log-analyzer .
+
+# 用內建的模擬資料直接產生報告
+docker run --rm log-analyzer
+
+# 分析自己的 Log：把資料夾掛載到 /data
+docker run --rm -v "$(pwd)/sample-data:/data" log-analyzer \
+  analyze /data/verify-service.log --maintenance /data/carrier-maintenance.csv --out /data/report.md
+```
+
+映像檔分兩階段建置：第一階段用 Maven 編譯並執行自動測試，第二階段只保留執行需要的 Java 執行環境與程式，並以非 root 使用者執行。
+
 ## 文件
 
 - 需求規格：[docs/requirements.md](docs/requirements.md)
@@ -40,4 +57,4 @@ java -jar target/log-analyzer.jar user sample-data/verify-service.log "F22****31
 
 ## 技術
 
-Java 21、Maven
+Java 21、Maven、JUnit 5、Docker、GitHub Actions（每次推送自動執行測試與 Docker 建置）

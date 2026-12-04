@@ -17,3 +17,15 @@ jobs:
           cache: maven
       - name: 執行自動測試
         run: mvn -B test
+
+  docker:
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v5
+      - name: 建置 Docker 映像檔
+        run: docker build -t log-analyzer .
+      - name: 用內建模擬資料執行一次
+        run: docker run --rm log-analyzer | tee output.txt
+      - name: 確認有抓到未公告的電信商異常
+        run: grep -q "查無維修公告" output.txt
