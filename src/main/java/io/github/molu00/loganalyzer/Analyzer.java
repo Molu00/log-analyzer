@@ -42,7 +42,8 @@ public class Analyzer {
     }
 
     public record CarrierIncident(String carrier, LocalDateTime start, LocalDateTime end, int failures,
-                                  String topErrorCode, Optional<MaintenanceWindow> maintenance) {
+                                  String topErrorCode, Optional<MaintenanceWindow> maintenance,
+                                  List<String> reqIds) {
         public boolean announced() {
             return maintenance.isPresent();
         }
@@ -185,7 +186,8 @@ public class Analyzer {
         Optional<MaintenanceWindow> match = maintenance.stream()
                 .filter(w -> w.overlaps(carrier, start, end.plusSeconds(1)))
                 .findFirst();
-        return new CarrierIncident(carrier, start, end, fails.size(), mostCommonErrorCode(fails), match);
+        return new CarrierIncident(carrier, start, end, fails.size(), mostCommonErrorCode(fails), match,
+                fails.stream().map(LogEntry::reqId).toList());
     }
 
     // ---- 功能 5：驗證方式分析 ----
