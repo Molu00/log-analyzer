@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title th:text="|${c.id()} 案件明細|">案件明細</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header th:replace="~{layout :: header}"></header>
+<main>
+  <div class="flash" th:if="${message}" th:text="${message}"></div>
+  <p><a href="javascript:history.back()">← 回上一頁</a></p>
+  <h1 th:text="${c.symptom()}"></h1>
+
+  <div class="card">
+    <dl>
+      <dt>案件編號</dt><dd th:text="${c.id()}"></dd>
+      <dt>日期</dt><dd th:text="${c.date()}"></dd>
+      <dt>錯誤碼</dt><dd><span class="code" th:text="${c.errorCode()}"></span> <span th:text="${errorName}"></span></dd>
+      <dt>驗證方式</dt><dd th:text="${c.method()}"></dd>
+      <dt>電信商</dt><dd th:text="${c.carrier()}"></dd>
+      <dt>手機</dt><dd th:text="|${c.model()}（OS ${c.os()}）|"></dd>
+      <dt>關鍵字</dt><dd><span class="tag" th:each="k : ${c.keywordList()}" th:text="${k}"></span></dd>
+      <dt>狀態</dt><dd th:text="${c.status()}"></dd>
+    </dl>
+  </div>
+
+  <h2>原因</h2>
+  <div class="card" th:text="${c.cause()}"></div>
+
+  <h2>處理方式</h2>
+  <div class="card" th:text="${c.handling()}"></div>
+  <p class="note" th:if="${c.escalated()}" th:text="|曾轉介：${c.escalatedTo()}|"></p>
+
+  <h2>回覆使用單位</h2>
+  <div class="reply" id="reply" th:text="${c.reply()}"></div>
+  <p>
+    <button class="btn secondary" type="button" onclick="copyReply(this)">複製回覆內容</button>
+    <span class="note">回覆中不寫錯誤碼；來信截圖已出現錯誤碼時，再對應說明。</span>
+  </p>
+
+  <section class="article" th:if="${article != null}">
+    <h2>知識庫：這類錯誤的常見原因</h2>
+    <ul><li th:each="x : ${article.causes()}" th:text="${x}"></li></ul>
+    <strong>排查步驟</strong>
+    <ol><li th:each="s : ${article.steps()}" th:text="${s}"></li></ol>
+  </section>
+</main>
+<script>
+  function copyReply(button) {
+    navigator.clipboard.writeText(document.getElementById('reply').innerText).then(function () {
+      button.textContent = '已複製 ✓';
+      setTimeout(function () { button.textContent = '複製回覆內容'; }, 2000);
+    });
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>維運案件查詢</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header th:replace="~{layout :: header}"></header>
+<main>
+  <h1>搜尋歷史案件</h1>
+  <form class="search" action="/cases" method="get">
+    <input type="search" name="q" th:value="${q}" placeholder="輸入錯誤碼或關鍵字，例如：E4001、wifi、平板、維修" autofocus>
+    <button class="btn" type="submit">搜尋</button>
+  </form>
+  <p class="hint">可以一次輸入多個關鍵字，用空白隔開。大小寫、空白、連字號不影響結果，例如「wifi」也找得到「Wi-Fi」。</p>
+
+  <section class="article" th:if="${article != null}">
+    <h2>知識庫：<span class="code" th:text="${article.errorCode()}"></span> <span th:text="${article.title()}"></span></h2>
+    <strong>排查步驟</strong>
+    <ol><li th:each="s : ${article.steps()}" th:text="${s}"></li></ol>
+  </section>
+
+  <p class="note" th:if="${searching}" th:text="|找到 ${#lists.size(hits)} 筆相關案件（共 ${total} 筆）|"></p>
+  <p class="note" th:unless="${searching}" th:text="|全部案件 ${total} 筆，最新的排在前面|"></p>
+
+  <a class="card" th:each="h : ${hits}" th:href="@{/cases/{id}(id=${h.record().id()})}">
+    <div class="meta">
+      <span th:text="${h.record().id()}"></span>
+      <span th:text="${h.record().date()}"></span>
+      <span class="code" th:text="${h.record().errorCode()}"></span>
+      <span th:text="${h.record().method()} + ' / ' + ${h.record().carrier()}"></span>
+      <span class="score" th:if="${searching}" th:text="|相符度 ${h.score()}|"></span>
+    </div>
+    <div class="title" th:text="${h.record().symptom()}"></div>
+    <div><span class="note">原因：</span><span th:text="${h.record().cause()}"></span></div>
+    <div><span class="tag" th:each="k : ${h.record().keywordList()}" th:text="${k}"></span></div>
+  </a>
+
+  <div class="empty" th:if="${searching and #lists.isEmpty(hits)}">
+    沒有找到相關案件。這可能是新的問題，處理完後記得
+    <a th:href="@{/cases/new}">新增案件</a>，下次就查得到了。
+  </div>
+</main>
+</body>
+</html>

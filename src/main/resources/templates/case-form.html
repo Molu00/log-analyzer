@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>新增案件</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header th:replace="~{layout :: header}"></header>
+<main>
+  <h1>新增案件</h1>
+  <div class="warning">⚠️ 請勿填寫個資（姓名、身分證字號、手機號碼、生日）。只記錄症狀、原因、處理方式與回覆內容。存檔前系統會自動檢查身分證字號與手機號碼。</div>
+  <ul class="errors" th:if="${errors}"><li th:each="e : ${errors}" th:text="${e}"></li></ul>
+
+  <form class="case-form" method="post" action="/cases" th:object="${form}">
+    <label>日期<input type="date" th:field="*{date}" required></label>
+    <label>錯誤碼
+      <select th:field="*{errorCode}">
+        <option value="">（截圖上沒有錯誤碼）</option>
+        <option th:each="o : ${errorCodes}" th:value="${o[0]}" th:text="${o[1]}"></option>
+      </select>
+    </label>
+    <label>驗證方式
+      <select th:field="*{method}">
+        <option value="MOBILE_ID">門號認證</option>
+        <option value="CITIZEN_CERT">自然人憑證</option>
+        <option value="FIN_CERT">金融憑證</option>
+      </select>
+    </label>
+    <label>電信商<input type="text" th:field="*{carrier}" placeholder="例如 TEL-A，憑證驗證可留空"></label>
+    <label>手機型號<input type="text" th:field="*{model}"></label>
+    <label>系統版本<input type="text" th:field="*{os}"></label>
+    <label class="full">關鍵字（搜尋用，用頓號分隔）<input type="text" th:field="*{keywords}" placeholder="例如：Wi-Fi、平板、業務協助操作"></label>
+    <label class="full">症狀（使用單位反映的狀況）<textarea th:field="*{symptom}" required></textarea></label>
+    <label class="full">原因<textarea th:field="*{cause}" required></textarea></label>
+    <label class="full">處理方式<textarea th:field="*{handling}" required></textarea></label>
+    <label class="full">回覆使用單位的內容<textarea th:field="*{reply}"></textarea></label>
+    <label>轉介對象
+      <select th:field="*{escalatedTo}">
+        <option value="-">無</option>
+        <option value="電信商">電信商</option>
+        <option value="驗證服務廠商">驗證服務廠商</option>
+      </select>
+    </label>
+    <label>狀態
+      <select th:field="*{status}">
+        <option value="結案">結案</option>
+        <option value="處理中">處理中</option>
+        <option value="等待廠商回覆">等待廠商回覆</option>
+      </select>
+    </label>
+    <div class="full"><button class="btn" type="submit">儲存案件</button></div>
+  </form>
+</main>
+</body>
+</html>

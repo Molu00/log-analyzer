@@ -32,6 +32,8 @@ public class Main {
                 int lines = new SampleLogGenerator().writeTo(outDir);
                 System.out.printf("已產生 %d 行 Log 到 %s%n", lines, outDir.toAbsolutePath());
             }
+            case "web" -> org.springframework.boot.SpringApplication.run(
+                    io.github.molu00.loganalyzer.web.WebApp.class, java.util.Arrays.copyOfRange(args, 1, args.length));
             case "analyze" -> analyze(args);
             case "user" -> user(args);
             default -> printUsage();
@@ -112,6 +114,7 @@ public class Main {
     private static void printUsage() {
         System.out.println("""
                 用法：
+                  web                                       開啟歷史案件查詢網頁（http://localhost:8080）
                   generate [輸出資料夾]                     產生模擬 Log 與維修公告
                   analyze <Log 檔> [選項]                   產生異常分析報告
                       --maintenance <維修公告.csv>          比對電信商維修時段

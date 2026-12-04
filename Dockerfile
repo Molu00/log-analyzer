@@ -19,8 +19,10 @@ COPY sample-data /app/sample-data
 RUN useradd --system --uid 10001 analyzer
 USER analyzer
 
-# 要分析自己的 Log 時，把資料夾掛載到 /data
+# 要分析自己的 Log 或保存自己的案件時，把資料夾掛載到 /data
 VOLUME ["/data"]
+# 案件查詢網頁（web 指令）使用的連接埠
+EXPOSE 8080
 
 ENTRYPOINT ["java", "-jar", "/app/log-analyzer.jar"]
 CMD ["analyze", "/app/sample-data/verify-service.log", "--maintenance", "/app/sample-data/carrier-maintenance.csv"]

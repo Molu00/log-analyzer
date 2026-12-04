@@ -1,5 +1,6 @@
 package io.github.molu00.loganalyzer;
 
+import java.util.List;
 import java.util.Map;
 
 /**
@@ -49,6 +50,11 @@ public final class ErrorCodes {
             "E5001", new Info("Verification method not enabled", "驗證方式未開通", Side.CONFIG));
 
     private ErrorCodes() {
+    }
+
+    /** 所有錯誤碼，依代碼排序。 */
+    public static List<String> allCodes() {
+        return CODES.keySet().stream().sorted().toList();
     }
 
     /** Log 裡記錄的英文訊息。 */

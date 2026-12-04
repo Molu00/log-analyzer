@@ -1,0 +1,38 @@
+package io.github.molu00.loganalyzer.cases;
+
+import java.time.LocalDate;
+import java.util.Arrays;
+import java.util.List;
+
+/**
+ * 一筆歷史案件紀錄。
+ *
+ * 只記錄排查需要的資訊（症狀、原因、處理方式、回覆內容），不記錄任何個資。
+ *
+ * @param keywords    搜尋用的關鍵字，多個時用頓號「、」分隔，例如「Wi-Fi、平板」
+ * @param escalatedTo 有轉介時填對象（電信商、驗證服務廠商），沒有則為「-」
+ */
+public record CaseRecord(
+        String id,
+        LocalDate date,
+        String errorCode,
+        String method,
+        String carrier,
+        String model,
+        String os,
+        String keywords,
+        String symptom,
+        String cause,
+        String handling,
+        String reply,
+        String escalatedTo,
+        String status) {
+
+    public List<String> keywordList() {
+        return Arrays.stream(keywords.split("[、,，]")).map(String::strip).filter(s -> !s.isEmpty()).toList();
+    }
+
+    public boolean escalated() {
+        return escalatedTo != null && !escalatedTo.isBlank() && !escalatedTo.equals("-");
+    }
+}
