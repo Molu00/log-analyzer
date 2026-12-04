@@ -1,6 +1,7 @@
 package io.github.molu00.loganalyzer.web;
 
 import io.github.molu00.loganalyzer.KnowledgeBase;
+import io.github.molu00.loganalyzer.cases.CaseHistory;
 import io.github.molu00.loganalyzer.cases.CaseRepository;
 import io.github.molu00.loganalyzer.cases.CaseSearch;
 import java.io.IOException;
@@ -29,6 +30,12 @@ public class WebApp {
     KnowledgeBase knowledgeBase(@Value("${app.kb-file}") String kbFile) throws IOException {
         Path path = Path.of(kbFile);
         return Files.exists(path) ? KnowledgeBase.load(path) : KnowledgeBase.empty();
+    }
+
+    /** 異動紀錄放在案件檔旁邊；操作者記錄為目前登入電腦的使用者名稱。 */
+    @Bean
+    CaseHistory caseHistory(CaseRepository repository) {
+        return new CaseHistory(CaseHistory.besides(repository.file()), System.getProperty("user.name", "unknown"));
     }
 
     @Bean

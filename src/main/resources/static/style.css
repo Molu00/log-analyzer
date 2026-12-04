@@ -59,3 +59,9 @@ fieldset.device-fields .grid { display: grid; grid-template-columns: 1fr 1fr; ga
 fieldset.device-fields.off { background: #f0f1f3; }
 input:disabled, select:disabled { background: #eceef1; color: #9aa5b1; }
 @media (max-width: 640px) { fieldset.device-fields .grid { grid-template-columns: 1fr; } }
+.errors-box { background: var(--warn-soft); color: var(--warn); border-radius: 8px; padding: 10px 14px; margin-bottom: 16px; }
+.closed { display: inline-block; background: #eef0f3; color: var(--muted); border-radius: 999px; padding: 2px 12px; font-size: 14px; }
+table.history { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; font-size: 14px; }
+table.history th, table.history td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--line); }
+table.history th { color: var(--muted); font-weight: 500; background: #fafbfc; }
+.reopen textarea { width: 100%; min-height: 70px; padding: 9px 11px; font-size: 15px; border: 1px solid var(--line); border-radius: 8px; font-family: inherit; margin-bottom: 8px; }

@@ -10,13 +10,14 @@
 <header th:replace="~{layout :: header}"></header>
 <main>
   <div class="flash" th:if="${message}" th:text="${message}"></div>
-  <p><a href="javascript:history.back()">← 回上一頁</a></p>
+  <div class="errors-box" th:if="${error}" th:text="${error}"></div>
+  <p><a href="/cases">← 回到案件列表</a></p>
   <h1 th:text="${c.symptom()}"></h1>
-  <p>
-    <span class="status" th:if="${c.open()}" th:text="${c.status()}"></span>
-    <a class="btn secondary" th:href="@{/cases/{id}/edit(id=${c.id()})}"
-       th:text="${c.open()} ? '更新進度／結案' : '編輯案件'">編輯案件</a>
+  <p th:if="${c.open()}">
+    <span class="status" th:text="${c.status()}"></span>
+    <a class="btn secondary" th:href="@{/cases/{id}/edit(id=${c.id()})}">更新進度／結案</a>
   </p>
+  <p th:unless="${c.open()}"><span class="closed">🔒 已結案（內容已鎖定）</span></p>
 
   <div class="card">
     <dl>
@@ -54,6 +55,29 @@
     <ul><li th:each="x : ${article.causes()}" th:text="${x}"></li></ul>
     <strong>排查步驟</strong>
     <ol><li th:each="s : ${article.steps()}" th:text="${s}"></li></ol>
+  </section>
+  <h2>異動紀錄</h2>
+  <div class="card" th:if="${#lists.isEmpty(history)}"><span class="note">沒有異動紀錄（範例資料建立於此功能之前）。</span></div>
+  <table class="history" th:unless="${#lists.isEmpty(history)}">
+    <thead><tr><th>時間</th><th>動作</th><th>狀態</th><th>說明</th><th>操作者</th></tr></thead>
+    <tbody>
+      <tr th:each="h : ${history}">
+        <td th:text="${#temporals.format(h.time(), 'yyyy-MM-dd HH:mm')}"></td>
+        <td th:text="${h.action()}"></td>
+        <td th:text="|${h.fromStatus()} → ${h.toStatus()}|"></td>
+        <td th:text="${h.note()}"></td>
+        <td th:text="${h.user()}"></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <section class="reopen" th:unless="${c.open()}">
+    <h2>重新開啟案件</h2>
+    <p class="note">已結案的案件不能直接修改。確實需要修改時（例如發現原因判斷有誤），請填寫原因後重新開啟，這個動作會記錄在異動紀錄中。</p>
+    <form method="post" th:action="@{/cases/{id}/reopen(id=${c.id()})}">
+      <textarea name="reason" required placeholder="例如：使用單位回報同一客戶再次發生，需重新確認原因"></textarea>
+      <button class="btn secondary" type="submit">重新開啟</button>
+    </form>
   </section>
 </main>
 <script>

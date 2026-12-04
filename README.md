@@ -78,4 +78,4 @@ docker run --rm -v "$(pwd)/sample-data:/data" log-analyzer \
 
 ## 技術
 
-Java 21、Spring Boot、Thymeleaf、Maven、JUnit 5、Docker、GitHub Actions（每次推送自動執行測試與 Docker 建置）
+Java 21、Spring Boot、Spring Security、Thymeleaf、Maven、JUnit 5、Docker、GitHub Actions（每次推送自動執行測試與 Docker 建置）

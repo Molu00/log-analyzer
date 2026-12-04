@@ -15,6 +15,7 @@ import java.util.List;
  * @param device      驗證裝置：手機、平板、電腦
  * @param keywords    搜尋用的關鍵字，多個時用頓號「、」分隔，例如「Wi-Fi、平板」
  * @param escalatedTo 有轉介時填對象（電信商、驗證服務廠商），沒有則為「-」
+ * @param version     每次修改加 1，用來偵測「編輯期間資料已被改過」的情況
  */
 public record CaseRecord(
         String id,
@@ -31,7 +32,8 @@ public record CaseRecord(
         String handling,
         String reply,
         String escalatedTo,
-        String status) {
+        String status,
+        int version) {
 
     public List<String> keywordList() {
         return Arrays.stream(keywords.split("[、,，]")).map(String::strip).filter(s -> !s.isEmpty()).toList();
@@ -44,9 +46,15 @@ public record CaseRecord(
 
     public static final String CLOSED = "結案";
 
-    /** 只有門號認證需要記錄電信商與裝置資訊。 */
+    /** 只有門號認證需要記錄電信商與裝置資訊（用電腦網頁驗證也是走門號認證，同樣會用到手機）。 */
     public static boolean usesDevice(String method) {
         return "MOBILE_ID".equals(method);
+    }
+
+    /** 複製一份並改掉狀態與版本，其他欄位不變。 */
+    public CaseRecord withStatus(String newStatus, int newVersion) {
+        return new CaseRecord(id, date, errorCode, method, carrier, device, model, os, keywords, symptom, cause,
+                handling, reply, escalatedTo, newStatus, newVersion);
     }
 
     public boolean escalated() {

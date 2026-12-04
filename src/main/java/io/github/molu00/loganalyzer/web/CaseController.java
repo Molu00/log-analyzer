@@ -2,14 +2,19 @@ package io.github.molu00.loganalyzer.web;
 
 import io.github.molu00.loganalyzer.ErrorCodes;
 import io.github.molu00.loganalyzer.KnowledgeBase;
+import io.github.molu00.loganalyzer.cases.CaseClosedException;
+import io.github.molu00.loganalyzer.cases.CaseHistory;
 import io.github.molu00.loganalyzer.cases.CaseRecord;
 import io.github.molu00.loganalyzer.cases.CaseRepository;
 import io.github.molu00.loganalyzer.cases.CaseSearch;
 import io.github.molu00.loganalyzer.cases.PersonalDataGuard;
+import io.github.molu00.loganalyzer.cases.StaleCaseException;
 import java.io.IOException;
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -19,19 +24,29 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.server.ResponseStatusException;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
-import org.springframework.http.HttpStatus;
 
+/**
+ * 案件查詢網頁。
+ *
+ * 流程設計重點：
+ *   - 存檔後一律「重新導向」到案件頁（Post/Redirect/Get），重新整理不會重複送出
+ *   - 已結案的案件鎖定，不能直接修改；要修改必須先「重新開啟」並填寫原因
+ *   - 每個案件帶版本號，從「上一頁」或另一個分頁送出舊表單時會被拒絕，不會蓋掉新資料
+ *   - 新增、更新、結案、重新開啟都寫入異動紀錄，事後可以追查
+ */
 @Controller
 public class CaseController {
 
     private final CaseRepository repository;
     private final CaseSearch search;
     private final KnowledgeBase kb;
+    private final CaseHistory history;
 
-    public CaseController(CaseRepository repository, CaseSearch search, KnowledgeBase kb) {
+    public CaseController(CaseRepository repository, CaseSearch search, KnowledgeBase kb, CaseHistory history) {
         this.repository = repository;
         this.search = search;
         this.kb = kb;
+        this.history = history;
     }
 
     @GetMapping("/")
@@ -60,7 +75,7 @@ public class CaseController {
         model.addAttribute("countClosed", all.stream().filter(c -> !c.open()).count());
         model.addAttribute("searching", !q.isBlank());
         // 搜尋字串裡有錯誤碼時，一併顯示知識庫的排查步驟
-        java.util.Arrays.stream(q.strip().split("\\s+"))
+        Arrays.stream(q.strip().split("\\s+"))
                 .map(String::toUpperCase)
                 .filter(t -> t.matches("E\\d{4}"))
                 .findFirst()
@@ -69,19 +84,14 @@ public class CaseController {
         return "cases";
     }
 
-    /** 案件明細：原因、處理方式、回覆內容，以及知識庫對這個錯誤碼的建議。 */
+    /** 案件明細：原因、處理方式、回覆內容、知識庫建議，以及異動紀錄。 */
     @GetMapping("/cases/{id}")
     public String detail(@PathVariable String id, Model model) throws IOException {
-        CaseRecord c = repository.findById(id)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "找不到案件 " + id));
+        CaseRecord c = find(id);
         model.addAttribute("c", c);
         model.addAttribute("errorName", ErrorCodes.zhDescription(c.errorCode()));
-        model.addAttribute("methodName", switch (c.method()) {
-            case "MOBILE_ID" -> "門號認證";
-            case "CITIZEN_CERT" -> "自然人憑證";
-            case "FIN_CERT" -> "金融憑證";
-            default -> c.method();
-        });
+        model.addAttribute("methodName", methodName(c.method()));
+        model.addAttribute("history", history.forCase(id));
         kb.find(c.errorCode()).ifPresent(a -> model.addAttribute("article", a));
         return "case-detail";
     }
@@ -101,19 +111,24 @@ public class CaseController {
     public String create(@ModelAttribute("form") CaseForm form, Model model, RedirectAttributes redirect)
             throws IOException {
         form.setId(null);
+        form.setVersion(0);
         if (!validate(form, model)) {
             return "case-form";
         }
         CaseRecord saved = repository.add(form.toRecord());
+        history.record(saved.id(), "新增", "-", saved.status(), null);
         redirect.addFlashAttribute("message", "已新增案件 " + saved.id());
         return "redirect:/cases/" + saved.id();
     }
 
-    /** 編輯案件：補上廠商回覆、最終原因，或把狀態改為結案。 */
+    /** 編輯案件：補上廠商回覆、最終原因，或改為結案。已結案的案件不能編輯。 */
     @GetMapping("/cases/{id}/edit")
-    public String editForm(@PathVariable String id, Model model) throws IOException {
-        CaseRecord c = repository.findById(id)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "找不到案件 " + id));
+    public String editForm(@PathVariable String id, Model model, RedirectAttributes redirect) throws IOException {
+        CaseRecord c = find(id);
+        if (!c.open()) {
+            redirect.addFlashAttribute("error", "此案件已結案，不能直接編輯。如需修改，請先「重新開啟」並填寫原因。");
+            return "redirect:/cases/" + id;
+        }
         model.addAttribute("form", CaseForm.from(c));
         addFormOptions(model);
         return "case-form";
@@ -122,15 +137,41 @@ public class CaseController {
     @PostMapping("/cases/{id}")
     public String update(@PathVariable String id, @ModelAttribute("form") CaseForm form, Model model,
                          RedirectAttributes redirect) throws IOException {
-        if (repository.findById(id).isEmpty()) {
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "找不到案件 " + id);
-        }
+        CaseRecord before = find(id);
         form.setId(id);
         if (!validate(form, model)) {
             return "case-form";
         }
-        repository.update(form.toRecord());
-        redirect.addFlashAttribute("message", "已更新案件 " + id);
+        try {
+            CaseRecord saved = repository.update(form.toRecord(), form.getVersion());
+            String action = !saved.open() ? "結案" : "更新";
+            history.record(id, action, before.status(), saved.status(), null);
+            redirect.addFlashAttribute("message", !saved.open() ? "案件 " + id + " 已結案" : "已更新案件 " + id);
+        } catch (CaseClosedException e) {
+            redirect.addFlashAttribute("error", "此案件已結案，這次的修改沒有存檔。如需修改，請先「重新開啟」並填寫原因。");
+        } catch (StaleCaseException e) {
+            redirect.addFlashAttribute("error",
+                    "此案件在你編輯期間已經被更新過（可能是從「上一頁」或另一個分頁送出了舊的內容），這次的修改沒有存檔。請確認目前內容後再編輯。");
+        }
+        return "redirect:/cases/" + id;
+    }
+
+    /** 重新開啟已結案的案件，必須說明原因，並寫入異動紀錄。 */
+    @PostMapping("/cases/{id}/reopen")
+    public String reopen(@PathVariable String id, @RequestParam(defaultValue = "") String reason,
+                         RedirectAttributes redirect) throws IOException {
+        CaseRecord before = find(id);
+        if (reason.isBlank()) {
+            redirect.addFlashAttribute("error", "重新開啟案件時，請填寫原因。");
+            return "redirect:/cases/" + id;
+        }
+        if (!PersonalDataGuard.findPersonalData(reason).isEmpty()) {
+            redirect.addFlashAttribute("error", "原因疑似包含個資，請刪除或改用遮罩後再送出。");
+            return "redirect:/cases/" + id;
+        }
+        CaseRecord saved = repository.reopen(id);
+        history.record(id, "重新開啟", before.status(), saved.status(), reason);
+        redirect.addFlashAttribute("message", "案件 " + id + " 已重新開啟");
         return "redirect:/cases/" + id;
     }
 
@@ -162,9 +203,23 @@ public class CaseController {
         return false;
     }
 
+    private CaseRecord find(String id) throws IOException {
+        return repository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "找不到案件 " + id));
+    }
+
     private void addFormOptions(Model model) {
         model.addAttribute("errorCodes", ErrorCodes.allCodes().stream()
                 .map(code -> new String[]{code, code + " " + ErrorCodes.zhDescription(code)}).toList());
+    }
+
+    private static String methodName(String method) {
+        return switch (method) {
+            case "MOBILE_ID" -> "門號認證";
+            case "CITIZEN_CERT" -> "自然人憑證";
+            case "FIN_CERT" -> "金融憑證";
+            default -> method;
+        };
     }
 
     private static boolean isBlank(String s) {

@@ -1,6 +1,7 @@
 package io.github.molu00.loganalyzer.cases;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.nio.file.Path;
@@ -12,7 +13,7 @@ class CaseRepositoryTest {
 
     private static CaseRecord draft(LocalDate date, String symptom) {
         return new CaseRecord(null, date, "E4001", "MOBILE_ID", "TEL-A", "手機", "Nova-8", "14", "Wi-Fi、平板",
-                symptom, "原因", "處理方式", "回覆，含逗號,與\"引號\"", "-", "結案");
+                symptom, "原因", "處理方式", "回覆，含逗號,與\"引號\"", "-", "處理中", 0);
     }
 
     @Test
@@ -45,19 +46,49 @@ class CaseRepositoryTest {
     }
 
     @Test
-    void 修改案件後_其他案件不受影響(@TempDir Path dir) throws Exception {
+    void 修改案件後_其他案件不受影響_版本加一(@TempDir Path dir) throws Exception {
         CaseRepository repo = new CaseRepository(dir.resolve("cases.csv"));
         CaseRecord a = repo.add(draft(LocalDate.of(2026, 1, 5), "a"));
         CaseRecord b = repo.add(draft(LocalDate.of(2026, 1, 6), "b"));
 
-        CaseRecord closed = new CaseRecord(a.id(), a.date(), a.errorCode(), a.method(), a.carrier(), a.device(),
-                a.model(), a.os(), a.keywords(), a.symptom(), "廠商確認原因", a.handling(), a.reply(),
-                a.escalatedTo(), "結案");
-        repo.update(closed);
+        CaseRecord saved = repo.update(a.withStatus("等待廠商回覆", a.version()), a.version());
 
-        assertEquals("廠商確認原因", repo.findById(a.id()).orElseThrow().cause());
+        assertEquals("等待廠商回覆", repo.findById(a.id()).orElseThrow().status());
+        assertEquals(a.version() + 1, saved.version());
         assertEquals(b, repo.findById(b.id()).orElseThrow());
-        assertEquals(2, repo.findAll().size());
+    }
+
+    @Test
+    void 已結案的案件不能直接修改(@TempDir Path dir) throws Exception {
+        CaseRepository repo = new CaseRepository(dir.resolve("cases.csv"));
+        CaseRecord a = repo.add(draft(LocalDate.of(2026, 1, 5), "a"));
+        CaseRecord closed = repo.update(a.withStatus("結案", a.version()), a.version());
+
+        assertThrows(CaseClosedException.class,
+                () -> repo.update(closed.withStatus("處理中", closed.version()), closed.version()));
+    }
+
+    @Test
+    void 用舊版本送出的修改會被拒絕_不會蓋掉新資料(@TempDir Path dir) throws Exception {
+        CaseRepository repo = new CaseRepository(dir.resolve("cases.csv"));
+        CaseRecord a = repo.add(draft(LocalDate.of(2026, 1, 5), "a"));
+        repo.update(a.withStatus("等待廠商回覆", a.version()), a.version());
+
+        // 模擬從「上一頁」送出開始編輯時的舊表單（版本還是舊的）
+        assertThrows(StaleCaseException.class, () -> repo.update(a.withStatus("處理中", a.version()), a.version()));
+        assertEquals("等待廠商回覆", repo.findById(a.id()).orElseThrow().status());
+    }
+
+    @Test
+    void 重新開啟後狀態回到處理中_可以再修改(@TempDir Path dir) throws Exception {
+        CaseRepository repo = new CaseRepository(dir.resolve("cases.csv"));
+        CaseRecord a = repo.add(draft(LocalDate.of(2026, 1, 5), "a"));
+        repo.update(a.withStatus("結案", a.version()), a.version());
+
+        CaseRecord reopened = repo.reopen(a.id());
+
+        assertTrue(reopened.open());
+        repo.update(reopened.withStatus("結案", reopened.version()), reopened.version());
     }
 
     @Test

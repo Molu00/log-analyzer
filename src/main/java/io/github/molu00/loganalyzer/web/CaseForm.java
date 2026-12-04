@@ -8,6 +8,7 @@ import org.springframework.format.annotation.DateTimeFormat;
 public class CaseForm {
 
     private String id;
+    private int version;
     @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
     private LocalDate date;
     private String errorCode = "";
@@ -25,25 +26,25 @@ public class CaseForm {
     private String status = "結案";
 
     /**
-     * 轉成案件紀錄。憑證類驗證不需要電信商與裝置資訊，一律存成「-」；
-     * 用電腦驗證時也不需要手機型號與系統版本。
+     * 轉成案件紀錄。憑證類驗證不需要電信商與裝置資訊，一律存成「-」。
+     * 門號認證就算是在電腦網頁操作，驗證時仍會用到手機，所以手機型號照樣記錄。
      */
     CaseRecord toRecord() {
         boolean mobile = CaseRecord.usesDevice(method);
-        boolean handset = mobile && !"電腦".equals(device);
         return new CaseRecord(id, date, clean(errorCode), clean(method),
                 mobile ? clean(carrier) : "-",
                 mobile ? clean(device) : "-",
-                handset ? clean(model) : "-",
-                handset ? clean(os) : "-",
+                mobile ? clean(model) : "-",
+                mobile ? clean(os) : "-",
                 clean(keywords), clean(symptom), clean(cause), clean(handling), clean(reply), clean(escalatedTo),
-                clean(status));
+                clean(status), version);
     }
 
     /** 編輯時，把既有案件帶進表單；「-」顯示成空白。 */
     static CaseForm from(CaseRecord c) {
         CaseForm f = new CaseForm();
         f.id = c.id();
+        f.version = c.version();
         f.date = c.date();
         f.errorCode = blank(c.errorCode());
         f.method = c.method();
@@ -70,6 +71,8 @@ public class CaseForm {
         return s == null || s.isBlank() ? "-" : s.strip();
     }
 
+    public int getVersion() { return version; }
+    public void setVersion(int version) { this.version = version; }
     public String getId() { return id; }
     public void setId(String id) { this.id = id; }
     public String getDevice() { return device; }

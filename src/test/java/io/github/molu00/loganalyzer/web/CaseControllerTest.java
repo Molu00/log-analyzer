@@ -2,6 +2,7 @@ package io.github.molu00.loganalyzer.web;
 
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.flash;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.model;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.redirectedUrl;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
@@ -10,6 +11,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import io.github.molu00.loganalyzer.KnowledgeBase;
+import io.github.molu00.loganalyzer.cases.CaseHistory;
 import io.github.molu00.loganalyzer.cases.CaseRepository;
 import io.github.molu00.loganalyzer.cases.CaseSearch;
 import java.nio.file.Files;
@@ -26,6 +28,7 @@ class CaseControllerTest {
     @TempDir
     Path dir;
     CaseRepository repo;
+    CaseHistory history;
     MockMvc mvc;
 
     @BeforeEach
@@ -35,7 +38,8 @@ class CaseControllerTest {
         repo = new CaseRepository(file);
         KnowledgeBase kb = KnowledgeBase.load(Path.of("sample-data/knowledge-base.csv"));
         // 只測 Controller 的邏輯；畫面由 Thymeleaf 產生，這裡用簡單的 ViewResolver 代替
-        mvc = MockMvcBuilders.standaloneSetup(new CaseController(repo, new CaseSearch(), kb))
+        history = new CaseHistory(dir.resolve("cases-history.csv"), "tester");
+        mvc = MockMvcBuilders.standaloneSetup(new CaseController(repo, new CaseSearch(), kb, history))
                 .setViewResolvers(new InternalResourceViewResolver("/templates/", ".html"))
                 .build();
     }
@@ -103,7 +107,7 @@ class CaseControllerTest {
     }
 
     @Test
-    void 用電腦驗證時_不存手機型號() throws Exception {
+    void 用電腦網頁做門號認證時_手機型號照樣保存() throws Exception {
         mvc.perform(post("/cases")
                         .param("date", "2026-12-01").param("method", "MOBILE_ID").param("carrier", "TEL-A")
                         .param("device", "電腦").param("model", "Nova-8").param("os", "14")
@@ -112,8 +116,7 @@ class CaseControllerTest {
 
         var saved = repo.findById("C-2026-003").orElseThrow();
         assertEquals("電腦", saved.device());
-        assertEquals("TEL-A", saved.carrier());
-        assertEquals("-", saved.model());
+        assertEquals("Nova-8", saved.model());
     }
 
     @Test
@@ -128,17 +131,53 @@ class CaseControllerTest {
         assertEquals(2, hits.size());
     }
 
+    private org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder closeRequest(String id, int version) {
+        return post("/cases/" + id)
+                .param("version", String.valueOf(version))
+                .param("date", "2026-11-26").param("method", "MOBILE_ID").param("carrier", "TEL-B")
+                .param("device", "手機").param("model", "Nova-9").param("os", "14")
+                .param("symptom", "症狀").param("cause", "廠商確認：門號已攜碼").param("handling", "處理")
+                .param("escalatedTo", "驗證服務廠商").param("status", "結案");
+    }
+
     @Test
-    void 更新進度並結案() throws Exception {
-        mvc.perform(post("/cases/C-2026-001")
-                        .param("date", "2026-11-26").param("method", "MOBILE_ID").param("carrier", "TEL-B")
-                        .param("device", "手機").param("model", "Nova-9").param("os", "14")
-                        .param("symptom", "症狀").param("cause", "廠商確認：門號已攜碼").param("handling", "處理")
-                        .param("escalatedTo", "驗證服務廠商").param("status", "結案"))
-                .andExpect(redirectedUrl("/cases/C-2026-001"));
+    void 更新進度並結案_寫入異動紀錄() throws Exception {
+        mvc.perform(closeRequest("C-2026-001", 0)).andExpect(redirectedUrl("/cases/C-2026-001"));
 
         var updated = repo.findById("C-2026-001").orElseThrow();
         assertEquals("結案", updated.status());
         assertEquals("廠商確認：門號已攜碼", updated.cause());
+        assertEquals("結案", history.forCase("C-2026-001").getLast().action());
+    }
+
+    @Test
+    void 結案後從上一頁再送出一次_不會改到資料() throws Exception {
+        mvc.perform(closeRequest("C-2026-001", 0));
+        var afterClose = repo.findById("C-2026-001").orElseThrow();
+
+        mvc.perform(closeRequest("C-2026-001", 0).param("cause", "被覆蓋的舊內容"))
+                .andExpect(redirectedUrl("/cases/C-2026-001"))
+                .andExpect(flash().attributeExists("error"));
+
+        assertEquals(afterClose, repo.findById("C-2026-001").orElseThrow());
+    }
+
+    @Test
+    void 已結案的案件打不開編輯頁() throws Exception {
+        mvc.perform(get("/cases/C-2025-001/edit"))
+                .andExpect(redirectedUrl("/cases/C-2025-001"))
+                .andExpect(flash().attributeExists("error"));
+    }
+
+    @Test
+    void 重新開啟必須填寫原因() throws Exception {
+        mvc.perform(post("/cases/C-2025-001/reopen").param("reason", " "))
+                .andExpect(flash().attributeExists("error"));
+        assertTrue(!repo.findById("C-2025-001").orElseThrow().open());
+
+        mvc.perform(post("/cases/C-2025-001/reopen").param("reason", "使用單位回報再次發生"))
+                .andExpect(flash().attributeExists("message"));
+        assertTrue(repo.findById("C-2025-001").orElseThrow().open());
+        assertEquals("使用單位回報再次發生", history.forCase("C-2025-001").getLast().note());
     }
 }

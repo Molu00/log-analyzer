@@ -14,6 +14,7 @@
   <ul class="errors" th:if="${errors}"><li th:each="e : ${errors}" th:text="${e}"></li></ul>
 
   <form class="case-form" method="post" th:action="${form.id == null} ? @{/cases} : @{/cases/{id}(id=${form.id})}" th:object="${form}">
+    <input type="hidden" th:field="*{version}">
     <label>日期<input type="date" th:field="*{date}" required></label>
     <label>錯誤碼
       <select th:field="*{errorCode}">
@@ -41,10 +42,10 @@
             <option value="電腦">電腦（網頁輸入手機號碼）</option>
           </select>
         </label>
-        <label>手機型號<input type="text" th:field="*{model}" class="handset"></label>
-        <label>系統版本<input type="text" th:field="*{os}" class="handset"></label>
+        <label>手機型號<input type="text" th:field="*{model}"></label>
+        <label>系統版本<input type="text" th:field="*{os}"></label>
       </div>
-      <p class="note" id="pcNote">用電腦驗證時，不需要填寫手機型號與系統版本。</p>
+      <p class="note">用電腦網頁操作時，門號認證仍會用到手機，請填寫驗證時使用的手機型號與系統版本。</p>
     </fieldset>
 
     <label class="full">關鍵字（搜尋用，用頓號分隔）<input type="text" th:field="*{keywords}" placeholder="例如：Wi-Fi、平板、業務協助操作"></label>
@@ -73,25 +74,17 @@
   </form>
 </main>
 <script>
-  // 依驗證方式與裝置，切換哪些欄位可以填寫：
-  // 憑證驗證 → 電信商與裝置資訊都不用填；用電腦驗證 → 手機型號與系統版本不用填
+  // 依驗證方式切換欄位：憑證驗證不需要電信商與裝置資訊
   (function () {
     var method = document.getElementById('method');
-    var device = document.getElementById('device');
     var fields = document.getElementById('mobileFields');
     function refresh() {
       var mobile = method.value === 'MOBILE_ID';
-      var pc = device.value === '電腦';
       fields.disabled = !mobile;
       fields.classList.toggle('off', !mobile);
       document.getElementById('certNote').hidden = mobile;
-      document.querySelectorAll('.handset').forEach(function (el) {
-        el.disabled = !mobile || pc;
-      });
-      document.getElementById('pcNote').hidden = !(mobile && pc);
     }
     method.addEventListener('change', refresh);
-    device.addEventListener('change', refresh);
     refresh();
   })();
 </script>

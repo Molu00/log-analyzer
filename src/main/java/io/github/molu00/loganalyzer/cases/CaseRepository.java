@@ -22,7 +22,7 @@ import org.apache.commons.csv.CSVRecord;
 public class CaseRepository {
 
     static final String[] HEADERS = {"id", "date", "errorCode", "method", "carrier", "device", "model", "os",
-            "keywords", "symptom", "cause", "handling", "reply", "escalatedTo", "status"};
+            "keywords", "symptom", "cause", "handling", "reply", "escalatedTo", "status", "version"};
 
     /** 以檔案第一行當欄位名稱，欄位順序調整或舊檔缺少新欄位時也能正確讀取。 */
     private static final CSVFormat READ = CSVFormat.DEFAULT.builder()
@@ -52,7 +52,7 @@ public class CaseRepository {
                         r.get("id"), LocalDate.parse(r.get("date")), r.get("errorCode"), r.get("method"),
                         r.get("carrier"), field(r, "device"), r.get("model"), r.get("os"), r.get("keywords"),
                         r.get("symptom"), r.get("cause"), r.get("handling"), r.get("reply"), r.get("escalatedTo"),
-                        r.get("status")));
+                        r.get("status"), r.isMapped("version") ? Integer.parseInt(r.get("version")) : 0));
             }
         }
         cases.sort(Comparator.comparing(CaseRecord::date).thenComparing(CaseRecord::id).reversed());
@@ -72,21 +72,50 @@ public class CaseRepository {
         return saved;
     }
 
-    /** 修改既有案件（例如補上廠商回覆、改為結案）。 */
-    public synchronized CaseRecord update(CaseRecord updated) throws IOException {
+    /**
+     * 修改既有案件（例如補上廠商回覆、改為結案）。
+     *
+     * @param expectedVersion 開始編輯時看到的版本；跟目前版本不同，代表編輯期間已被改過，拒絕存檔
+     * @throws CaseClosedException 案件已結案（要修改請先 {@link #reopen}）
+     * @throws StaleCaseException  編輯期間案件已被更新
+     */
+    public synchronized CaseRecord update(CaseRecord updated, int expectedVersion) throws IOException {
         List<CaseRecord> all = new ArrayList<>(findAll());
-        int index = -1;
+        int index = indexOf(all, updated.id());
+        CaseRecord current = all.get(index);
+        if (!current.open()) {
+            throw new CaseClosedException(current.id());
+        }
+        if (current.version() != expectedVersion) {
+            throw new StaleCaseException(current.id());
+        }
+        CaseRecord saved = updated.withStatus(updated.status(), current.version() + 1);
+        all.set(index, saved);
+        writeAll(all);
+        return saved;
+    }
+
+    /** 重新開啟已結案的案件，狀態改回「處理中」。 */
+    public synchronized CaseRecord reopen(String id) throws IOException {
+        List<CaseRecord> all = new ArrayList<>(findAll());
+        int index = indexOf(all, id);
+        CaseRecord current = all.get(index);
+        if (current.open()) {
+            return current;
+        }
+        CaseRecord saved = current.withStatus("處理中", current.version() + 1);
+        all.set(index, saved);
+        writeAll(all);
+        return saved;
+    }
+
+    private static int indexOf(List<CaseRecord> all, String id) {
         for (int i = 0; i < all.size(); i++) {
-            if (all.get(i).id().equals(updated.id())) {
-                index = i;
+            if (all.get(i).id().equals(id)) {
+                return i;
             }
         }
-        if (index < 0) {
-            throw new IllegalArgumentException("找不到案件 " + updated.id());
-        }
-        all.set(index, updated);
-        writeAll(all);
-        return updated;
+        throw new IllegalArgumentException("找不到案件 " + id);
     }
 
     /**
@@ -104,7 +133,7 @@ public class CaseRepository {
             for (CaseRecord c : sorted) {
                 printer.printRecord(c.id(), c.date(), c.errorCode(), c.method(), c.carrier(), c.device(),
                         c.model(), c.os(), c.keywords(), c.symptom(), c.cause(), c.handling(), c.reply(),
-                        c.escalatedTo(), c.status());
+                        c.escalatedTo(), c.status(), c.version());
             }
         }
         Files.move(temp, file, StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
@@ -112,7 +141,7 @@ public class CaseRepository {
 
     private static CaseRecord withId(CaseRecord c, String id) {
         return new CaseRecord(id, c.date(), c.errorCode(), c.method(), c.carrier(), c.device(), c.model(), c.os(),
-                c.keywords(), c.symptom(), c.cause(), c.handling(), c.reply(), c.escalatedTo(), c.status());
+                c.keywords(), c.symptom(), c.cause(), c.handling(), c.reply(), c.escalatedTo(), c.status(), 0);
     }
 
     private static String field(CSVRecord r, String name) {
