@@ -3,12 +3,16 @@ package io.github.molu00.loganalyzer;
 import java.io.PrintStream;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
+import java.time.Duration;
+import java.util.List;
 
 /**
  * 程式進入點。
  *
  * 用法：
- *   java -jar log-analyzer.jar generate [輸出資料夾]   產生模擬 Log 與維修公告
+ *   java -jar log-analyzer.jar generate [輸出資料夾]
+ *   java -jar log-analyzer.jar analyze &lt;Log 檔&gt; [--maintenance 維修公告.csv] [--window 分鐘] [--min 筆數]
+ *   java -jar log-analyzer.jar user &lt;Log 檔&gt; &lt;使用者 ID&gt;
  */
 public class Main {
 
@@ -21,14 +25,52 @@ public class Main {
         }
         switch (args[0]) {
             case "generate" -> new SampleLogGenerator().writeTo(Path.of(args.length > 1 ? args[1] : "sample-data"));
+            case "analyze" -> analyze(args);
+            case "user" -> user(args);
             default -> printUsage();
         }
+    }
+
+    private static void analyze(String[] args) throws Exception {
+        if (args.length < 2) {
+            printUsage();
+            return;
+        }
+        Path logFile = Path.of(args[1]);
+        List<MaintenanceWindow> maintenance = List.of();
+        Duration window = Analyzer.ClusterRule.DEFAULT.window();
+        int min = Analyzer.ClusterRule.DEFAULT.minFailures();
+        for (int i = 2; i + 1 < args.length; i += 2) {
+            switch (args[i]) {
+                case "--maintenance" -> maintenance = MaintenanceWindow.load(Path.of(args[i + 1]));
+                case "--window" -> window = Duration.ofMinutes(Long.parseLong(args[i + 1]));
+                case "--min" -> min = Integer.parseInt(args[i + 1]);
+                default -> throw new IllegalArgumentException("不認得的參數：" + args[i]);
+            }
+        }
+        LogParser.Result parsed = new LogParser().parse(logFile);
+        new TextReport(System.out).printFull(new Analyzer(parsed.entries()), parsed, maintenance,
+                new Analyzer.ClusterRule(window, min));
+    }
+
+    private static void user(String[] args) throws Exception {
+        if (args.length < 3) {
+            printUsage();
+            return;
+        }
+        LogParser.Result parsed = new LogParser().parse(Path.of(args[1]));
+        new TextReport(System.out).printUser(new Analyzer(parsed.entries()), args[2]);
     }
 
     private static void printUsage() {
         System.out.println("""
                 用法：
-                  java -jar log-analyzer.jar generate [輸出資料夾]   產生模擬 Log 與維修公告
+                  generate [輸出資料夾]                     產生模擬 Log 與維修公告
+                  analyze <Log 檔> [選項]                   產生異常分析報告
+                      --maintenance <維修公告.csv>          比對電信商維修時段
+                      --window <分鐘>                       集中失敗的時間窗（預設 5）
+                      --min <筆數>                          集中失敗的最低筆數（預設 3）
+                  user <Log 檔> <使用者 ID>                 查詢單一使用者的所有紀錄
                 """);
     }
 }

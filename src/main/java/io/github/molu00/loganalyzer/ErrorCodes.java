@@ -11,16 +11,28 @@ import java.util.Map;
 public final class ErrorCodes {
 
     public enum Side {
-        USER("使用者端"), CARRIER("電信商端"), DEVICE("裝置端"), DATA("資料端"), CONFIG("服務設定"), UNKNOWN("未分類");
+        USER("使用者端", "引導使用者重新操作"),
+        CARRIER("電信商端", "確認電信商是否維修，必要時聯繫電信商"),
+        DEVICE("裝置端", "建議使用者更新手機系統"),
+        DATA("資料端", "請使用者確認門號所屬電信商"),
+        CONFIG("服務設定", "告知使用者改用已開通的驗證方式"),
+        UNKNOWN("未分類", "查看詳細 Log 進一步確認");
 
         private final String label;
+        private final String nextStep;
 
-        Side(String label) {
+        Side(String label, String nextStep) {
             this.label = label;
+            this.nextStep = nextStep;
         }
 
         public String label() {
             return label;
+        }
+
+        /** 遇到這類錯誤時，維運人員建議的下一步。 */
+        public String nextStep() {
+            return nextStep;
         }
     }
 
