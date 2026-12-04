@@ -96,7 +96,7 @@ public class TextReport {
             for (int i = 0; i < a.steps().size(); i++) {
                 out.printf("  %d. %s%n", i + 1, a.steps().get(i));
             }
-            out.println("【知識庫】建議回覆：");
+            out.println("【知識庫】回覆使用單位（內部信件）：");
             out.println("  " + a.reply());
             if (a.needsEscalation()) {
                 out.println("【知識庫】無法排除時轉介：" + a.escalateTo());
