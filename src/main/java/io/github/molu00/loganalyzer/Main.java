@@ -27,7 +27,11 @@ public class Main {
             return;
         }
         switch (args[0]) {
-            case "generate" -> new SampleLogGenerator().writeTo(Path.of(args.length > 1 ? args[1] : "sample-data"));
+            case "generate" -> {
+                Path outDir = Path.of(args.length > 1 ? args[1] : "sample-data");
+                int lines = new SampleLogGenerator().writeTo(outDir);
+                System.out.printf("已產生 %d 行 Log 到 %s%n", lines, outDir.toAbsolutePath());
+            }
             case "analyze" -> analyze(args);
             case "user" -> user(args);
             default -> printUsage();

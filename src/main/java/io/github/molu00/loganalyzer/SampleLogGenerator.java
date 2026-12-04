@@ -52,18 +52,13 @@ public class SampleLogGenerator {
     private final LocalDate day = LocalDate.of(2026, 11, 20);
     private int requestSeq = 0;
 
-    public static void main(String[] args) throws IOException {
-        Path outDir = Path.of(args.length > 0 ? args[0] : "sample-data");
-        new SampleLogGenerator().writeTo(outDir);
-    }
-
-    /** 產生 verify-service.log 與 carrier-maintenance.csv 到指定資料夾。 */
-    public void writeTo(Path outDir) throws IOException {
+    /** 產生 verify-service.log 與 carrier-maintenance.csv 到指定資料夾，回傳 Log 行數。 */
+    public int writeTo(Path outDir) throws IOException {
         Files.createDirectories(outDir);
         List<String> lines = generateLogLines();
         Files.write(outDir.resolve("verify-service.log"), lines, StandardCharsets.UTF_8);
         Files.write(outDir.resolve("carrier-maintenance.csv"), maintenanceLines(), StandardCharsets.UTF_8);
-        System.out.printf("已產生 %d 行 Log 到 %s%n", lines.size(), outDir.toAbsolutePath());
+        return lines.size();
     }
 
     /** 電信商維修公告（只公告了 TEL-A 夜間升級與 TEL-B 下午維護；TEL-C 的異常沒有公告）。 */
