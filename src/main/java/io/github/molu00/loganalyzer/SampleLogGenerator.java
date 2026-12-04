@@ -16,6 +16,10 @@ import java.util.Random;
  * 產生「簡訊驗證服務」的模擬 Log 與電信商維修公告。
  *
  * 所有資料皆為虛構：電信商以 TEL-A／TEL-B／TEL-C 表示，手機型號與錯誤碼也都是自訂的。
+ * 個資欄位（身分證、姓名、手機）一律遮罩後才寫入 Log；生日不寫入 Log（個資最小化原則）。
+ *
+ * 驗證方式：這個虛構服務只開通了「門號認證」與「自然人憑證」，沒有開通「金融憑證」。
+ * 門號認證才需要經過電信商，所以電信商欄位只對門號認證有意義，其他方式記為「-」。
  * 資料中刻意埋入幾種異常情境，讓分析工具有東西可以抓：
  *   1. TEL-B 在公告的維修時段（14:00～14:30）集中失敗
  *   2. TEL-C 在 10:15～10:30 突然集中失敗，但「沒有」公告維修 → 需要主動聯繫電信商
@@ -33,6 +37,13 @@ public class SampleLogGenerator {
     private static final String[] CARRIERS = {"TEL-A", "TEL-B", "TEL-C"};
     private static final String[] MODELS = {"Nova-8", "Nova-9", "Pixelon-5", "Galaxa-S3", "Lumio-2"};
     private static final String[] MODERN_OS = {"12", "13", "14"};
+    private static final String[] SURNAMES = {"王", "李", "陳", "林", "張", "黃", "吳", "劉", "蔡", "楊"};
+    private static final String[] GIVEN = {"明", "華", "婷", "安", "宇", "君", "傑", "芳", "文", "瑜"};
+
+    /** 驗證方式。MOBILE_ID＝門號認證、CITIZEN_CERT＝自然人憑證、FIN_CERT＝金融憑證（本服務未開通）。 */
+    static final String MOBILE_ID = "MOBILE_ID";
+    static final String CITIZEN_CERT = "CITIZEN_CERT";
+    static final String FIN_CERT = "FIN_CERT";
 
     /** 反覆失敗的使用者，用來示範「使用者查詢」功能。 */
     static final String REPEAT_FAIL_USER = "F22****318";
@@ -90,16 +101,21 @@ public class SampleLogGenerator {
 
     private String buildLine(LocalDateTime t) {
         String reqId = String.format("REQ-%06d", ++requestSeq);
+        String method = randomMethod();
         String carrier = CARRIERS[random.nextInt(CARRIERS.length)];
         String model = MODELS[random.nextInt(MODELS.length)];
         // 約 8% 的使用者還在用舊版系統
         String os = random.nextInt(100) < 8 ? "9" : MODERN_OS[random.nextInt(MODERN_OS.length)];
         String user = randomMaskedUser();
+        String name = randomMaskedName();
+        String phone = randomMaskedPhone();
 
-        // 異常時段裡，受影響電信商的使用者驗證不過會一直重試，所以這家的請求會特別多
+        // 異常時段裡，受影響電信商的使用者驗證不過會一直重試，所以這家的門號認證請求會特別多
         if (inWindow(t, "14:00", "14:30") && random.nextInt(100) < 60) {
+            method = MOBILE_ID;
             carrier = "TEL-B";
         } else if (inWindow(t, "10:15", "10:30") && random.nextInt(100) < 60) {
+            method = MOBILE_ID;
             carrier = "TEL-C";
         }
 
@@ -107,15 +123,25 @@ public class SampleLogGenerator {
         boolean repeatUser = t.getHour() >= 9 && t.getHour() < 12 && random.nextInt(100) < 12;
         if (repeatUser) {
             user = REPEAT_FAIL_USER;
+            name = "陳*婷";
+            phone = "0921***563";
+            method = MOBILE_ID;
             carrier = "TEL-A";
             model = "Nova-8";
             os = "14";
         }
 
-        String errorCode = decideError(t, carrier, os, repeatUser);
+        // 只有門號認證會經過電信商
+        if (!method.equals(MOBILE_ID)) {
+            carrier = "-";
+        }
 
-        String base = String.format("%s %-5s [verify-api] reqId=%s user=%s carrier=%s model=%s os=%s",
-                t.format(TIME_FORMAT), errorCode == null ? "INFO" : "ERROR", reqId, user, carrier, model, os);
+        String errorCode = decideError(t, method, carrier, os, repeatUser);
+
+        String base = String.format(
+                "%s %-5s [verify-api] reqId=%s user=%s name=%s phone=%s method=%s carrier=%s model=%s os=%s",
+                t.format(TIME_FORMAT), errorCode == null ? "INFO" : "ERROR",
+                reqId, user, name, phone, method, carrier, model, os);
         if (errorCode == null) {
             return base + " result=SUCCESS";
         }
@@ -123,7 +149,11 @@ public class SampleLogGenerator {
     }
 
     /** 決定這筆請求成功或失敗；回傳 null 代表成功。 */
-    private String decideError(LocalDateTime t, String carrier, String os, boolean repeatUser) {
+    private String decideError(LocalDateTime t, String method, String carrier, String os, boolean repeatUser) {
+        // 情境 5：選了本服務未開通的驗證方式
+        if (method.equals(FIN_CERT)) {
+            return "E5001";
+        }
         // 情境 1：TEL-B 公告維修期間，大多數請求逾時
         if (carrier.equals("TEL-B") && inWindow(t, "14:00", "14:30") && random.nextInt(100) < 85) {
             return "E2001";
@@ -140,7 +170,7 @@ public class SampleLogGenerator {
         if (repeatUser) {
             return "E4001";
         }
-        // 情境 5：一般零星的使用者端錯誤，約 6%
+        // 情境 6：一般零星的使用者端錯誤，約 6%
         int roll = random.nextInt(100);
         if (roll < 3) {
             return "E1001";
@@ -157,6 +187,26 @@ public class SampleLogGenerator {
     private boolean inWindow(LocalDateTime t, String from, String to) {
         LocalTime time = t.toLocalTime();
         return !time.isBefore(LocalTime.parse(from)) && time.isBefore(LocalTime.parse(to));
+    }
+
+    /** 門號認證最常用，自然人憑證次之，少數人會選到未開通的金融憑證。 */
+    private String randomMethod() {
+        int roll = random.nextInt(100);
+        if (roll < 75) {
+            return MOBILE_ID;
+        }
+        if (roll < 93) {
+            return CITIZEN_CERT;
+        }
+        return FIN_CERT;
+    }
+
+    private String randomMaskedName() {
+        return SURNAMES[random.nextInt(SURNAMES.length)] + "*" + GIVEN[random.nextInt(GIVEN.length)];
+    }
+
+    private String randomMaskedPhone() {
+        return String.format("09%02d***%03d", random.nextInt(100), random.nextInt(1000));
     }
 
     private String randomMaskedUser() {

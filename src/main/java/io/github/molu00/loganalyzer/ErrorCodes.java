@@ -6,12 +6,12 @@ import java.util.Map;
  * 錯誤碼對照表（虛構）。
  *
  * 錯誤碼依「問題出在哪一端」分類，方便維運人員判斷下一步要找誰：
- *   E1xxx 使用者端、E2xxx 電信商端、E3xxx 裝置端、E4xxx 資料端
+ *   E1xxx 使用者端、E2xxx 電信商端、E3xxx 裝置端、E4xxx 資料端、E5xxx 服務設定
  */
 public final class ErrorCodes {
 
     public enum Side {
-        USER("使用者端"), CARRIER("電信商端"), DEVICE("裝置端"), DATA("資料端"), UNKNOWN("未分類");
+        USER("使用者端"), CARRIER("電信商端"), DEVICE("裝置端"), DATA("資料端"), CONFIG("服務設定"), UNKNOWN("未分類");
 
         private final String label;
 
@@ -33,7 +33,8 @@ public final class ErrorCodes {
             "E2001", new Info("Carrier gateway timeout", "電信商閘道逾時", Side.CARRIER),
             "E2002", new Info("Carrier gateway error", "電信商回應異常", Side.CARRIER),
             "E3001", new Info("Device not supported", "裝置系統版本不支援", Side.DEVICE),
-            "E4001", new Info("Subscriber data mismatch", "門號與所選電信商資料不符", Side.DATA));
+            "E4001", new Info("Subscriber data mismatch", "門號與所選電信商資料不符", Side.DATA),
+            "E5001", new Info("Verification method not enabled", "驗證方式未開通", Side.CONFIG));
 
     private ErrorCodes() {
     }

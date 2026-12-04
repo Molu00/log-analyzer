@@ -1,324 +1,325 @@
-2026-11-20 00:11:34 INFO  [verify-api] reqId=REQ-000001 user=G10****306 carrier=TEL-A model=Galaxa-S3 os=13 result=SUCCESS
-2026-11-20 00:23:03 INFO  [verify-api] reqId=REQ-000002 user=M25****296 carrier=TEL-C model=Pixelon-5 os=14 result=SUCCESS
-2026-11-20 00:33:18 INFO  [verify-api] reqId=REQ-000003 user=A24****637 carrier=TEL-B model=Galaxa-S3 os=13 result=SUCCESS
-2026-11-20 00:43:34 INFO  [verify-api] reqId=REQ-000004 user=B10****273 carrier=TEL-A model=Galaxa-S3 os=12 result=SUCCESS
-2026-11-20 01:03:45 INFO  [verify-api] reqId=REQ-000005 user=U16****781 carrier=TEL-C model=Nova-9 os=13 result=SUCCESS
-2026-11-20 01:20:49 INFO  [verify-api] reqId=REQ-000006 user=N26****881 carrier=TEL-B model=Pixelon-5 os=13 result=SUCCESS
-2026-11-20 01:37:37 INFO  [verify-api] reqId=REQ-000007 user=N25****998 carrier=TEL-B model=Galaxa-S3 os=14 result=SUCCESS
-2026-11-20 01:58:47 INFO  [verify-api] reqId=REQ-000008 user=X15****101 carrier=TEL-A model=Lumio-2 os=13 result=SUCCESS
-2026-11-20 02:19:11 INFO  [verify-api] reqId=REQ-000009 user=S24****687 carrier=TEL-A model=Nova-8 os=12 result=SUCCESS
-2026-11-20 02:30:41 INFO  [verify-api] reqId=REQ-000010 user=K14****043 carrier=TEL-B model=Galaxa-S3 os=13 result=SUCCESS
-2026-11-20 02:41:29 INFO  [verify-api] reqId=REQ-000011 user=B14****217 carrier=TEL-C model=Nova-9 os=14 result=SUCCESS
-2026-11-20 02:52:58 INFO  [verify-api] reqId=REQ-000012 user=P17****450 carrier=TEL-C model=Lumio-2 os=14 result=SUCCESS
-2026-11-20 03:14:14 ERROR [verify-api] reqId=REQ-000013 user=M17****375 carrier=TEL-A model=Lumio-2 os=14 result=FAIL errorCode=E1001 msg="Invalid OTP"
-2026-11-20 03:33:10 INFO  [verify-api] reqId=REQ-000014 user=P13****682 carrier=TEL-A model=Lumio-2 os=12 result=SUCCESS
-2026-11-20 03:52:16 INFO  [verify-api] reqId=REQ-000015 user=R28****632 carrier=TEL-B model=Nova-9 os=13 result=SUCCESS
-2026-11-20 04:03:08 INFO  [verify-api] reqId=REQ-000016 user=O15****075 carrier=TEL-C model=Nova-8 os=13 result=SUCCESS
-2026-11-20 04:16:26 INFO  [verify-api] reqId=REQ-000017 user=L26****232 carrier=TEL-A model=Galaxa-S3 os=13 result=SUCCESS
-2026-11-20 04:26:26 ERROR [verify-api] reqId=REQ-000018 user=Z27****507 carrier=TEL-A model=Nova-9 os=12 result=FAIL errorCode=E1002 msg="OTP expired"
-2026-11-20 04:36:30 INFO  [verify-api] reqId=REQ-000019 user=C22****733 carrier=TEL-B model=Lumio-2 os=13 result=SUCCESS
-2026-11-20 04:51:55 INFO  [verify-api] reqId=REQ-000020 user=U28****799 carrier=TEL-A model=Galaxa-S3 os=12 result=SUCCESS
-2026-11-20 05:14:53 ERROR [verify-api] reqId=REQ-000021 user=T14****942 carrier=TEL-A model=Galaxa-S3 os=13 result=FAIL errorCode=E1001 msg="Invalid OTP"
-2026-11-20 05:37:38 INFO  [verify-api] reqId=REQ-000022 user=K14****659 carrier=TEL-A model=Lumio-2 os=12 result=SUCCESS
-2026-11-20 05:52:07 INFO  [verify-api] reqId=REQ-000023 user=A14****519 carrier=TEL-A model=Galaxa-S3 os=14 result=SUCCESS
-2026-11-20 06:09:26 INFO  [verify-api] reqId=REQ-000024 user=N27****326 carrier=TEL-A model=Nova-8 os=12 result=SUCCESS
-2026-11-20 06:20:01 INFO  [verify-api] reqId=REQ-000025 user=F11****256 carrier=TEL-C model=Pixelon-5 os=12 result=SUCCESS
-2026-11-20 06:37:00 ERROR [verify-api] reqId=REQ-000026 user=Y12****533 carrier=TEL-C model=Nova-8 os=13 result=FAIL errorCode=E1001 msg="Invalid OTP"
-2026-11-20 06:48:07 INFO  [verify-api] reqId=REQ-000027 user=S19****460 carrier=TEL-B model=Galaxa-S3 os=12 result=SUCCESS
-2026-11-20 06:58:32 ERROR [verify-api] reqId=REQ-000028 user=I27****487 carrier=TEL-C model=Lumio-2 os=9 result=FAIL errorCode=E3001 msg="Device not supported"
-2026-11-20 07:13:30 INFO  [verify-api] reqId=REQ-000029 user=Y15****417 carrier=TEL-B model=Galaxa-S3 os=12 result=SUCCESS
-2026-11-20 07:31:39 INFO  [verify-api] reqId=REQ-000030 user=Q20****680 carrier=TEL-C model=Galaxa-S3 os=12 result=SUCCESS
-2026-11-20 07:52:43 INFO  [verify-api] reqId=REQ-000031 user=Q16****010 carrier=TEL-C model=Pixelon-5 os=13 result=SUCCESS
-2026-11-20 08:07:50 INFO  [verify-api] reqId=REQ-000032 user=W29****722 carrier=TEL-A model=Nova-9 os=13 result=SUCCESS
-2026-11-20 08:11:08 INFO  [verify-api] reqId=REQ-000033 user=H29****522 carrier=TEL-C model=Nova-8 os=14 result=SUCCESS
-2026-11-20 08:15:19 ERROR [verify-api] reqId=REQ-000034 user=T20****061 carrier=TEL-A model=Lumio-2 os=9 result=FAIL errorCode=E3001 msg="Device not supported"
-2026-11-20 08:19:16 INFO  [verify-api] reqId=REQ-000035 user=H22****073 carrier=TEL-A model=Galaxa-S3 os=13 result=SUCCESS
-2026-11-20 08:22:42 INFO  [verify-api] reqId=REQ-000036 user=H24****323 carrier=TEL-A model=Nova-8 os=14 result=SUCCESS
-2026-11-20 08:25:22 ERROR [verify-api] reqId=REQ-000037 user=A29****882 carrier=TEL-B model=Lumio-2 os=12 result=FAIL errorCode=E4001 msg="Subscriber data mismatch"
-2026-11-20 08:28:24 INFO  [verify-api] reqId=REQ-000038 user=W11****993 carrier=TEL-C model=Lumio-2 os=13 result=SUCCESS
-2026-11-20 08:32:02 INFO  [verify-api] reqId=REQ-000039 user=Q24****626 carrier=TEL-C model=Nova-9 os=13 result=SUCCESS
-2026-11-20 08:34:39 INFO  [verify-api] reqId=REQ-000040 user=M21****806 carrier=TEL-C model=Nova-8 os=12 result=SUCCESS
-2026-11-20 08:37:40 INFO  [verify-api] reqId=REQ-000041 user=H12****684 carrier=TEL-B model=Nova-9 os=12 result=SUCCESS
-2026-11-20 08:41:05 INFO  [verify-api] reqId=REQ-000042 user=L13****978 carrier=TEL-A model=Pixelon-5 os=14 result=SUCCESS
-2026-11-20 08:45:04 INFO  [verify-api] reqId=REQ-000043 user=C21****079 carrier=TEL-B model=Nova-8 os=12 result=SUCCESS
-2026-11-20 08:48:49 INFO  [verify-api] reqId=REQ-000044 user=E26****136 carrier=TEL-C model=Galaxa-S3 os=13 result=SUCCESS
-2026-11-20 08:52:59 INFO  [verify-api] reqId=REQ-000045 user=Q13****079 carrier=TEL-A model=Lumio-2 os=13 result=SUCCESS
-2026-11-20 08:56:24 INFO  [verify-api] reqId=REQ-000046 user=R16****106 carrier=TEL-B model=Lumio-2 os=13 result=SUCCESS
-2026-11-20 08:59:43 INFO  [verify-api] reqId=REQ-000047 user=S22****846 carrier=TEL-A model=Pixelon-5 os=13 result=SUCCESS
-2026-11-20 09:03:21 INFO  [verify-api] reqId=REQ-000048 user=Z29****330 carrier=TEL-B model=Nova-9 os=13 result=SUCCESS
-2026-11-20 09:06:42 INFO  [verify-api] reqId=REQ-000049 user=B27****663 carrier=TEL-B model=Nova-8 os=13 result=SUCCESS
-2026-11-20 09:09:49 INFO  [verify-api] reqId=REQ-000050 user=N25****865 carrier=TEL-C model=Nova-8 os=13 result=SUCCESS
-2026-11-20 09:13:36 INFO  [verify-api] reqId=REQ-000051 user=E24****247 carrier=TEL-C model=Galaxa-S3 os=12 result=SUCCESS
-2026-11-20 09:16:39 ERROR [verify-api] reqId=REQ-000052 user=F22****318 carrier=TEL-A model=Nova-8 os=14 result=FAIL errorCode=E4001 msg="Subscriber data mismatch"
-2026-11-20 09:20:25 INFO  [verify-api] reqId=REQ-000053 user=H15****373 carrier=TEL-B model=Nova-8 os=13 result=SUCCESS
-2026-11-20 09:23:01 INFO  [verify-api] reqId=REQ-000054 user=Y26****510 carrier=TEL-C model=Galaxa-S3 os=14 result=SUCCESS
-2026-11-20 09:26:55 INFO  [verify-api] reqId=REQ-000055 user=V12****560 carrier=TEL-C model=Pixelon-5 os=12 result=SUCCESS
-2026-11-20 09:29:35 INFO  [verify-api] reqId=REQ-000056 user=K18****639 carrier=TEL-A model=Nova-9 os=14 result=SUCCESS
-2026-11-20 09:32:08 INFO  [verify-api] reqId=REQ-000057 user=N19****671 carrier=TEL-C model=Lumio-2 os=12 result=SUCCESS
-2026-11-20 09:36:16 INFO  [verify-api] reqId=REQ-000058 user=Y20****587 carrier=TEL-A model=Galaxa-S3 os=13 result=SUCCESS
-2026-11-20 09:40:40 INFO  [verify-api] reqId=REQ-000059 user=S16****987 carrier=TEL-C model=Lumio-2 os=14 result=SUCCESS
-2026-11-20 09:43:43 INFO  [verify-api] reqId=REQ-000060 user=F27****438 carrier=TEL-B model=Lumio-2 os=14 result=SUCCESS
-2026-11-20 09:47:21 INFO  [verify-api] reqId=REQ-000061 user=V11****975 carrier=TEL-B model=Lumio-2 os=14 result=SUCCESS
-2026-11-20 09:50:26 INFO  [verify-api] reqId=REQ-000062 user=L27****504 carrier=TEL-A model=Lumio-2 os=14 result=SUCCESS
-2026-11-20 09:54:25 ERROR [verify-api] reqId=REQ-000063 user=F22****318 carrier=TEL-A model=Nova-8 os=14 result=FAIL errorCode=E4001 msg="Subscriber data mismatch"
-2026-11-20 09:58:44 INFO  [verify-api] reqId=REQ-000064 user=R26****863 carrier=TEL-C model=Pixelon-5 os=12 result=SUCCESS
-2026-11-20 10:02:39 ERROR [verify-api] reqId=REQ-000065 user=F22****318 carrier=TEL-A model=Nova-8 os=14 result=FAIL errorCode=E4001 msg="Subscriber data mismatch"
-2026-11-20 10:06:56 ERROR [verify-api] reqId=REQ-000066 user=R29****518 carrier=TEL-A model=Nova-9 os=13 result=FAIL errorCode=E1001 msg="Invalid OTP"
-2026-11-20 10:10:27 INFO  [verify-api] reqId=REQ-000067 user=K20****172 carrier=TEL-A model=Nova-9 os=12 result=SUCCESS
-2026-11-20 10:13:30 ERROR [verify-api] reqId=REQ-000068 user=F22****318 carrier=TEL-A model=Nova-8 os=14 result=FAIL errorCode=E4001 msg="Subscriber data mismatch"
-2026-11-20 10:17:56 ERROR [verify-api] reqId=REQ-000069 user=Z22****696 carrier=TEL-C model=Nova-9 os=14 result=FAIL errorCode=E2002 msg="Carrier gateway error"
-2026-11-20 10:18:41 ERROR [verify-api] reqId=REQ-000070 user=I23****444 carrier=TEL-C model=Nova-8 os=13 result=FAIL errorCode=E2002 msg="Carrier gateway error"
-2026-11-20 10:19:30 ERROR [verify-api] reqId=REQ-000071 user=F22****318 carrier=TEL-A model=Nova-8 os=14 result=FAIL errorCode=E4001 msg="Subscriber data mismatch"
-2026-11-20 10:20:23 ERROR [verify-api] reqId=REQ-000072 user=L17****153 carrier=TEL-C model=Nova-9 os=13 result=FAIL errorCode=E2002 msg="Carrier gateway error"
-2026-11-20 10:20:51 INFO  [verify-api] reqId=REQ-000073 user=Z28****313 carrier=TEL-B model=Galaxa-S3 os=13 result=SUCCESS
-2026-11-20 10:21:16 INFO  [verify-api] reqId=REQ-000074 user=C15****812 carrier=TEL-C model=Pixelon-5 os=12 result=SUCCESS
-2026-11-20 10:21:41 ERROR [verify-api] reqId=REQ-000075 user=N15****001 carrier=TEL-C model=Lumio-2 os=13 result=FAIL errorCode=E2002 msg="Carrier gateway error"
-2026-11-20 10:22:15 INFO  [verify-api] reqId=REQ-000076 user=X21****248 carrier=TEL-C model=Nova-9 os=12 result=SUCCESS
-2026-11-20 10:22:52 INFO  [verify-api] reqId=REQ-000077 user=W13****968 carrier=TEL-B model=Pixelon-5 os=13 result=SUCCESS
-2026-11-20 10:23:45 INFO  [verify-api] reqId=REQ-000078 user=R16****217 carrier=TEL-C model=Pixelon-5 os=12 result=SUCCESS
-2026-11-20 10:24:32 ERROR [verify-api] reqId=REQ-000079 user=C20****403 carrier=TEL-C model=Lumio-2 os=12 result=FAIL errorCode=E2002 msg="Carrier gateway error"
-2026-11-20 10:25:09 INFO  [verify-api] reqId=REQ-000080 user=B18****006 carrier=TEL-B model=Galaxa-S3 os=12 result=SUCCESS
-2026-11-20 10:25:51 ERROR [verify-api] reqId=REQ-000081 user=F22****318 carrier=TEL-A model=Nova-8 os=14 result=FAIL errorCode=E4001 msg="Subscriber data mismatch"
-2026-11-20 10:26:36 ERROR [verify-api] reqId=REQ-000082 user=F22****318 carrier=TEL-A model=Nova-8 os=14 result=FAIL errorCode=E4001 msg="Subscriber data mismatch"
-2026-11-20 10:26:59 ERROR [verify-api] reqId=REQ-000083 user=R15****407 carrier=TEL-C model=Galaxa-S3 os=9 result=FAIL errorCode=E2002 msg="Carrier gateway error"
-2026-11-20 10:27:29 INFO  [verify-api] reqId=REQ-000084 user=C17****688 carrier=TEL-C model=Lumio-2 os=14 result=SUCCESS
-2026-11-20 10:27:53 ERROR [verify-api] reqId=REQ-000085 user=H27****883 carrier=TEL-C model=Nova-8 os=12 result=FAIL errorCode=E2002 msg="Carrier gateway error"
-2026-11-20 10:28:51 INFO  [verify-api] reqId=REQ-000086 user=E29****982 carrier=TEL-A model=Galaxa-S3 os=14 result=SUCCESS
-2026-11-20 10:29:19 ERROR [verify-api] reqId=REQ-000087 user=E13****810 carrier=TEL-C model=Pixelon-5 os=14 result=FAIL errorCode=E2002 msg="Carrier gateway error"
-2026-11-20 10:30:15 INFO  [verify-api] reqId=REQ-000088 user=Q21****697 carrier=TEL-B model=Galaxa-S3 os=13 result=SUCCESS
-2026-11-20 10:32:48 INFO  [verify-api] reqId=REQ-000089 user=I17****885 carrier=TEL-B model=Galaxa-S3 os=14 result=SUCCESS
-2026-11-20 10:37:08 INFO  [verify-api] reqId=REQ-000090 user=G24****761 carrier=TEL-C model=Pixelon-5 os=13 result=SUCCESS
-2026-11-20 10:41:34 ERROR [verify-api] reqId=REQ-000091 user=F22****318 carrier=TEL-A model=Nova-8 os=14 result=FAIL errorCode=E4001 msg="Subscriber data mismatch"
-2026-11-20 10:44:50 ERROR [verify-api] reqId=REQ-000092 user=F22****318 carrier=TEL-A model=Nova-8 os=14 result=FAIL errorCode=E4001 msg="Subscriber data mismatch"
-2026-11-20 10:48:26 INFO  [verify-api] reqId=REQ-000093 user=L11****602 carrier=TEL-C model=Lumio-2 os=12 result=SUCCESS
-2026-11-20 10:52:39 ERROR [verify-api] reqId=REQ-000094 user=N12****171 carrier=TEL-A model=Galaxa-S3 os=9 result=FAIL errorCode=E3001 msg="Device not supported"
-2026-11-20 10:55:25 INFO  [verify-api] reqId=REQ-000095 user=B13****603 carrier=TEL-C model=Pixelon-5 os=9 result=SUCCESS
-2026-11-20 10:59:40 INFO  [verify-api] reqId=REQ-000096 user=U15****848 carrier=TEL-C model=Nova-8 os=14 result=SUCCESS
-2026-11-20 11:03:38 ERROR [verify-api] reqId=REQ-000097 user=L25****693 carrier=TEL-C model=Lumio-2 os=9 result=FAIL errorCode=E3001 msg="Device not supported"
-2026-11-20 11:07:08 INFO  [verify-api] reqId=REQ-000098 user=H22****240 carrier=TEL-A model=Lumio-2 os=13 result=SUCCESS
-2026-11-20 11:10:42 INFO  [verify-api] reqId=REQ-000099 user=V20****656 carrier=TEL-B model=Galaxa-S3 os=14 result=SUCCESS
-2026-11-20 11:15:00 INFO  [verify-api] reqId=REQ-000100 user=J22****058 carrier=TEL-B model=Pixelon-5 os=14 result=SUCCESS
-2026-11-20 11:18:53 INFO  [verify-api] reqId=REQ-000101 user=L29****522 carrier=TEL-A model=Nova-9 os=14 result=SUCCESS
-2026-11-20 11:22:47 INFO  [verify-api] reqId=REQ-000102 user=L20****907 carrier=TEL-C model=Nova-9 os=12 result=SUCCESS
-2026-11-20 11:26:40 INFO  [verify-api] reqId=REQ-000103 user=N19****179 carrier=TEL-B model=Nova-9 os=14 result=SUCCESS
-2026-11-20 11:30:03 INFO  [verify-api] reqId=REQ-000104 user=A17****693 carrier=TEL-B model=Pixelon-5 os=14 result=SUCCESS
-2026-11-20 11:34:05 INFO  [verify-api] reqId=REQ-000105 user=T27****422 carrier=TEL-A model=Nova-9 os=12 result=SUCCESS
-2026-11-20 11:36:38 INFO  [verify-api] reqId=REQ-000106 user=M11****364 carrier=TEL-A model=Pixelon-5 os=12 result=SUCCESS
-2026-11-20 11:41:02 ERROR [verify-api] reqId=REQ-000107 user=X23****852 carrier=TEL-B model=Nova-9 os=9 result=FAIL errorCode=E3001 msg="Device not supported"
-2026-11-20 11:44:21 INFO  [verify-api] reqId=REQ-000108 user=C17****935 carrier=TEL-B model=Pixelon-5 os=12 result=SUCCESS
-2026-11-20 11:48:17 INFO  [verify-api] reqId=REQ-000109 user=S16****727 carrier=TEL-A model=Nova-8 os=13 result=SUCCESS
-2026-11-20 11:51:50 INFO  [verify-api] reqId=REQ-000110 user=L20****707 carrier=TEL-A model=Galaxa-S3 os=13 result=SUCCESS
-2026-11-20 11:55:24 INFO  [verify-api] reqId=REQ-000111 user=J10****083 carrier=TEL-B model=Lumio-2 os=14 result=SUCCESS
-2026-11-20 11:58:11 INFO  [verify-api] reqId=REQ-000112 user=A26****923 carrier=TEL-B model=Pixelon-5 os=12 result=SUCCESS
-2026-11-20 12:01:50 INFO  [verify-api] reqId=REQ-000113 user=L14****765 carrier=TEL-C model=Nova-9 os=12 result=SUCCESS
-2026-11-20 12:04:51 INFO  [verify-api] reqId=REQ-000114 user=K24****055 carrier=TEL-B model=Galaxa-S3 os=14 result=SUCCESS
-2026-11-20 12:08:31 INFO  [verify-api] reqId=REQ-000115 user=O27****671 carrier=TEL-C model=Nova-8 os=12 result=SUCCESS
-2026-11-20 12:12:24 INFO  [verify-api] reqId=REQ-000116 user=J28****435 carrier=TEL-C model=Nova-9 os=14 result=SUCCESS
-2026-11-20 12:16:10 INFO  [verify-api] reqId=REQ-000117 user=L20****826 carrier=TEL-C model=Galaxa-S3 os=13 result=SUCCESS
-2026-11-20 12:18:53 INFO  [verify-api] reqId=REQ-000118 user=O28****934 carrier=TEL-B model=Nova-9 os=14 result=SUCCESS
-2026-11-20 12:21:58 INFO  [verify-api] reqId=REQ-000119 user=B26****539 carrier=TEL-B model=Pixelon-5 os=13 result=SUCCESS
-2026-11-20 12:25:54 INFO  [verify-api] reqId=REQ-000120 user=J15****943 carrier=TEL-C model=Galaxa-S3 os=14 result=SUCCESS
-2026-11-20 12:29:39 INFO  [verify-api] reqId=REQ-000121 user=L18****057 carrier=TEL-B model=Pixelon-5 os=13 result=SUCCESS
-2026-11-20 12:32:57 INFO  [verify-api] reqId=REQ-000122 user=R16****320 carrier=TEL-C model=Galaxa-S3 os=12 result=SUCCESS
-2026-11-20 12:35:36 ERROR [verify-api] reqId=REQ-000123 user=L20****292 carrier=TEL-C model=Galaxa-S3 os=13 result=FAIL errorCode=E1001 msg="Invalid OTP"
-2026-11-20 12:39:52 ERROR [verify-api] reqId=REQ-000124 user=C10****483 carrier=TEL-A model=Galaxa-S3 os=13 result=FAIL errorCode=E4001 msg="Subscriber data mismatch"
-2026-11-20 12:42:35 INFO  [verify-api] reqId=REQ-000125 user=P27****130 carrier=TEL-A model=Galaxa-S3 os=14 result=SUCCESS
-2026-11-20 12:45:44 INFO  [verify-api] reqId=REQ-000126 user=X26****518 carrier=TEL-C model=Lumio-2 os=14 result=SUCCESS
-2026-11-20 12:48:54 INFO  [verify-api] reqId=REQ-000127 user=F23****342 carrier=TEL-A model=Lumio-2 os=12 result=SUCCESS
-2026-11-20 12:52:25 INFO  [verify-api] reqId=REQ-000128 user=N23****104 carrier=TEL-A model=Galaxa-S3 os=12 result=SUCCESS
-2026-11-20 12:55:12 INFO  [verify-api] reqId=REQ-000129 user=I28****164 carrier=TEL-A model=Nova-9 os=14 result=SUCCESS
-2026-11-20 12:59:09 INFO  [verify-api] reqId=REQ-000130 user=G26****750 carrier=TEL-A model=Pixelon-5 os=12 result=SUCCESS
-2026-11-20 13:02:24 INFO  [verify-api] reqId=REQ-000131 user=H27****469 carrier=TEL-C model=Pixelon-5 os=13 result=SUCCESS
-2026-11-20 13:05:09 INFO  [verify-api] reqId=REQ-000132 user=Z13****142 carrier=TEL-A model=Lumio-2 os=13 result=SUCCESS
-2026-11-20 13:08:36 INFO  [verify-api] reqId=REQ-000133 user=R21****171 carrier=TEL-B model=Pixelon-5 os=13 result=SUCCESS
-2026-11-20 13:11:34 INFO  [verify-api] reqId=REQ-000134 user=R25****471 carrier=TEL-A model=Galaxa-S3 os=13 result=SUCCESS
-2026-11-20 13:15:21 INFO  [verify-api] reqId=REQ-000135 user=X10****905 carrier=TEL-A model=Lumio-2 os=12 result=SUCCESS
-2026-11-20 13:19:23 INFO  [verify-api] reqId=REQ-000136 user=P21****107 carrier=TEL-C model=Nova-8 os=13 result=SUCCESS
-2026-11-20 13:23:27 INFO  [verify-api] reqId=REQ-000137 user=F21****626 carrier=TEL-B model=Nova-9 os=14 result=SUCCESS
-2026-11-20 13:26:02 INFO  [verify-api] reqId=REQ-000138 user=P19****106 carrier=TEL-B model=Pixelon-5 os=12 result=SUCCESS
-2026-11-20 13:30:24 INFO  [verify-api] reqId=REQ-000139 user=U17****996 carrier=TEL-C model=Pixelon-5 os=14 result=SUCCESS
-2026-11-20 13:34:43 INFO  [verify-api] reqId=REQ-000140 user=V27****356 carrier=TEL-A model=Lumio-2 os=12 result=SUCCESS
-2026-11-20 13:39:11 INFO  [verify-api] reqId=REQ-000141 user=Q10****049 carrier=TEL-B model=Pixelon-5 os=12 result=SUCCESS
-2026-11-20 13:43:05 INFO  [verify-api] reqId=REQ-000142 user=H29****691 carrier=TEL-B model=Lumio-2 os=13 result=SUCCESS
-2026-11-20 13:45:57 INFO  [verify-api] reqId=REQ-000143 user=O20****554 carrier=TEL-A model=Nova-9 os=13 result=SUCCESS
-2026-11-20 13:50:13 INFO  [verify-api] reqId=REQ-000144 user=J25****562 carrier=TEL-C model=Nova-9 os=14 result=SUCCESS
-2026-11-20 13:53:53 INFO  [verify-api] reqId=REQ-000145 user=V25****840 carrier=TEL-B model=Galaxa-S3 os=12 result=SUCCESS
-2026-11-20 13:56:34 INFO  [verify-api] reqId=REQ-000146 user=Y21****237 carrier=TEL-A model=Nova-8 os=12 result=SUCCESS
-2026-11-20 13:59:49 INFO  [verify-api] reqId=REQ-000147 user=R21****552 carrier=TEL-B model=Lumio-2 os=13 result=SUCCESS
-2026-11-20 14:03:42 ERROR [verify-api] reqId=REQ-000148 user=P20****638 carrier=TEL-B model=Lumio-2 os=13 result=FAIL errorCode=E2001 msg="Carrier gateway timeout"
-2026-11-20 14:04:11 ERROR [verify-api] reqId=REQ-000149 user=C20****423 carrier=TEL-B model=Pixelon-5 os=13 result=FAIL errorCode=E2001 msg="Carrier gateway timeout"
-2026-11-20 14:04:40 INFO  [verify-api] reqId=REQ-000150 user=H16****555 carrier=TEL-A model=Pixelon-5 os=13 result=SUCCESS
-2026-11-20 14:05:28 INFO  [verify-api] reqId=REQ-000151 user=V23****320 carrier=TEL-C model=Pixelon-5 os=13 result=SUCCESS
-2026-11-20 14:06:25 ERROR [verify-api] reqId=REQ-000152 user=G19****770 carrier=TEL-B model=Galaxa-S3 os=14 result=FAIL errorCode=E2001 msg="Carrier gateway timeout"
-2026-11-20 14:06:45 INFO  [verify-api] reqId=REQ-000153 user=H21****263 carrier=TEL-C model=Galaxa-S3 os=12 result=SUCCESS
-2026-11-20 14:07:42 INFO  [verify-api] reqId=REQ-000154 user=N23****410 carrier=TEL-A model=Nova-8 os=14 result=SUCCESS
-2026-11-20 14:08:21 ERROR [verify-api] reqId=REQ-000155 user=X29****351 carrier=TEL-B model=Pixelon-5 os=13 result=FAIL errorCode=E2001 msg="Carrier gateway timeout"
-2026-11-20 14:08:52 ERROR [verify-api] reqId=REQ-000156 user=D18****851 carrier=TEL-B model=Nova-9 os=13 result=FAIL errorCode=E2001 msg="Carrier gateway timeout"
-2026-11-20 14:09:22 ERROR [verify-api] reqId=REQ-000157 user=O24****061 carrier=TEL-B model=Pixelon-5 os=12 result=FAIL errorCode=E2001 msg="Carrier gateway timeout"
-2026-11-20 14:10:09 INFO  [verify-api] reqId=REQ-000158 user=N13****892 carrier=TEL-A model=Nova-8 os=14 result=SUCCESS
-2026-11-20 14:10:52 ERROR [verify-api] reqId=REQ-000159 user=C23****310 carrier=TEL-B model=Pixelon-5 os=13 result=FAIL errorCode=E2001 msg="Carrier gateway timeout"
-2026-11-20 14:11:30 ERROR [verify-api] reqId=REQ-000160 user=I29****826 carrier=TEL-B model=Lumio-2 os=13 result=FAIL errorCode=E2001 msg="Carrier gateway timeout"
-2026-11-20 14:12:01 INFO  [verify-api] reqId=REQ-000161 user=T24****228 carrier=TEL-B model=Lumio-2 os=13 result=SUCCESS
-2026-11-20 14:12:47 INFO  [verify-api] reqId=REQ-000162 user=G23****802 carrier=TEL-C model=Galaxa-S3 os=12 result=SUCCESS
-2026-11-20 14:13:22 INFO  [verify-api] reqId=REQ-000163 user=D16****361 carrier=TEL-C model=Nova-8 os=14 result=SUCCESS
-2026-11-20 14:14:10 ERROR [verify-api] reqId=REQ-000164 user=G13****422 carrier=TEL-B model=Nova-9 os=12 result=FAIL errorCode=E2001 msg="Carrier gateway timeout"
-2026-11-20 14:14:40 ERROR [verify-api] reqId=REQ-000165 user=N11****438 carrier=TEL-B model=Nova-9 os=12 result=FAIL errorCode=E2001 msg="Carrier gateway timeout"
-2026-11-20 14:15:08 ERROR [verify-api] reqId=REQ-000166 user=G17****523 carrier=TEL-B model=Nova-9 os=9 result=FAIL errorCode=E2001 msg="Carrier gateway timeout"
-2026-11-20 14:15:38 ERROR [verify-api] reqId=REQ-000167 user=L29****161 carrier=TEL-B model=Nova-8 os=13 result=FAIL errorCode=E2001 msg="Carrier gateway timeout"
-2026-11-20 14:16:19 INFO  [verify-api] reqId=REQ-000168 user=R23****119 carrier=TEL-A model=Nova-8 os=14 result=SUCCESS
-2026-11-20 14:16:43 ERROR [verify-api] reqId=REQ-000169 user=B10****439 carrier=TEL-B model=Nova-9 os=9 result=FAIL errorCode=E2001 msg="Carrier gateway timeout"
-2026-11-20 14:17:35 ERROR [verify-api] reqId=REQ-000170 user=U27****217 carrier=TEL-B model=Nova-9 os=12 result=FAIL errorCode=E2001 msg="Carrier gateway timeout"
-2026-11-20 14:18:15 ERROR [verify-api] reqId=REQ-000171 user=I26****376 carrier=TEL-B model=Nova-9 os=14 result=FAIL errorCode=E2001 msg="Carrier gateway timeout"
-2026-11-20 14:19:02 ERROR [verify-api] reqId=REQ-000172 user=K13****433 carrier=TEL-B model=Galaxa-S3 os=14 result=FAIL errorCode=E2001 msg="Carrier gateway timeout"
-2026-11-20 14:19:22 ERROR [verify-api] reqId=REQ-000173 user=I23****148 carrier=TEL-B model=Nova-9 os=13 result=FAIL errorCode=E2001 msg="Carrier gateway timeout"
-2026-11-20 14:20:04 ERROR [verify-api] reqId=REQ-000174 user=A10****181 carrier=TEL-B model=Galaxa-S3 os=14 result=FAIL errorCode=E2001 msg="Carrier gateway timeout"
-2026-11-20 14:20:57 ERROR [verify-api] reqId=REQ-000175 user=S13****703 carrier=TEL-B model=Lumio-2 os=14 result=FAIL errorCode=E2001 msg="Carrier gateway timeout"
-2026-11-20 14:21:39 ERROR [verify-api] reqId=REQ-000176 user=Y11****514 carrier=TEL-B model=Pixelon-5 os=12 result=FAIL errorCode=E2001 msg="Carrier gateway timeout"
-2026-11-20 14:22:07 ERROR [verify-api] reqId=REQ-000177 user=T28****964 carrier=TEL-B model=Lumio-2 os=12 result=FAIL errorCode=E2001 msg="Carrier gateway timeout"
-2026-11-20 14:22:45 INFO  [verify-api] reqId=REQ-000178 user=V17****740 carrier=TEL-B model=Lumio-2 os=12 result=SUCCESS
-2026-11-20 14:23:36 ERROR [verify-api] reqId=REQ-000179 user=P29****146 carrier=TEL-B model=Pixelon-5 os=9 result=FAIL errorCode=E2001 msg="Carrier gateway timeout"
-2026-11-20 14:24:23 ERROR [verify-api] reqId=REQ-000180 user=V27****467 carrier=TEL-B model=Lumio-2 os=14 result=FAIL errorCode=E2001 msg="Carrier gateway timeout"
-2026-11-20 14:24:55 ERROR [verify-api] reqId=REQ-000181 user=E11****040 carrier=TEL-B model=Pixelon-5 os=13 result=FAIL errorCode=E2001 msg="Carrier gateway timeout"
-2026-11-20 14:25:52 INFO  [verify-api] reqId=REQ-000182 user=I13****151 carrier=TEL-C model=Nova-9 os=13 result=SUCCESS
-2026-11-20 14:26:20 ERROR [verify-api] reqId=REQ-000183 user=M15****474 carrier=TEL-B model=Pixelon-5 os=13 result=FAIL errorCode=E4001 msg="Subscriber data mismatch"
-2026-11-20 14:26:43 ERROR [verify-api] reqId=REQ-000184 user=I29****035 carrier=TEL-B model=Nova-9 os=12 result=FAIL errorCode=E2001 msg="Carrier gateway timeout"
-2026-11-20 14:27:30 INFO  [verify-api] reqId=REQ-000185 user=H26****343 carrier=TEL-C model=Pixelon-5 os=14 result=SUCCESS
-2026-11-20 14:28:15 ERROR [verify-api] reqId=REQ-000186 user=U22****631 carrier=TEL-B model=Lumio-2 os=14 result=FAIL errorCode=E2001 msg="Carrier gateway timeout"
-2026-11-20 14:28:55 ERROR [verify-api] reqId=REQ-000187 user=L26****602 carrier=TEL-B model=Nova-8 os=13 result=FAIL errorCode=E2001 msg="Carrier gateway timeout"
-2026-11-20 14:29:44 ERROR [verify-api] reqId=REQ-000188 user=B26****498 carrier=TEL-B model=Lumio-2 os=14 result=FAIL errorCode=E2001 msg="Carrier gateway timeout"
-2026-11-20 14:30:04 INFO  [verify-api] reqId=REQ-000189 user=I27****570 carrier=TEL-A model=Nova-9 os=13 result=SUCCESS
-2026-11-20 14:33:34 INFO  [verify-api] reqId=REQ-000190 user=E10****187 carrier=TEL-B model=Nova-8 os=13 result=SUCCESS
-2026-11-20 14:37:37 INFO  [verify-api] reqId=REQ-000191 user=N15****793 carrier=TEL-C model=Galaxa-S3 os=12 result=SUCCESS
-2026-11-20 14:40:46 ERROR [verify-api] reqId=REQ-000192 user=K23****128 carrier=TEL-C model=Pixelon-5 os=12 result=FAIL errorCode=E4001 msg="Subscriber data mismatch"
-2026-11-20 14:45:11 INFO  [verify-api] reqId=REQ-000193 user=X28****960 carrier=TEL-A model=Pixelon-5 os=12 result=SUCCESS
-2026-11-20 14:49:15 INFO  [verify-api] reqId=REQ-000194 user=Y19****260 carrier=TEL-B model=Galaxa-S3 os=14 result=SUCCESS
-2026-11-20 14:52:53 INFO  [verify-api] reqId=REQ-000195 user=N21****692 carrier=TEL-C model=Galaxa-S3 os=13 result=SUCCESS
-2026-11-20 14:57:20 INFO  [verify-api] reqId=REQ-000196 user=P12****758 carrier=TEL-B model=Pixelon-5 os=13 result=SUCCESS
-2026-11-20 15:01:40 INFO  [verify-api] reqId=REQ-000197 user=E27****044 carrier=TEL-B model=Pixelon-5 os=12 result=SUCCESS
-2026-11-20 15:05:32 INFO  [verify-api] reqId=REQ-000198 user=C16****337 carrier=TEL-A model=Lumio-2 os=13 result=SUCCESS
-2026-11-20 15:08:34 INFO  [verify-api] reqId=REQ-000199 user=H22****572 carrier=TEL-C model=Lumio-2 os=12 result=SUCCESS
-2026-11-20 15:12:07 INFO  [verify-api] reqId=REQ-000200 user=V13****797 carrier=TEL-C model=Nova-8 os=14 result=SUCCESS
-2026-11-20 15:16:23 INFO  [verify-api] reqId=REQ-000201 user=S16****114 carrier=TEL-B model=Galaxa-S3 os=13 result=SUCCESS
-2026-11-20 15:19:01 INFO  [verify-api] reqId=REQ-000202 user=F24****384 carrier=TEL-A model=Lumio-2 os=13 result=SUCCESS
-2026-11-20 15:22:44 INFO  [verify-api] reqId=REQ-000203 user=A17****168 carrier=TEL-B model=Pixelon-5 os=13 result=SUCCESS
-2026-11-20 15:26:47 INFO  [verify-api] reqId=REQ-000204 user=E19****327 carrier=TEL-A model=Lumio-2 os=13 result=SUCCESS
-2026-11-20 15:31:05 INFO  [verify-api] reqId=REQ-000205 user=I11****334 carrier=TEL-C model=Galaxa-S3 os=12 result=SUCCESS
-2026-11-20 15:34:11 ERROR [verify-api] reqId=REQ-000206 user=O21****412 carrier=TEL-C model=Lumio-2 os=14 result=FAIL errorCode=E1002 msg="OTP expired"
-2026-11-20 15:37:34 INFO  [verify-api] reqId=REQ-000207 user=A10****267 carrier=TEL-A model=Nova-9 os=9 result=SUCCESS
-2026-11-20 15:40:10 INFO  [verify-api] reqId=REQ-000208 user=I27****933 carrier=TEL-B model=Pixelon-5 os=14 result=SUCCESS
-2026-11-20 15:43:58 INFO  [verify-api] reqId=REQ-000209 user=A12****119 carrier=TEL-A model=Nova-9 os=14 result=SUCCESS
-2026-11-20 15:47:44 INFO  [verify-api] reqId=REQ-000210 user=N20****767 carrier=TEL-B model=Nova-9 os=9 result=SUCCESS
-2026-11-20 15:51:18 INFO  [verify-api] reqId=REQ-000211 user=G13****088 carrier=TEL-A model=Nova-9 os=13 result=SUCCESS
-2026-11-20 15:54:17 INFO  [verify-api] reqId=REQ-000212 user=I27****629 carrier=TEL-B model=Pixelon-5 os=13 result=SUCCESS
-2026-11-20 15:57:37 INFO  [verify-api] reqId=REQ-000213 user=H12****119 carrier=TEL-B model=Galaxa-S3 os=14 result=SUCCESS
-2026-11-20 16:01:01 INFO  [verify-api] reqId=REQ-000214 user=T21****680 carrier=TEL-C model=Pixelon-5 os=14 result=SUCCESS
-2026-11-20 16:03:35 INFO  [verify-api] reqId=REQ-000215 user=J16****791 carrier=TEL-C model=Lumio-2 os=12 result=SUCCESS
-2026-11-20 16:06:19 INFO  [verify-api] reqId=REQ-000216 user=V15****805 carrier=TEL-A model=Lumio-2 os=12 result=SUCCESS
-2026-11-20 16:10:01 INFO  [verify-api] reqId=REQ-000217 user=W15****689 carrier=TEL-A model=Nova-9 os=12 result=SUCCESS
-2026-11-20 16:12:37 ERROR [verify-api] reqId=REQ-000218 user=B17****797 carrier=TEL-A model=Lumio-2 os=12 result=FAIL errorCode=E1001 msg="Invalid OTP"
-2026-11-20 16:16:59 INFO  [verify-api] reqId=REQ-000219 user=Q11****942 carrier=TEL-A model=Galaxa-S3 os=13 result=SUCCESS
-2026-11-20 16:19:30 INFO  [verify-api] reqId=REQ-000220 user=B26****965 carrier=TEL-B model=Galaxa-S3 os=12 result=SUCCESS
-2026-11-20 16:22:18 INFO  [verify-api] reqId=REQ-000221 user=A22****770 carrier=TEL-B model=Galaxa-S3 os=13 result=SUCCESS
-2026-11-20 16:26:13 INFO  [verify-api] reqId=REQ-000222 user=O15****587 carrier=TEL-C model=Nova-8 os=12 result=SUCCESS
-2026-11-20 16:29:12 INFO  [verify-api] reqId=REQ-000223 user=Z25****376 carrier=TEL-A model=Nova-8 os=14 result=SUCCESS
-2026-11-20 16:33:00 INFO  [verify-api] reqId=REQ-000224 user=F26****960 carrier=TEL-C model=Nova-8 os=14 result=SUCCESS
-2026-11-20 16:35:44 INFO  [verify-api] reqId=REQ-000225 user=X28****224 carrier=TEL-A model=Pixelon-5 os=13 result=SUCCESS
-2026-11-20 16:39:36 INFO  [verify-api] reqId=REQ-000226 user=J17****880 carrier=TEL-B model=Nova-8 os=12 result=SUCCESS
-2026-11-20 16:42:42 INFO  [verify-api] reqId=REQ-000227 user=V19****314 carrier=TEL-C model=Lumio-2 os=12 result=SUCCESS
-2026-11-20 16:45:43 ERROR [verify-api] reqId=REQ-000228 user=D19****793 carrier=TEL-B model=Nova-8 os=9 result=FAIL errorCode=E3001 msg="Device not supported"
-2026-11-20 16:49:32 INFO  [verify-api] reqId=REQ-000229 user=L23****815 carrier=TEL-C model=Nova-8 os=13 result=SUCCESS
-2026-11-20 16:53:22 INFO  [verify-api] reqId=REQ-000230 user=R27****264 carrier=TEL-C model=Pixelon-5 os=14 result=SUCCESS
-2026-11-20 16:56:51 INFO  [verify-api] reqId=REQ-000231 user=J27****679 carrier=TEL-A model=Galaxa-S3 os=13 result=SUCCESS
-2026-11-20 17:00:05 INFO  [verify-api] reqId=REQ-000232 user=Z27****560 carrier=TEL-C model=Lumio-2 os=14 result=SUCCESS
-2026-11-20 17:03:47 INFO  [verify-api] reqId=REQ-000233 user=N25****727 carrier=TEL-B model=Galaxa-S3 os=14 result=SUCCESS
-2026-11-20 17:06:39 INFO  [verify-api] reqId=REQ-000234 user=Q21****707 carrier=TEL-A model=Nova-9 os=14 result=SUCCESS
-2026-11-20 17:09:15 INFO  [verify-api] reqId=REQ-000235 user=S24****213 carrier=TEL-B model=Pixelon-5 os=13 result=SUCCESS
-2026-11-20 17:12:25 INFO  [verify-api] reqId=REQ-000236 user=D24****963 carrier=TEL-B model=Nova-8 os=13 result=SUCCESS
-2026-11-20 17:16:54 INFO  [verify-api] reqId=REQ-000237 user=X13****533 carrier=TEL-C model=Galaxa-S3 os=14 result=SUCCESS
-2026-11-20 17:19:33 INFO  [verify-api] reqId=REQ-000238 user=U16****506 carrier=TEL-A model=Pixelon-5 os=14 result=SUCCESS
-2026-11-20 17:23:05 INFO  [verify-api] reqId=REQ-000239 user=D22****389 carrier=TEL-C model=Lumio-2 os=12 result=SUCCESS
-2026-11-20 17:26:54 ERROR [verify-api] reqId=REQ-000240 user=L26****350 carrier=TEL-A model=Nova-8 os=12 result=FAIL errorCode=E1001 msg="Invalid OTP"
-2026-11-20 17:29:36 INFO  [verify-api] reqId=REQ-000241 user=U11****673 carrier=TEL-C model=Galaxa-S3 os=12 result=SUCCESS
-2026-11-20 17:32:07 INFO  [verify-api] reqId=REQ-000242 user=M13****961 carrier=TEL-C model=Nova-9 os=14 result=SUCCESS
-2026-11-20 17:34:58 INFO  [verify-api] reqId=REQ-000243 user=Y17****625 carrier=TEL-A model=Galaxa-S3 os=12 result=SUCCESS
-2026-11-20 17:38:35 INFO  [verify-api] reqId=REQ-000244 user=X27****053 carrier=TEL-B model=Nova-9 os=13 result=SUCCESS
-2026-11-20 17:42:41 INFO  [verify-api] reqId=REQ-000245 user=P22****943 carrier=TEL-B model=Pixelon-5 os=14 result=SUCCESS
-2026-11-20 17:46:51 INFO  [verify-api] reqId=REQ-000246 user=R24****765 carrier=TEL-C model=Nova-9 os=14 result=SUCCESS
-2026-11-20 17:50:28 INFO  [verify-api] reqId=REQ-000247 user=G18****942 carrier=TEL-A model=Nova-9 os=13 result=SUCCESS
-2026-11-20 17:53:24 INFO  [verify-api] reqId=REQ-000248 user=S15****863 carrier=TEL-A model=Nova-8 os=12 result=SUCCESS
-2026-11-20 17:57:51 INFO  [verify-api] reqId=REQ-000249 user=M21****876 carrier=TEL-A model=Nova-8 os=13 result=SUCCESS
-2026-11-20 18:01:39 INFO  [verify-api] reqId=REQ-000250 user=L16****350 carrier=TEL-A model=Lumio-2 os=14 result=SUCCESS
-2026-11-20 18:05:11 INFO  [verify-api] reqId=REQ-000251 user=D25****304 carrier=TEL-A model=Lumio-2 os=13 result=SUCCESS
-2026-11-20 18:08:31 INFO  [verify-api] reqId=REQ-000252 user=F28****549 carrier=TEL-B model=Galaxa-S3 os=12 result=SUCCESS
-2026-11-20 18:11:11 INFO  [verify-api] reqId=REQ-000253 user=T15****784 carrier=TEL-C model=Pixelon-5 os=13 result=SUCCESS
-2026-11-20 18:15:24 INFO  [verify-api] reqId=REQ-000254 user=X10****847 carrier=TEL-C model=Galaxa-S3 os=12 result=SUCCESS
-2026-11-20 18:19:02 INFO  [verify-api] reqId=REQ-000255 user=F25****386 carrier=TEL-C model=Nova-8 os=13 result=SUCCESS
-2026-11-20 18:22:49 INFO  [verify-api] reqId=REQ-000256 user=P27****162 carrier=TEL-C model=Nova-8 os=14 result=SUCCESS
-2026-11-20 18:26:37 INFO  [verify-api] reqId=REQ-000257 user=G17****747 carrier=TEL-A model=Nova-8 os=14 result=SUCCESS
-2026-11-20 18:30:21 INFO  [verify-api] reqId=REQ-000258 user=Q21****538 carrier=TEL-B model=Galaxa-S3 os=14 result=SUCCESS
-2026-11-20 18:33:04 INFO  [verify-api] reqId=REQ-000259 user=J14****877 carrier=TEL-C model=Lumio-2 os=13 result=SUCCESS
-2026-11-20 18:36:50 INFO  [verify-api] reqId=REQ-000260 user=V19****266 carrier=TEL-B model=Nova-9 os=14 result=SUCCESS
-2026-11-20 18:40:26 INFO  [verify-api] reqId=REQ-000261 user=V27****841 carrier=TEL-C model=Lumio-2 os=14 result=SUCCESS
-2026-11-20 18:44:26 INFO  [verify-api] reqId=REQ-000262 user=L26****718 carrier=TEL-C model=Lumio-2 os=13 result=SUCCESS
-2026-11-20 18:48:03 INFO  [verify-api] reqId=REQ-000263 user=O20****269 carrier=TEL-A model=Nova-9 os=14 result=SUCCESS
-2026-11-20 18:52:22 INFO  [verify-api] reqId=REQ-000264 user=Y27****309 carrier=TEL-B model=Nova-8 os=12 result=SUCCESS
-2026-11-20 18:55:09 INFO  [verify-api] reqId=REQ-000265 user=Q23****136 carrier=TEL-A model=Pixelon-5 os=14 result=SUCCESS
-2026-11-20 18:59:12 ERROR [verify-api] reqId=REQ-000266 user=W18****267 carrier=TEL-C model=Lumio-2 os=12 result=FAIL errorCode=E1001 msg="Invalid OTP"
-2026-11-20 19:02:57 INFO  [verify-api] reqId=REQ-000267 user=D27****089 carrier=TEL-B model=Nova-9 os=13 result=SUCCESS
-2026-11-20 19:06:14 INFO  [verify-api] reqId=REQ-000268 user=B15****715 carrier=TEL-C model=Pixelon-5 os=12 result=SUCCESS
-2026-11-20 19:08:44 INFO  [verify-api] reqId=REQ-000269 user=Q21****998 carrier=TEL-B model=Nova-8 os=12 result=SUCCESS
-2026-11-20 19:11:17 INFO  [verify-api] reqId=REQ-000270 user=S10****633 carrier=TEL-C model=Pixelon-5 os=9 result=SUCCESS
-2026-11-20 19:15:18 INFO  [verify-api] reqId=REQ-000271 user=P18****761 carrier=TEL-C model=Lumio-2 os=13 result=SUCCESS
-2026-11-20 19:18:14 INFO  [verify-api] reqId=REQ-000272 user=C18****055 carrier=TEL-B model=Nova-9 os=14 result=SUCCESS
-2026-11-20 19:21:24 ERROR [verify-api] reqId=REQ-000273 user=I14****517 carrier=TEL-A model=Nova-8 os=14 result=FAIL errorCode=E4001 msg="Subscriber data mismatch"
-2026-11-20 19:25:43 INFO  [verify-api] reqId=REQ-000274 user=I25****350 carrier=TEL-C model=Lumio-2 os=12 result=SUCCESS
-2026-11-20 19:28:41 INFO  [verify-api] reqId=REQ-000275 user=B15****175 carrier=TEL-A model=Lumio-2 os=14 result=SUCCESS
-2026-11-20 19:32:33 INFO  [verify-api] reqId=REQ-000276 user=C26****141 carrier=TEL-A model=Galaxa-S3 os=14 result=SUCCESS
-2026-11-20 19:35:27 INFO  [verify-api] reqId=REQ-000277 user=X25****401 carrier=TEL-A model=Lumio-2 os=13 result=SUCCESS
-2026-11-20 19:37:57 INFO  [verify-api] reqId=REQ-000278 user=X18****923 carrier=TEL-B model=Lumio-2 os=9 result=SUCCESS
-2026-11-20 19:40:57 INFO  [verify-api] reqId=REQ-000279 user=M16****784 carrier=TEL-B model=Pixelon-5 os=12 result=SUCCESS
-2026-11-20 19:44:57 INFO  [verify-api] reqId=REQ-000280 user=P10****949 carrier=TEL-B model=Nova-8 os=14 result=SUCCESS
-2026-11-20 19:48:37 INFO  [verify-api] reqId=REQ-000281 user=C13****374 carrier=TEL-C model=Galaxa-S3 os=12 result=SUCCESS
-2026-11-20 19:51:40 INFO  [verify-api] reqId=REQ-000282 user=Y21****500 carrier=TEL-B model=Lumio-2 os=14 result=SUCCESS
-2026-11-20 19:55:14 INFO  [verify-api] reqId=REQ-000283 user=N13****803 carrier=TEL-B model=Nova-8 os=9 result=SUCCESS
-2026-11-20 19:59:30 INFO  [verify-api] reqId=REQ-000284 user=X29****144 carrier=TEL-B model=Pixelon-5 os=14 result=SUCCESS
-2026-11-20 20:02:13 INFO  [verify-api] reqId=REQ-000285 user=G23****396 carrier=TEL-C model=Lumio-2 os=13 result=SUCCESS
-2026-11-20 20:05:31 INFO  [verify-api] reqId=REQ-000286 user=W19****510 carrier=TEL-C model=Pixelon-5 os=14 result=SUCCESS
-2026-11-20 20:09:29 INFO  [verify-api] reqId=REQ-000287 user=D24****118 carrier=TEL-A model=Lumio-2 os=12 result=SUCCESS
-2026-11-20 20:13:06 ERROR [verify-api] reqId=REQ-000288 user=X15****592 carrier=TEL-B model=Pixelon-5 os=14 result=FAIL errorCode=E1002 msg="OTP expired"
-2026-11-20 20:17:17 INFO  [verify-api] reqId=REQ-000289 user=V12****181 carrier=TEL-A model=Nova-8 os=13 result=SUCCESS
-2026-11-20 20:20:34 INFO  [verify-api] reqId=REQ-000290 user=S11****698 carrier=TEL-B model=Nova-9 os=13 result=SUCCESS
-2026-11-20 20:24:28 INFO  [verify-api] reqId=REQ-000291 user=W29****037 carrier=TEL-C model=Pixelon-5 os=12 result=SUCCESS
-2026-11-20 20:28:02 INFO  [verify-api] reqId=REQ-000292 user=J16****649 carrier=TEL-A model=Nova-8 os=13 result=SUCCESS
-2026-11-20 20:31:36 INFO  [verify-api] reqId=REQ-000293 user=Y18****035 carrier=TEL-C model=Pixelon-5 os=12 result=SUCCESS
-2026-11-20 20:35:19 INFO  [verify-api] reqId=REQ-000294 user=A10****965 carrier=TEL-A model=Lumio-2 os=12 result=SUCCESS
-2026-11-20 20:38:38 INFO  [verify-api] reqId=REQ-000295 user=H24****628 carrier=TEL-C model=Lumio-2 os=12 result=SUCCESS
-2026-11-20 20:43:04 INFO  [verify-api] reqId=REQ-000296 user=C19****324 carrier=TEL-B model=Galaxa-S3 os=12 result=SUCCESS
-2026-11-20 20:45:59 INFO  [verify-api] reqId=REQ-000297 user=K26****060 carrier=TEL-B model=Galaxa-S3 os=13 result=SUCCESS
-2026-11-20 20:49:22 INFO  [verify-api] reqId=REQ-000298 user=R11****422 carrier=TEL-C model=Nova-9 os=12 result=SUCCESS
-2026-11-20 20:53:46 INFO  [verify-api] reqId=REQ-000299 user=E18****641 carrier=TEL-A model=Nova-8 os=13 result=SUCCESS
-2026-11-20 20:56:40 INFO  [verify-api] reqId=REQ-000300 user=I18****441 carrier=TEL-B model=Nova-8 os=12 result=SUCCESS
-2026-11-20 20:59:14 INFO  [verify-api] reqId=REQ-000301 user=Y13****318 carrier=TEL-C model=Nova-8 os=13 result=SUCCESS
-2026-11-20 21:02:42 INFO  [verify-api] reqId=REQ-000302 user=O13****897 carrier=TEL-B model=Lumio-2 os=14 result=SUCCESS
-2026-11-20 21:05:49 INFO  [verify-api] reqId=REQ-000303 user=T22****445 carrier=TEL-C model=Galaxa-S3 os=13 result=SUCCESS
-2026-11-20 21:09:03 INFO  [verify-api] reqId=REQ-000304 user=H25****897 carrier=TEL-B model=Nova-9 os=14 result=SUCCESS
-2026-11-20 21:13:03 INFO  [verify-api] reqId=REQ-000305 user=N29****813 carrier=TEL-A model=Pixelon-5 os=14 result=SUCCESS
-2026-11-20 21:16:23 INFO  [verify-api] reqId=REQ-000306 user=V21****584 carrier=TEL-A model=Galaxa-S3 os=12 result=SUCCESS
-2026-11-20 21:19:44 INFO  [verify-api] reqId=REQ-000307 user=N22****690 carrier=TEL-B model=Lumio-2 os=13 result=SUCCESS
-2026-11-20 21:22:56 INFO  [verify-api] reqId=REQ-000308 user=F10****267 carrier=TEL-B model=Galaxa-S3 os=14 result=SUCCESS
-2026-11-20 21:26:26 INFO  [verify-api] reqId=REQ-000309 user=S24****002 carrier=TEL-C model=Galaxa-S3 os=14 result=SUCCESS
-2026-11-20 21:30:25 INFO  [verify-api] reqId=REQ-000310 user=N17****306 carrier=TEL-B model=Nova-8 os=12 result=SUCCESS
-2026-11-20 21:33:26 INFO  [verify-api] reqId=REQ-000311 user=K11****172 carrier=TEL-B model=Nova-9 os=14 result=SUCCESS
-2026-11-20 21:37:32 INFO  [verify-api] reqId=REQ-000312 user=F12****182 carrier=TEL-C model=Pixelon-5 os=12 result=SUCCESS
-2026-11-20 21:41:35 INFO  [verify-api] reqId=REQ-000313 user=O24****508 carrier=TEL-A model=Pixelon-5 os=12 result=SUCCESS
-2026-11-20 21:46:01 INFO  [verify-api] reqId=REQ-000314 user=U16****198 carrier=TEL-C model=Nova-9 os=12 result=SUCCESS
-2026-11-20 21:49:31 INFO  [verify-api] reqId=REQ-000315 user=A25****682 carrier=TEL-B model=Nova-9 os=13 result=SUCCESS
-2026-11-20 21:53:25 INFO  [verify-api] reqId=REQ-000316 user=H15****857 carrier=TEL-B model=Lumio-2 os=13 result=SUCCESS
-2026-11-20 21:57:41 INFO  [verify-api] reqId=REQ-000317 user=L14****576 carrier=TEL-B model=Nova-8 os=12 result=SUCCESS
-2026-11-20 22:01:44 INFO  [verify-api] reqId=REQ-000318 user=Y11****798 carrier=TEL-A model=Nova-8 os=12 result=SUCCESS
-2026-11-20 22:12:04 INFO  [verify-api] reqId=REQ-000319 user=K25****819 carrier=TEL-A model=Nova-9 os=12 result=SUCCESS
-2026-11-20 22:33:48 INFO  [verify-api] reqId=REQ-000320 user=X25****752 carrier=TEL-A model=Lumio-2 os=12 result=SUCCESS
-2026-11-20 22:54:19 INFO  [verify-api] reqId=REQ-000321 user=V13****746 carrier=TEL-B model=Pixelon-5 os=14 result=SUCCESS
-2026-11-20 23:16:50 INFO  [verify-api] reqId=REQ-000322 user=R13****942 carrier=TEL-A model=Lumio-2 os=12 result=SUCCESS
-2026-11-20 23:34:19 INFO  [verify-api] reqId=REQ-000323 user=O15****363 carrier=TEL-B model=Pixelon-5 os=14 result=SUCCESS
-2026-11-20 23:52:08 INFO  [verify-api] reqId=REQ-000324 user=L17****599 carrier=TEL-C model=Nova-9 os=14 result=SUCCESS
+2026-11-20 00:11:34 ERROR [verify-api] reqId=REQ-000001 user=G10****306 name=吳*瑜 phone=0974***097 method=MOBILE_ID carrier=TEL-B model=Pixelon-5 os=9 result=FAIL errorCode=E3001 msg="Device not supported"
+2026-11-20 00:25:09 INFO  [verify-api] reqId=REQ-000002 user=F18****549 name=林*傑 phone=0988***994 method=MOBILE_ID carrier=TEL-B model=Nova-8 os=14 result=SUCCESS
+2026-11-20 00:49:34 INFO  [verify-api] reqId=REQ-000003 user=B10****273 name=王*華 phone=0960***251 method=MOBILE_ID carrier=TEL-A model=Galaxa-S3 os=12 result=SUCCESS
+2026-11-20 01:03:26 INFO  [verify-api] reqId=REQ-000004 user=I27****628 name=王*芳 phone=0963***786 method=MOBILE_ID carrier=TEL-A model=Nova-9 os=12 result=SUCCESS
+2026-11-20 01:26:57 INFO  [verify-api] reqId=REQ-000005 user=N25****998 name=黃*明 phone=0981***619 method=MOBILE_ID carrier=TEL-B model=Galaxa-S3 os=14 result=SUCCESS
+2026-11-20 01:41:37 INFO  [verify-api] reqId=REQ-000006 user=B25****350 name=黃*安 phone=0972***111 method=MOBILE_ID carrier=TEL-B model=Nova-8 os=9 result=SUCCESS
+2026-11-20 01:56:01 INFO  [verify-api] reqId=REQ-000007 user=K14****043 name=林*文 phone=0919***881 method=CITIZEN_CERT carrier=- model=Galaxa-S3 os=13 result=SUCCESS
+2026-11-20 02:14:54 ERROR [verify-api] reqId=REQ-000008 user=L14****093 name=陳*君 phone=0992***507 method=FIN_CERT carrier=- model=Lumio-2 os=13 result=FAIL errorCode=E5001 msg="Verification method not enabled"
+2026-11-20 02:39:04 INFO  [verify-api] reqId=REQ-000009 user=O26****537 name=黃*婷 phone=0936***420 method=MOBILE_ID carrier=TEL-B model=Pixelon-5 os=12 result=SUCCESS
+2026-11-20 02:50:17 INFO  [verify-api] reqId=REQ-000010 user=O16****400 name=吳*明 phone=0932***809 method=MOBILE_ID carrier=TEL-B model=Lumio-2 os=9 result=SUCCESS
+2026-11-20 03:00:49 INFO  [verify-api] reqId=REQ-000011 user=T18****585 name=黃*瑜 phone=0998***367 method=MOBILE_ID carrier=TEL-B model=Lumio-2 os=13 result=SUCCESS
+2026-11-20 03:13:08 INFO  [verify-api] reqId=REQ-000012 user=N16****446 name=劉*芳 phone=0971***094 method=MOBILE_ID carrier=TEL-B model=Nova-8 os=12 result=SUCCESS
+2026-11-20 03:29:55 ERROR [verify-api] reqId=REQ-000013 user=J27****202 name=林*明 phone=0925***515 method=MOBILE_ID carrier=TEL-B model=Galaxa-S3 os=13 result=FAIL errorCode=E1002 msg="OTP expired"
+2026-11-20 03:42:34 INFO  [verify-api] reqId=REQ-000014 user=G21****028 name=楊*華 phone=0947***956 method=MOBILE_ID carrier=TEL-A model=Lumio-2 os=12 result=SUCCESS
+2026-11-20 04:06:36 INFO  [verify-api] reqId=REQ-000015 user=R19****594 name=楊*傑 phone=0969***899 method=MOBILE_ID carrier=TEL-A model=Lumio-2 os=12 result=SUCCESS
+2026-11-20 04:28:38 INFO  [verify-api] reqId=REQ-000016 user=Z12****990 name=陳*華 phone=0967***327 method=MOBILE_ID carrier=TEL-C model=Galaxa-S3 os=13 result=SUCCESS
+2026-11-20 04:45:44 INFO  [verify-api] reqId=REQ-000017 user=H25****801 name=吳*瑜 phone=0919***522 method=MOBILE_ID carrier=TEL-C model=Nova-9 os=14 result=SUCCESS
+2026-11-20 05:05:37 INFO  [verify-api] reqId=REQ-000018 user=E15****968 name=陳*瑜 phone=0950***069 method=MOBILE_ID carrier=TEL-A model=Nova-9 os=14 result=SUCCESS
+2026-11-20 05:21:37 INFO  [verify-api] reqId=REQ-000019 user=I27****487 name=吳*文 phone=0940***738 method=MOBILE_ID carrier=TEL-B model=Lumio-2 os=13 result=SUCCESS
+2026-11-20 05:37:37 INFO  [verify-api] reqId=REQ-000020 user=P18****969 name=李*明 phone=0923***750 method=CITIZEN_CERT carrier=- model=Nova-8 os=13 result=SUCCESS
+2026-11-20 05:48:11 INFO  [verify-api] reqId=REQ-000021 user=Q16****010 name=張*芳 phone=0922***901 method=MOBILE_ID carrier=TEL-C model=Pixelon-5 os=13 result=SUCCESS
+2026-11-20 06:11:36 INFO  [verify-api] reqId=REQ-000022 user=M10****418 name=張*君 phone=0982***789 method=MOBILE_ID carrier=TEL-A model=Lumio-2 os=13 result=SUCCESS
+2026-11-20 06:30:46 ERROR [verify-api] reqId=REQ-000023 user=T20****061 name=劉*芳 phone=0980***178 method=MOBILE_ID carrier=TEL-A model=Lumio-2 os=9 result=FAIL errorCode=E3001 msg="Device not supported"
+2026-11-20 06:50:17 INFO  [verify-api] reqId=REQ-000024 user=O25****529 name=劉*芳 phone=0939***434 method=MOBILE_ID carrier=TEL-A model=Pixelon-5 os=14 result=SUCCESS
+2026-11-20 07:15:07 INFO  [verify-api] reqId=REQ-000025 user=A29****882 name=黃*婷 phone=0940***879 method=MOBILE_ID carrier=TEL-B model=Lumio-2 os=12 result=SUCCESS
+2026-11-20 07:37:14 INFO  [verify-api] reqId=REQ-000026 user=S21****621 name=陳*婷 phone=0915***464 method=MOBILE_ID carrier=TEL-B model=Nova-9 os=14 result=SUCCESS
+2026-11-20 07:54:00 INFO  [verify-api] reqId=REQ-000027 user=M21****806 name=劉*華 phone=0956***826 method=MOBILE_ID carrier=TEL-C model=Nova-8 os=12 result=SUCCESS
+2026-11-20 08:10:21 INFO  [verify-api] reqId=REQ-000028 user=J17****370 name=楊*華 phone=0928***413 method=MOBILE_ID carrier=TEL-A model=Pixelon-5 os=13 result=SUCCESS
+2026-11-20 08:13:08 INFO  [verify-api] reqId=REQ-000029 user=C21****079 name=黃*君 phone=0958***218 method=MOBILE_ID carrier=TEL-B model=Nova-8 os=12 result=SUCCESS
+2026-11-20 08:16:09 INFO  [verify-api] reqId=REQ-000030 user=A19****988 name=楊*傑 phone=0998***673 method=MOBILE_ID carrier=TEL-A model=Nova-9 os=14 result=SUCCESS
+2026-11-20 08:20:30 INFO  [verify-api] reqId=REQ-000031 user=R16****106 name=吳*瑜 phone=0986***782 method=MOBILE_ID carrier=TEL-B model=Lumio-2 os=13 result=SUCCESS
+2026-11-20 08:23:16 INFO  [verify-api] reqId=REQ-000032 user=C26****026 name=張*君 phone=0916***569 method=MOBILE_ID carrier=TEL-A model=Pixelon-5 os=13 result=SUCCESS
+2026-11-20 08:26:32 ERROR [verify-api] reqId=REQ-000033 user=N15****257 name=林*明 phone=0947***117 method=FIN_CERT carrier=- model=Lumio-2 os=13 result=FAIL errorCode=E5001 msg="Verification method not enabled"
+2026-11-20 08:30:07 ERROR [verify-api] reqId=REQ-000034 user=N15****336 name=黃*芳 phone=0948***903 method=MOBILE_ID carrier=TEL-B model=Lumio-2 os=9 result=FAIL errorCode=E3001 msg="Device not supported"
+2026-11-20 08:33:13 INFO  [verify-api] reqId=REQ-000035 user=C17****660 name=黃*君 phone=0917***012 method=MOBILE_ID carrier=TEL-C model=Lumio-2 os=12 result=SUCCESS
+2026-11-20 08:36:32 INFO  [verify-api] reqId=REQ-000036 user=H15****373 name=劉*宇 phone=0946***124 method=MOBILE_ID carrier=TEL-B model=Nova-8 os=13 result=SUCCESS
+2026-11-20 08:40:31 INFO  [verify-api] reqId=REQ-000037 user=F14****191 name=劉*明 phone=0967***761 method=MOBILE_ID carrier=TEL-C model=Pixelon-5 os=12 result=SUCCESS
+2026-11-20 08:43:13 INFO  [verify-api] reqId=REQ-000038 user=O15****778 name=李*文 phone=0939***432 method=MOBILE_ID carrier=TEL-A model=Nova-9 os=12 result=SUCCESS
+2026-11-20 08:45:46 INFO  [verify-api] reqId=REQ-000039 user=N21****489 name=陳*文 phone=0986***798 method=MOBILE_ID carrier=TEL-A model=Nova-8 os=13 result=SUCCESS
+2026-11-20 08:49:02 INFO  [verify-api] reqId=REQ-000040 user=J11****684 name=陳*安 phone=0936***144 method=MOBILE_ID carrier=TEL-C model=Nova-8 os=12 result=SUCCESS
+2026-11-20 08:51:59 INFO  [verify-api] reqId=REQ-000041 user=E29****686 name=劉*文 phone=0935***022 method=CITIZEN_CERT carrier=- model=Galaxa-S3 os=13 result=SUCCESS
+2026-11-20 08:55:15 INFO  [verify-api] reqId=REQ-000042 user=J12****865 name=黃*君 phone=0929***181 method=MOBILE_ID carrier=TEL-C model=Galaxa-S3 os=14 result=SUCCESS
+2026-11-20 08:59:10 INFO  [verify-api] reqId=REQ-000043 user=J21****476 name=林*君 phone=0908***700 method=CITIZEN_CERT carrier=- model=Lumio-2 os=12 result=SUCCESS
+2026-11-20 09:02:04 INFO  [verify-api] reqId=REQ-000044 user=R26****863 name=蔡*芳 phone=0945***679 method=MOBILE_ID carrier=TEL-C model=Pixelon-5 os=12 result=SUCCESS
+2026-11-20 09:06:20 ERROR [verify-api] reqId=REQ-000045 user=I20****046 name=林*君 phone=0935***769 method=MOBILE_ID carrier=TEL-A model=Pixelon-5 os=9 result=FAIL errorCode=E3001 msg="Device not supported"
+2026-11-20 09:09:03 INFO  [verify-api] reqId=REQ-000046 user=B23****690 name=陳*君 phone=0962***833 method=MOBILE_ID carrier=TEL-B model=Galaxa-S3 os=14 result=SUCCESS
+2026-11-20 09:13:19 ERROR [verify-api] reqId=REQ-000047 user=F22****318 name=陳*婷 phone=0921***563 method=MOBILE_ID carrier=TEL-A model=Nova-8 os=14 result=FAIL errorCode=E4001 msg="Subscriber data mismatch"
+2026-11-20 09:16:05 ERROR [verify-api] reqId=REQ-000048 user=V10****417 name=楊*婷 phone=0980***873 method=MOBILE_ID carrier=TEL-B model=Galaxa-S3 os=9 result=FAIL errorCode=E3001 msg="Device not supported"
+2026-11-20 09:19:50 ERROR [verify-api] reqId=REQ-000049 user=F22****318 name=陳*婷 phone=0921***563 method=MOBILE_ID carrier=TEL-A model=Nova-8 os=14 result=FAIL errorCode=E4001 msg="Subscriber data mismatch"
+2026-11-20 09:22:53 ERROR [verify-api] reqId=REQ-000050 user=R13****824 name=楊*文 phone=0949***288 method=FIN_CERT carrier=- model=Nova-9 os=12 result=FAIL errorCode=E5001 msg="Verification method not enabled"
+2026-11-20 09:25:51 ERROR [verify-api] reqId=REQ-000051 user=I25****941 name=林*文 phone=0985***822 method=FIN_CERT carrier=- model=Nova-9 os=9 result=FAIL errorCode=E5001 msg="Verification method not enabled"
+2026-11-20 09:29:13 INFO  [verify-api] reqId=REQ-000052 user=W25****309 name=黃*君 phone=0974***234 method=MOBILE_ID carrier=TEL-A model=Nova-8 os=14 result=SUCCESS
+2026-11-20 09:33:04 INFO  [verify-api] reqId=REQ-000053 user=E14****667 name=李*文 phone=0931***997 method=MOBILE_ID carrier=TEL-A model=Nova-9 os=13 result=SUCCESS
+2026-11-20 09:37:02 INFO  [verify-api] reqId=REQ-000054 user=Z12****222 name=蔡*明 phone=0986***293 method=MOBILE_ID carrier=TEL-C model=Galaxa-S3 os=13 result=SUCCESS
+2026-11-20 09:40:25 INFO  [verify-api] reqId=REQ-000055 user=P15****006 name=吳*芳 phone=0998***555 method=MOBILE_ID carrier=TEL-A model=Galaxa-S3 os=12 result=SUCCESS
+2026-11-20 09:44:16 INFO  [verify-api] reqId=REQ-000056 user=C20****403 name=張*明 phone=0916***497 method=MOBILE_ID carrier=TEL-C model=Lumio-2 os=12 result=SUCCESS
+2026-11-20 09:47:19 INFO  [verify-api] reqId=REQ-000057 user=C26****847 name=吳*婷 phone=0971***173 method=MOBILE_ID carrier=TEL-A model=Lumio-2 os=13 result=SUCCESS
+2026-11-20 09:50:58 INFO  [verify-api] reqId=REQ-000058 user=W19****474 name=黃*安 phone=0983***602 method=MOBILE_ID carrier=TEL-C model=Nova-9 os=14 result=SUCCESS
+2026-11-20 09:53:37 INFO  [verify-api] reqId=REQ-000059 user=T12****195 name=劉*君 phone=0972***207 method=MOBILE_ID carrier=TEL-B model=Galaxa-S3 os=14 result=SUCCESS
+2026-11-20 09:56:13 INFO  [verify-api] reqId=REQ-000060 user=D13****813 name=吳*君 phone=0999***284 method=MOBILE_ID carrier=TEL-C model=Nova-9 os=14 result=SUCCESS
+2026-11-20 09:59:31 ERROR [verify-api] reqId=REQ-000061 user=H29****486 name=蔡*明 phone=0913***827 method=MOBILE_ID carrier=TEL-B model=Pixelon-5 os=14 result=FAIL errorCode=E1001 msg="Invalid OTP"
+2026-11-20 10:02:10 INFO  [verify-api] reqId=REQ-000062 user=D18****792 name=李*文 phone=0952***476 method=MOBILE_ID carrier=TEL-C model=Pixelon-5 os=13 result=SUCCESS
+2026-11-20 10:05:24 INFO  [verify-api] reqId=REQ-000063 user=P24****564 name=楊*華 phone=0997***063 method=MOBILE_ID carrier=TEL-A model=Pixelon-5 os=13 result=SUCCESS
+2026-11-20 10:09:01 INFO  [verify-api] reqId=REQ-000064 user=D12****785 name=王*傑 phone=0907***565 method=MOBILE_ID carrier=TEL-C model=Galaxa-S3 os=13 result=SUCCESS
+2026-11-20 10:11:39 ERROR [verify-api] reqId=REQ-000065 user=F22****318 name=陳*婷 phone=0921***563 method=MOBILE_ID carrier=TEL-A model=Nova-8 os=14 result=FAIL errorCode=E4001 msg="Subscriber data mismatch"
+2026-11-20 10:14:55 INFO  [verify-api] reqId=REQ-000066 user=W16****605 name=吳*婷 phone=0989***492 method=MOBILE_ID carrier=TEL-A model=Nova-9 os=14 result=SUCCESS
+2026-11-20 10:17:58 ERROR [verify-api] reqId=REQ-000067 user=D10****981 name=蔡*婷 phone=0971***838 method=MOBILE_ID carrier=TEL-C model=Nova-9 os=13 result=FAIL errorCode=E2002 msg="Carrier gateway error"
+2026-11-20 10:18:19 ERROR [verify-api] reqId=REQ-000068 user=K26****465 name=林*明 phone=0998***499 method=MOBILE_ID carrier=TEL-C model=Galaxa-S3 os=9 result=FAIL errorCode=E3001 msg="Device not supported"
+2026-11-20 10:19:13 INFO  [verify-api] reqId=REQ-000069 user=L25****693 name=林*文 phone=0960***814 method=MOBILE_ID carrier=TEL-C model=Lumio-2 os=9 result=SUCCESS
+2026-11-20 10:19:33 ERROR [verify-api] reqId=REQ-000070 user=F22****318 name=陳*婷 phone=0921***563 method=MOBILE_ID carrier=TEL-A model=Nova-8 os=14 result=FAIL errorCode=E4001 msg="Subscriber data mismatch"
+2026-11-20 10:20:22 ERROR [verify-api] reqId=REQ-000071 user=R23****082 name=吳*瑜 phone=0931***157 method=MOBILE_ID carrier=TEL-C model=Nova-9 os=12 result=FAIL errorCode=E2002 msg="Carrier gateway error"
+2026-11-20 10:20:53 ERROR [verify-api] reqId=REQ-000072 user=L20****907 name=李*傑 phone=0943***745 method=MOBILE_ID carrier=TEL-C model=Nova-9 os=12 result=FAIL errorCode=E2002 msg="Carrier gateway error"
+2026-11-20 10:21:20 ERROR [verify-api] reqId=REQ-000073 user=C22****530 name=王*婷 phone=0947***693 method=MOBILE_ID carrier=TEL-C model=Lumio-2 os=14 result=FAIL errorCode=E2002 msg="Carrier gateway error"
+2026-11-20 10:21:41 INFO  [verify-api] reqId=REQ-000074 user=M12****563 name=蔡*芳 phone=0937***339 method=CITIZEN_CERT carrier=- model=Pixelon-5 os=12 result=SUCCESS
+2026-11-20 10:22:19 ERROR [verify-api] reqId=REQ-000075 user=T16****833 name=陳*君 phone=0970***489 method=MOBILE_ID carrier=TEL-A model=Lumio-2 os=9 result=FAIL errorCode=E3001 msg="Device not supported"
+2026-11-20 10:22:51 ERROR [verify-api] reqId=REQ-000076 user=M25****738 name=黃*宇 phone=0959***526 method=MOBILE_ID carrier=TEL-C model=Nova-8 os=13 result=FAIL errorCode=E2002 msg="Carrier gateway error"
+2026-11-20 10:23:49 ERROR [verify-api] reqId=REQ-000077 user=O11****479 name=張*傑 phone=0989***924 method=MOBILE_ID carrier=TEL-C model=Pixelon-5 os=14 result=FAIL errorCode=E2002 msg="Carrier gateway error"
+2026-11-20 10:24:12 ERROR [verify-api] reqId=REQ-000078 user=Y16****036 name=吳*安 phone=0941***128 method=MOBILE_ID carrier=TEL-C model=Pixelon-5 os=14 result=FAIL errorCode=E2002 msg="Carrier gateway error"
+2026-11-20 10:24:52 ERROR [verify-api] reqId=REQ-000079 user=H23****590 name=李*傑 phone=0919***984 method=MOBILE_ID carrier=TEL-C model=Lumio-2 os=13 result=FAIL errorCode=E2002 msg="Carrier gateway error"
+2026-11-20 10:25:32 INFO  [verify-api] reqId=REQ-000080 user=L23****385 name=吳*瑜 phone=0925***737 method=MOBILE_ID carrier=TEL-A model=Pixelon-5 os=12 result=SUCCESS
+2026-11-20 10:26:28 ERROR [verify-api] reqId=REQ-000081 user=F22****318 name=陳*婷 phone=0921***563 method=MOBILE_ID carrier=TEL-A model=Nova-8 os=14 result=FAIL errorCode=E4001 msg="Subscriber data mismatch"
+2026-11-20 10:27:26 ERROR [verify-api] reqId=REQ-000082 user=K15****004 name=吳*瑜 phone=0991***446 method=MOBILE_ID carrier=TEL-C model=Nova-8 os=12 result=FAIL errorCode=E2002 msg="Carrier gateway error"
+2026-11-20 10:27:59 ERROR [verify-api] reqId=REQ-000083 user=F22****318 name=陳*婷 phone=0921***563 method=MOBILE_ID carrier=TEL-A model=Nova-8 os=14 result=FAIL errorCode=E4001 msg="Subscriber data mismatch"
+2026-11-20 10:28:32 ERROR [verify-api] reqId=REQ-000084 user=S29****933 name=林*瑜 phone=0922***727 method=MOBILE_ID carrier=TEL-C model=Galaxa-S3 os=13 result=FAIL errorCode=E1001 msg="Invalid OTP"
+2026-11-20 10:29:06 ERROR [verify-api] reqId=REQ-000085 user=K25****173 name=蔡*文 phone=0921***409 method=MOBILE_ID carrier=TEL-C model=Galaxa-S3 os=13 result=FAIL errorCode=E2002 msg="Carrier gateway error"
+2026-11-20 10:30:04 INFO  [verify-api] reqId=REQ-000086 user=X26****518 name=林*明 phone=0930***284 method=MOBILE_ID carrier=TEL-C model=Lumio-2 os=14 result=SUCCESS
+2026-11-20 10:32:49 INFO  [verify-api] reqId=REQ-000087 user=B20****669 name=林*明 phone=0933***104 method=MOBILE_ID carrier=TEL-A model=Pixelon-5 os=13 result=SUCCESS
+2026-11-20 10:36:10 ERROR [verify-api] reqId=REQ-000088 user=K14****467 name=劉*明 phone=0992***593 method=MOBILE_ID carrier=TEL-B model=Pixelon-5 os=9 result=FAIL errorCode=E3001 msg="Device not supported"
+2026-11-20 10:39:29 INFO  [verify-api] reqId=REQ-000089 user=X21****899 name=張*芳 phone=0969***891 method=MOBILE_ID carrier=TEL-A model=Lumio-2 os=14 result=SUCCESS
+2026-11-20 10:43:08 ERROR [verify-api] reqId=REQ-000090 user=F22****318 name=陳*婷 phone=0921***563 method=MOBILE_ID carrier=TEL-A model=Nova-8 os=14 result=FAIL errorCode=E4001 msg="Subscriber data mismatch"
+2026-11-20 10:45:49 INFO  [verify-api] reqId=REQ-000091 user=I19****466 name=黃*華 phone=0910***197 method=MOBILE_ID carrier=TEL-C model=Galaxa-S3 os=14 result=SUCCESS
+2026-11-20 10:48:30 INFO  [verify-api] reqId=REQ-000092 user=H20****395 name=李*婷 phone=0929***402 method=MOBILE_ID carrier=TEL-B model=Lumio-2 os=12 result=SUCCESS
+2026-11-20 10:51:00 ERROR [verify-api] reqId=REQ-000093 user=F22****318 name=陳*婷 phone=0921***563 method=MOBILE_ID carrier=TEL-A model=Nova-8 os=14 result=FAIL errorCode=E4001 msg="Subscriber data mismatch"
+2026-11-20 10:55:15 INFO  [verify-api] reqId=REQ-000094 user=F29****772 name=劉*傑 phone=0984***940 method=CITIZEN_CERT carrier=- model=Lumio-2 os=9 result=SUCCESS
+2026-11-20 10:59:34 INFO  [verify-api] reqId=REQ-000095 user=K16****338 name=蔡*文 phone=0907***614 method=CITIZEN_CERT carrier=- model=Lumio-2 os=12 result=SUCCESS
+2026-11-20 11:03:50 INFO  [verify-api] reqId=REQ-000096 user=N11****707 name=劉*瑜 phone=0991***621 method=MOBILE_ID carrier=TEL-B model=Lumio-2 os=13 result=SUCCESS
+2026-11-20 11:07:11 INFO  [verify-api] reqId=REQ-000097 user=O16****966 name=吳*婷 phone=0968***505 method=MOBILE_ID carrier=TEL-B model=Nova-8 os=13 result=SUCCESS
+2026-11-20 11:09:43 INFO  [verify-api] reqId=REQ-000098 user=H11****045 name=王*婷 phone=0931***074 method=MOBILE_ID carrier=TEL-B model=Lumio-2 os=14 result=SUCCESS
+2026-11-20 11:12:22 INFO  [verify-api] reqId=REQ-000099 user=F14****849 name=陳*華 phone=0981***631 method=MOBILE_ID carrier=TEL-C model=Nova-9 os=14 result=SUCCESS
+2026-11-20 11:16:15 INFO  [verify-api] reqId=REQ-000100 user=C28****641 name=林*婷 phone=0969***275 method=MOBILE_ID carrier=TEL-C model=Pixelon-5 os=13 result=SUCCESS
+2026-11-20 11:19:04 INFO  [verify-api] reqId=REQ-000101 user=S29****142 name=陳*安 phone=0925***293 method=CITIZEN_CERT carrier=- model=Nova-8 os=12 result=SUCCESS
+2026-11-20 11:22:09 INFO  [verify-api] reqId=REQ-000102 user=P26****985 name=黃*安 phone=0920***693 method=CITIZEN_CERT carrier=- model=Lumio-2 os=14 result=SUCCESS
+2026-11-20 11:25:16 INFO  [verify-api] reqId=REQ-000103 user=S10****714 name=王*君 phone=0940***309 method=MOBILE_ID carrier=TEL-C model=Lumio-2 os=14 result=SUCCESS
+2026-11-20 11:29:10 INFO  [verify-api] reqId=REQ-000104 user=L27****338 name=王*婷 phone=0948***493 method=CITIZEN_CERT carrier=- model=Nova-9 os=13 result=SUCCESS
+2026-11-20 11:33:10 INFO  [verify-api] reqId=REQ-000105 user=X10****609 name=劉*瑜 phone=0951***325 method=CITIZEN_CERT carrier=- model=Lumio-2 os=14 result=SUCCESS
+2026-11-20 11:35:51 INFO  [verify-api] reqId=REQ-000106 user=A21****456 name=張*瑜 phone=0930***526 method=CITIZEN_CERT carrier=- model=Galaxa-S3 os=12 result=SUCCESS
+2026-11-20 11:38:45 INFO  [verify-api] reqId=REQ-000107 user=V17****087 name=黃*文 phone=0981***761 method=MOBILE_ID carrier=TEL-C model=Lumio-2 os=12 result=SUCCESS
+2026-11-20 11:41:27 INFO  [verify-api] reqId=REQ-000108 user=T11****622 name=黃*安 phone=0910***349 method=CITIZEN_CERT carrier=- model=Nova-9 os=12 result=SUCCESS
+2026-11-20 11:45:35 INFO  [verify-api] reqId=REQ-000109 user=X26****103 name=林*明 phone=0951***179 method=MOBILE_ID carrier=TEL-A model=Nova-8 os=13 result=SUCCESS
+2026-11-20 11:50:00 INFO  [verify-api] reqId=REQ-000110 user=F17****866 name=黃*文 phone=0923***157 method=MOBILE_ID carrier=TEL-A model=Lumio-2 os=13 result=SUCCESS
+2026-11-20 11:53:53 INFO  [verify-api] reqId=REQ-000111 user=G19****070 name=林*明 phone=0976***361 method=MOBILE_ID carrier=TEL-C model=Galaxa-S3 os=13 result=SUCCESS
+2026-11-20 11:57:15 INFO  [verify-api] reqId=REQ-000112 user=G13****422 name=黃*安 phone=0901***690 method=MOBILE_ID carrier=TEL-C model=Nova-9 os=12 result=SUCCESS
+2026-11-20 12:01:13 ERROR [verify-api] reqId=REQ-000113 user=R26****888 name=黃*傑 phone=0900***494 method=FIN_CERT carrier=- model=Nova-8 os=12 result=FAIL errorCode=E5001 msg="Verification method not enabled"
+2026-11-20 12:04:55 INFO  [verify-api] reqId=REQ-000114 user=C15****742 name=楊*安 phone=0918***659 method=MOBILE_ID carrier=TEL-B model=Pixelon-5 os=12 result=SUCCESS
+2026-11-20 12:08:53 INFO  [verify-api] reqId=REQ-000115 user=I25****323 name=林*瑜 phone=0969***612 method=MOBILE_ID carrier=TEL-C model=Nova-9 os=14 result=SUCCESS
+2026-11-20 12:12:47 INFO  [verify-api] reqId=REQ-000116 user=Q16****264 name=黃*婷 phone=0959***096 method=MOBILE_ID carrier=TEL-B model=Nova-9 os=14 result=SUCCESS
+2026-11-20 12:17:11 INFO  [verify-api] reqId=REQ-000117 user=N20****392 name=吳*文 phone=0938***874 method=MOBILE_ID carrier=TEL-C model=Pixelon-5 os=13 result=SUCCESS
+2026-11-20 12:21:27 INFO  [verify-api] reqId=REQ-000118 user=O16****116 name=蔡*宇 phone=0983***433 method=CITIZEN_CERT carrier=- model=Nova-9 os=12 result=SUCCESS
+2026-11-20 12:24:44 INFO  [verify-api] reqId=REQ-000119 user=C27****403 name=蔡*宇 phone=0928***029 method=MOBILE_ID carrier=TEL-C model=Nova-9 os=13 result=SUCCESS
+2026-11-20 12:29:00 INFO  [verify-api] reqId=REQ-000120 user=A24****272 name=陳*安 phone=0952***204 method=MOBILE_ID carrier=TEL-B model=Nova-8 os=13 result=SUCCESS
+2026-11-20 12:31:32 ERROR [verify-api] reqId=REQ-000121 user=Q17****262 name=蔡*芳 phone=0909***656 method=MOBILE_ID carrier=TEL-B model=Galaxa-S3 os=9 result=FAIL errorCode=E3001 msg="Device not supported"
+2026-11-20 12:34:26 INFO  [verify-api] reqId=REQ-000122 user=E24****116 name=吳*君 phone=0993***078 method=CITIZEN_CERT carrier=- model=Nova-8 os=13 result=SUCCESS
+2026-11-20 12:37:08 INFO  [verify-api] reqId=REQ-000123 user=C25****158 name=劉*明 phone=0905***691 method=MOBILE_ID carrier=TEL-B model=Galaxa-S3 os=12 result=SUCCESS
+2026-11-20 12:40:21 ERROR [verify-api] reqId=REQ-000124 user=P29****146 name=劉*芳 phone=0943***747 method=MOBILE_ID carrier=TEL-B model=Pixelon-5 os=9 result=FAIL errorCode=E3001 msg="Device not supported"
+2026-11-20 12:43:00 INFO  [verify-api] reqId=REQ-000125 user=X17****415 name=李*婷 phone=0940***287 method=MOBILE_ID carrier=TEL-C model=Nova-9 os=9 result=SUCCESS
+2026-11-20 12:47:16 ERROR [verify-api] reqId=REQ-000126 user=H27****816 name=李*君 phone=0996***682 method=MOBILE_ID carrier=TEL-A model=Nova-8 os=9 result=FAIL errorCode=E3001 msg="Device not supported"
+2026-11-20 12:49:49 INFO  [verify-api] reqId=REQ-000127 user=F28****809 name=吳*明 phone=0955***474 method=MOBILE_ID carrier=TEL-A model=Galaxa-S3 os=14 result=SUCCESS
+2026-11-20 12:52:52 INFO  [verify-api] reqId=REQ-000128 user=F14****266 name=楊*君 phone=0916***503 method=MOBILE_ID carrier=TEL-C model=Galaxa-S3 os=13 result=SUCCESS
+2026-11-20 12:55:49 INFO  [verify-api] reqId=REQ-000129 user=L23****097 name=王*君 phone=0905***107 method=MOBILE_ID carrier=TEL-C model=Nova-8 os=14 result=SUCCESS
+2026-11-20 12:58:36 INFO  [verify-api] reqId=REQ-000130 user=V27****620 name=劉*明 phone=0998***160 method=MOBILE_ID carrier=TEL-B model=Galaxa-S3 os=12 result=SUCCESS
+2026-11-20 13:01:18 INFO  [verify-api] reqId=REQ-000131 user=B14****889 name=吳*芳 phone=0983***526 method=MOBILE_ID carrier=TEL-C model=Lumio-2 os=14 result=SUCCESS
+2026-11-20 13:05:34 INFO  [verify-api] reqId=REQ-000132 user=X24****049 name=劉*明 phone=0963***900 method=CITIZEN_CERT carrier=- model=Nova-8 os=14 result=SUCCESS
+2026-11-20 13:08:54 INFO  [verify-api] reqId=REQ-000133 user=L13****632 name=林*芳 phone=0993***841 method=MOBILE_ID carrier=TEL-B model=Nova-9 os=14 result=SUCCESS
+2026-11-20 13:12:09 ERROR [verify-api] reqId=REQ-000134 user=E10****764 name=林*文 phone=0905***035 method=FIN_CERT carrier=- model=Lumio-2 os=13 result=FAIL errorCode=E5001 msg="Verification method not enabled"
+2026-11-20 13:16:12 INFO  [verify-api] reqId=REQ-000135 user=S12****934 name=陳*安 phone=0919***186 method=MOBILE_ID carrier=TEL-C model=Galaxa-S3 os=13 result=SUCCESS
+2026-11-20 13:20:28 INFO  [verify-api] reqId=REQ-000136 user=F20****597 name=張*華 phone=0992***163 method=MOBILE_ID carrier=TEL-A model=Nova-8 os=14 result=SUCCESS
+2026-11-20 13:23:20 INFO  [verify-api] reqId=REQ-000137 user=Q23****710 name=李*芳 phone=0953***523 method=MOBILE_ID carrier=TEL-A model=Pixelon-5 os=13 result=SUCCESS
+2026-11-20 13:26:36 INFO  [verify-api] reqId=REQ-000138 user=P24****644 name=黃*傑 phone=0937***647 method=MOBILE_ID carrier=TEL-A model=Galaxa-S3 os=12 result=SUCCESS
+2026-11-20 13:30:14 INFO  [verify-api] reqId=REQ-000139 user=W29****703 name=楊*君 phone=0968***586 method=CITIZEN_CERT carrier=- model=Pixelon-5 os=12 result=SUCCESS
+2026-11-20 13:33:40 ERROR [verify-api] reqId=REQ-000140 user=F29****425 name=陳*安 phone=0966***114 method=MOBILE_ID carrier=TEL-A model=Lumio-2 os=9 result=FAIL errorCode=E3001 msg="Device not supported"
+2026-11-20 13:36:18 INFO  [verify-api] reqId=REQ-000141 user=D14****009 name=林*明 phone=0932***363 method=MOBILE_ID carrier=TEL-C model=Pixelon-5 os=13 result=SUCCESS
+2026-11-20 13:39:16 INFO  [verify-api] reqId=REQ-000142 user=K16****751 name=吳*安 phone=0989***327 method=MOBILE_ID carrier=TEL-A model=Galaxa-S3 os=12 result=SUCCESS
+2026-11-20 13:43:34 INFO  [verify-api] reqId=REQ-000143 user=W24****562 name=吳*安 phone=0999***833 method=MOBILE_ID carrier=TEL-B model=Lumio-2 os=13 result=SUCCESS
+2026-11-20 13:47:10 INFO  [verify-api] reqId=REQ-000144 user=R21****107 name=陳*瑜 phone=0970***267 method=MOBILE_ID carrier=TEL-B model=Pixelon-5 os=9 result=SUCCESS
+2026-11-20 13:49:46 ERROR [verify-api] reqId=REQ-000145 user=I27****933 name=陳*文 phone=0908***401 method=CITIZEN_CERT carrier=- model=Nova-8 os=9 result=FAIL errorCode=E3001 msg="Device not supported"
+2026-11-20 13:52:42 INFO  [verify-api] reqId=REQ-000146 user=Q11****207 name=楊*華 phone=0940***767 method=CITIZEN_CERT carrier=- model=Pixelon-5 os=12 result=SUCCESS
+2026-11-20 13:56:39 INFO  [verify-api] reqId=REQ-000147 user=G13****088 name=黃*瑜 phone=0980***122 method=MOBILE_ID carrier=TEL-A model=Nova-9 os=13 result=SUCCESS
+2026-11-20 14:00:16 ERROR [verify-api] reqId=REQ-000148 user=U23****276 name=張*瑜 phone=0969***132 method=MOBILE_ID carrier=TEL-B model=Pixelon-5 os=12 result=FAIL errorCode=E2001 msg="Carrier gateway timeout"
+2026-11-20 14:00:37 ERROR [verify-api] reqId=REQ-000149 user=B13****764 name=陳*宇 phone=0939***123 method=MOBILE_ID carrier=TEL-B model=Galaxa-S3 os=13 result=FAIL errorCode=E2001 msg="Carrier gateway timeout"
+2026-11-20 14:01:28 ERROR [verify-api] reqId=REQ-000150 user=W21****675 name=黃*文 phone=0932***172 method=MOBILE_ID carrier=TEL-B model=Pixelon-5 os=14 result=FAIL errorCode=E2001 msg="Carrier gateway timeout"
+2026-11-20 14:01:54 ERROR [verify-api] reqId=REQ-000151 user=C13****402 name=楊*瑜 phone=0997***797 method=MOBILE_ID carrier=TEL-B model=Lumio-2 os=12 result=FAIL errorCode=E2001 msg="Carrier gateway timeout"
+2026-11-20 14:02:37 ERROR [verify-api] reqId=REQ-000152 user=S11****081 name=蔡*婷 phone=0994***077 method=MOBILE_ID carrier=TEL-B model=Nova-8 os=12 result=FAIL errorCode=E2001 msg="Carrier gateway timeout"
+2026-11-20 14:03:16 ERROR [verify-api] reqId=REQ-000153 user=A22****770 name=李*君 phone=0918***535 method=MOBILE_ID carrier=TEL-B model=Galaxa-S3 os=13 result=FAIL errorCode=E2001 msg="Carrier gateway timeout"
+2026-11-20 14:03:43 ERROR [verify-api] reqId=REQ-000154 user=I28****905 name=陳*君 phone=0976***420 method=MOBILE_ID carrier=TEL-B model=Galaxa-S3 os=12 result=FAIL errorCode=E2001 msg="Carrier gateway timeout"
+2026-11-20 14:04:30 ERROR [verify-api] reqId=REQ-000155 user=U12****162 name=林*文 phone=0973***733 method=MOBILE_ID carrier=TEL-B model=Pixelon-5 os=13 result=FAIL errorCode=E2001 msg="Carrier gateway timeout"
+2026-11-20 14:04:52 ERROR [verify-api] reqId=REQ-000156 user=N10****863 name=吳*瑜 phone=0924***353 method=MOBILE_ID carrier=TEL-B model=Lumio-2 os=12 result=FAIL errorCode=E2001 msg="Carrier gateway timeout"
+2026-11-20 14:05:21 INFO  [verify-api] reqId=REQ-000157 user=G27****299 name=林*君 phone=0999***780 method=MOBILE_ID carrier=TEL-A model=Nova-9 os=12 result=SUCCESS
+2026-11-20 14:06:06 ERROR [verify-api] reqId=REQ-000158 user=V28****750 name=劉*瑜 phone=0937***264 method=MOBILE_ID carrier=TEL-B model=Nova-8 os=14 result=FAIL errorCode=E2001 msg="Carrier gateway timeout"
+2026-11-20 14:06:59 ERROR [verify-api] reqId=REQ-000159 user=R14****048 name=楊*君 phone=0902***039 method=MOBILE_ID carrier=TEL-B model=Nova-9 os=14 result=FAIL errorCode=E2001 msg="Carrier gateway timeout"
+2026-11-20 14:07:55 ERROR [verify-api] reqId=REQ-000160 user=N25****727 name=張*婷 phone=0983***451 method=MOBILE_ID carrier=TEL-B model=Galaxa-S3 os=14 result=FAIL errorCode=E2001 msg="Carrier gateway timeout"
+2026-11-20 14:08:44 INFO  [verify-api] reqId=REQ-000161 user=C12****022 name=王*宇 phone=0913***676 method=MOBILE_ID carrier=TEL-B model=Pixelon-5 os=13 result=SUCCESS
+2026-11-20 14:09:12 ERROR [verify-api] reqId=REQ-000162 user=N28****958 name=林*君 phone=0914***143 method=MOBILE_ID carrier=TEL-B model=Lumio-2 os=14 result=FAIL errorCode=E2001 msg="Carrier gateway timeout"
+2026-11-20 14:09:51 ERROR [verify-api] reqId=REQ-000163 user=Y16****562 name=陳*婷 phone=0944***219 method=MOBILE_ID carrier=TEL-B model=Pixelon-5 os=9 result=FAIL errorCode=E2001 msg="Carrier gateway timeout"
+2026-11-20 14:10:23 INFO  [verify-api] reqId=REQ-000164 user=X25****406 name=吳*明 phone=0901***892 method=CITIZEN_CERT carrier=- model=Lumio-2 os=14 result=SUCCESS
+2026-11-20 14:11:02 INFO  [verify-api] reqId=REQ-000165 user=J26****247 name=王*傑 phone=0914***313 method=MOBILE_ID carrier=TEL-A model=Nova-9 os=14 result=SUCCESS
+2026-11-20 14:11:43 ERROR [verify-api] reqId=REQ-000166 user=T23****267 name=楊*華 phone=0954***287 method=MOBILE_ID carrier=TEL-B model=Lumio-2 os=13 result=FAIL errorCode=E2001 msg="Carrier gateway timeout"
+2026-11-20 14:12:16 INFO  [verify-api] reqId=REQ-000167 user=Y12****082 name=林*瑜 phone=0940***786 method=MOBILE_ID carrier=TEL-B model=Nova-9 os=13 result=SUCCESS
+2026-11-20 14:12:40 INFO  [verify-api] reqId=REQ-000168 user=A20****832 name=張*文 phone=0988***942 method=MOBILE_ID carrier=TEL-B model=Nova-8 os=9 result=SUCCESS
+2026-11-20 14:13:17 INFO  [verify-api] reqId=REQ-000169 user=X15****331 name=陳*宇 phone=0950***581 method=MOBILE_ID carrier=TEL-A model=Nova-8 os=13 result=SUCCESS
+2026-11-20 14:14:08 INFO  [verify-api] reqId=REQ-000170 user=S16****902 name=劉*宇 phone=0909***505 method=MOBILE_ID carrier=TEL-A model=Lumio-2 os=12 result=SUCCESS
+2026-11-20 14:14:52 ERROR [verify-api] reqId=REQ-000171 user=W20****048 name=楊*傑 phone=0950***929 method=MOBILE_ID carrier=TEL-B model=Galaxa-S3 os=13 result=FAIL errorCode=E2001 msg="Carrier gateway timeout"
+2026-11-20 14:15:21 ERROR [verify-api] reqId=REQ-000172 user=M17****529 name=林*宇 phone=0930***847 method=MOBILE_ID carrier=TEL-B model=Lumio-2 os=13 result=FAIL errorCode=E2001 msg="Carrier gateway timeout"
+2026-11-20 14:15:46 ERROR [verify-api] reqId=REQ-000173 user=O27****081 name=黃*華 phone=0919***569 method=MOBILE_ID carrier=TEL-B model=Galaxa-S3 os=12 result=FAIL errorCode=E2001 msg="Carrier gateway timeout"
+2026-11-20 14:16:30 INFO  [verify-api] reqId=REQ-000174 user=G17****747 name=黃*宇 phone=0932***708 method=CITIZEN_CERT carrier=- model=Nova-8 os=14 result=SUCCESS
+2026-11-20 14:17:29 INFO  [verify-api] reqId=REQ-000175 user=H29****283 name=張*宇 phone=0977***430 method=MOBILE_ID carrier=TEL-A model=Nova-9 os=14 result=SUCCESS
+2026-11-20 14:18:23 ERROR [verify-api] reqId=REQ-000176 user=L21****529 name=吳*華 phone=0961***011 method=MOBILE_ID carrier=TEL-B model=Nova-8 os=13 result=FAIL errorCode=E2001 msg="Carrier gateway timeout"
+2026-11-20 14:18:53 ERROR [verify-api] reqId=REQ-000177 user=D18****827 name=劉*宇 phone=0996***322 method=MOBILE_ID carrier=TEL-B model=Pixelon-5 os=13 result=FAIL errorCode=E2001 msg="Carrier gateway timeout"
+2026-11-20 14:19:33 ERROR [verify-api] reqId=REQ-000178 user=M20****451 name=劉*瑜 phone=0967***777 method=MOBILE_ID carrier=TEL-B model=Lumio-2 os=13 result=FAIL errorCode=E2001 msg="Carrier gateway timeout"
+2026-11-20 14:20:13 ERROR [verify-api] reqId=REQ-000179 user=T24****986 name=蔡*傑 phone=0952***908 method=MOBILE_ID carrier=TEL-B model=Galaxa-S3 os=13 result=FAIL errorCode=E2001 msg="Carrier gateway timeout"
+2026-11-20 14:21:12 ERROR [verify-api] reqId=REQ-000180 user=B27****327 name=吳*芳 phone=0948***784 method=MOBILE_ID carrier=TEL-B model=Nova-8 os=14 result=FAIL errorCode=E2001 msg="Carrier gateway timeout"
+2026-11-20 14:22:07 ERROR [verify-api] reqId=REQ-000181 user=Q29****741 name=蔡*華 phone=0963***971 method=MOBILE_ID carrier=TEL-B model=Lumio-2 os=13 result=FAIL errorCode=E2001 msg="Carrier gateway timeout"
+2026-11-20 14:22:47 ERROR [verify-api] reqId=REQ-000182 user=W23****951 name=劉*安 phone=0988***761 method=MOBILE_ID carrier=TEL-B model=Pixelon-5 os=13 result=FAIL errorCode=E2001 msg="Carrier gateway timeout"
+2026-11-20 14:23:38 ERROR [verify-api] reqId=REQ-000183 user=F10****439 name=王*芳 phone=0939***956 method=MOBILE_ID carrier=TEL-B model=Pixelon-5 os=12 result=FAIL errorCode=E2001 msg="Carrier gateway timeout"
+2026-11-20 14:24:23 ERROR [verify-api] reqId=REQ-000184 user=I25****350 name=李*文 phone=0989***434 method=MOBILE_ID carrier=TEL-B model=Lumio-2 os=12 result=FAIL errorCode=E2001 msg="Carrier gateway timeout"
+2026-11-20 14:25:10 ERROR [verify-api] reqId=REQ-000185 user=S13****599 name=吳*明 phone=0986***141 method=MOBILE_ID carrier=TEL-A model=Galaxa-S3 os=9 result=FAIL errorCode=E3001 msg="Device not supported"
+2026-11-20 14:25:39 ERROR [verify-api] reqId=REQ-000186 user=B10****456 name=張*安 phone=0911***011 method=MOBILE_ID carrier=TEL-B model=Galaxa-S3 os=12 result=FAIL errorCode=E2001 msg="Carrier gateway timeout"
+2026-11-20 14:26:30 ERROR [verify-api] reqId=REQ-000187 user=M16****784 name=李*明 phone=0968***995 method=MOBILE_ID carrier=TEL-B model=Pixelon-5 os=12 result=FAIL errorCode=E2001 msg="Carrier gateway timeout"
+2026-11-20 14:27:28 ERROR [verify-api] reqId=REQ-000188 user=I16****688 name=林*安 phone=0974***263 method=MOBILE_ID carrier=TEL-B model=Pixelon-5 os=14 result=FAIL errorCode=E2001 msg="Carrier gateway timeout"
+2026-11-20 14:28:20 ERROR [verify-api] reqId=REQ-000189 user=U15****770 name=王*安 phone=0900***533 method=MOBILE_ID carrier=TEL-B model=Lumio-2 os=14 result=FAIL errorCode=E2001 msg="Carrier gateway timeout"
+2026-11-20 14:29:06 INFO  [verify-api] reqId=REQ-000190 user=L24****079 name=林*婷 phone=0984***456 method=MOBILE_ID carrier=TEL-B model=Nova-8 os=14 result=SUCCESS
+2026-11-20 14:30:02 INFO  [verify-api] reqId=REQ-000191 user=M14****369 name=王*宇 phone=0928***737 method=MOBILE_ID carrier=TEL-A model=Nova-9 os=14 result=SUCCESS
+2026-11-20 14:33:54 INFO  [verify-api] reqId=REQ-000192 user=I21****117 name=黃*文 phone=0965***820 method=CITIZEN_CERT carrier=- model=Lumio-2 os=14 result=SUCCESS
+2026-11-20 14:38:16 INFO  [verify-api] reqId=REQ-000193 user=P21****452 name=李*婷 phone=0987***603 method=MOBILE_ID carrier=TEL-C model=Nova-8 os=14 result=SUCCESS
+2026-11-20 14:40:58 INFO  [verify-api] reqId=REQ-000194 user=U20****667 name=蔡*明 phone=0902***110 method=MOBILE_ID carrier=TEL-A model=Nova-8 os=13 result=SUCCESS
+2026-11-20 14:44:45 INFO  [verify-api] reqId=REQ-000195 user=V17****030 name=吳*瑜 phone=0981***304 method=MOBILE_ID carrier=TEL-B model=Pixelon-5 os=9 result=SUCCESS
+2026-11-20 14:47:33 INFO  [verify-api] reqId=REQ-000196 user=P12****084 name=蔡*文 phone=0922***237 method=MOBILE_ID carrier=TEL-B model=Galaxa-S3 os=14 result=SUCCESS
+2026-11-20 14:50:48 INFO  [verify-api] reqId=REQ-000197 user=W17****064 name=蔡*安 phone=0976***022 method=MOBILE_ID carrier=TEL-B model=Lumio-2 os=14 result=SUCCESS
+2026-11-20 14:54:52 INFO  [verify-api] reqId=REQ-000198 user=K23****568 name=楊*婷 phone=0956***810 method=MOBILE_ID carrier=TEL-C model=Pixelon-5 os=12 result=SUCCESS
+2026-11-20 14:59:02 INFO  [verify-api] reqId=REQ-000199 user=H24****141 name=陳*傑 phone=0914***878 method=CITIZEN_CERT carrier=- model=Pixelon-5 os=14 result=SUCCESS
+2026-11-20 15:03:13 INFO  [verify-api] reqId=REQ-000200 user=U20****095 name=陳*宇 phone=0952***297 method=MOBILE_ID carrier=TEL-A model=Galaxa-S3 os=13 result=SUCCESS
+2026-11-20 15:06:24 INFO  [verify-api] reqId=REQ-000201 user=P20****323 name=蔡*文 phone=0938***716 method=MOBILE_ID carrier=TEL-B model=Nova-8 os=13 result=SUCCESS
+2026-11-20 15:08:57 INFO  [verify-api] reqId=REQ-000202 user=Y23****528 name=黃*芳 phone=0965***896 method=MOBILE_ID carrier=TEL-A model=Pixelon-5 os=12 result=SUCCESS
+2026-11-20 15:12:12 INFO  [verify-api] reqId=REQ-000203 user=N22****285 name=劉*君 phone=0970***105 method=MOBILE_ID carrier=TEL-C model=Galaxa-S3 os=12 result=SUCCESS
+2026-11-20 15:14:43 ERROR [verify-api] reqId=REQ-000204 user=A23****698 name=黃*安 phone=0931***008 method=MOBILE_ID carrier=TEL-B model=Nova-9 os=12 result=FAIL errorCode=E1001 msg="Invalid OTP"
+2026-11-20 15:18:57 ERROR [verify-api] reqId=REQ-000205 user=S19****012 name=王*宇 phone=0902***465 method=FIN_CERT carrier=- model=Galaxa-S3 os=12 result=FAIL errorCode=E5001 msg="Verification method not enabled"
+2026-11-20 15:23:20 INFO  [verify-api] reqId=REQ-000206 user=G22****060 name=吳*文 phone=0940***906 method=CITIZEN_CERT carrier=- model=Lumio-2 os=9 result=SUCCESS
+2026-11-20 15:26:34 INFO  [verify-api] reqId=REQ-000207 user=S19****683 name=劉*傑 phone=0935***471 method=MOBILE_ID carrier=TEL-A model=Lumio-2 os=14 result=SUCCESS
+2026-11-20 15:29:45 INFO  [verify-api] reqId=REQ-000208 user=O26****306 name=陳*文 phone=0973***417 method=MOBILE_ID carrier=TEL-C model=Pixelon-5 os=14 result=SUCCESS
+2026-11-20 15:33:17 INFO  [verify-api] reqId=REQ-000209 user=J12****714 name=張*文 phone=0953***756 method=CITIZEN_CERT carrier=- model=Galaxa-S3 os=14 result=SUCCESS
+2026-11-20 15:36:33 INFO  [verify-api] reqId=REQ-000210 user=Q10****321 name=吳*瑜 phone=0915***150 method=MOBILE_ID carrier=TEL-A model=Pixelon-5 os=12 result=SUCCESS
+2026-11-20 15:39:58 ERROR [verify-api] reqId=REQ-000211 user=O19****639 name=黃*芳 phone=0982***266 method=CITIZEN_CERT carrier=- model=Lumio-2 os=13 result=FAIL errorCode=E1001 msg="Invalid OTP"
+2026-11-20 15:43:08 INFO  [verify-api] reqId=REQ-000212 user=Y13****260 name=黃*芳 phone=0982***124 method=MOBILE_ID carrier=TEL-A model=Nova-9 os=14 result=SUCCESS
+2026-11-20 15:46:59 ERROR [verify-api] reqId=REQ-000213 user=R26****620 name=黃*瑜 phone=0945***104 method=FIN_CERT carrier=- model=Nova-8 os=13 result=FAIL errorCode=E5001 msg="Verification method not enabled"
+2026-11-20 15:50:02 ERROR [verify-api] reqId=REQ-000214 user=B27****931 name=王*婷 phone=0920***917 method=FIN_CERT carrier=- model=Nova-9 os=13 result=FAIL errorCode=E5001 msg="Verification method not enabled"
+2026-11-20 15:53:25 INFO  [verify-api] reqId=REQ-000215 user=W18****301 name=黃*宇 phone=0933***942 method=MOBILE_ID carrier=TEL-A model=Nova-9 os=13 result=SUCCESS
+2026-11-20 15:56:24 INFO  [verify-api] reqId=REQ-000216 user=G23****682 name=楊*宇 phone=0941***437 method=CITIZEN_CERT carrier=- model=Nova-8 os=13 result=SUCCESS
+2026-11-20 15:59:15 INFO  [verify-api] reqId=REQ-000217 user=G29****103 name=蔡*宇 phone=0998***251 method=MOBILE_ID carrier=TEL-C model=Lumio-2 os=12 result=SUCCESS
+2026-11-20 16:03:17 INFO  [verify-api] reqId=REQ-000218 user=R15****530 name=王*婷 phone=0985***927 method=CITIZEN_CERT carrier=- model=Lumio-2 os=14 result=SUCCESS
+2026-11-20 16:07:38 INFO  [verify-api] reqId=REQ-000219 user=W18****195 name=張*安 phone=0912***582 method=MOBILE_ID carrier=TEL-A model=Nova-8 os=12 result=SUCCESS
+2026-11-20 16:11:20 ERROR [verify-api] reqId=REQ-000220 user=T26****962 name=張*宇 phone=0936***996 method=MOBILE_ID carrier=TEL-C model=Nova-8 os=9 result=FAIL errorCode=E3001 msg="Device not supported"
+2026-11-20 16:15:44 INFO  [verify-api] reqId=REQ-000221 user=K29****549 name=蔡*君 phone=0934***651 method=MOBILE_ID carrier=TEL-C model=Galaxa-S3 os=13 result=SUCCESS
+2026-11-20 16:19:50 INFO  [verify-api] reqId=REQ-000222 user=N25****700 name=李*安 phone=0977***602 method=MOBILE_ID carrier=TEL-B model=Nova-9 os=12 result=SUCCESS
+2026-11-20 16:23:22 INFO  [verify-api] reqId=REQ-000223 user=Y14****969 name=林*安 phone=0936***785 method=MOBILE_ID carrier=TEL-A model=Lumio-2 os=14 result=SUCCESS
+2026-11-20 16:26:47 INFO  [verify-api] reqId=REQ-000224 user=E14****347 name=黃*文 phone=0968***354 method=MOBILE_ID carrier=TEL-A model=Pixelon-5 os=14 result=SUCCESS
+2026-11-20 16:29:59 INFO  [verify-api] reqId=REQ-000225 user=S25****655 name=陳*華 phone=0934***076 method=MOBILE_ID carrier=TEL-A model=Nova-9 os=14 result=SUCCESS
+2026-11-20 16:32:50 INFO  [verify-api] reqId=REQ-000226 user=K16****550 name=楊*傑 phone=0976***515 method=MOBILE_ID carrier=TEL-A model=Pixelon-5 os=14 result=SUCCESS
+2026-11-20 16:37:16 INFO  [verify-api] reqId=REQ-000227 user=N25****998 name=李*安 phone=0978***993 method=MOBILE_ID carrier=TEL-A model=Lumio-2 os=13 result=SUCCESS
+2026-11-20 16:41:22 INFO  [verify-api] reqId=REQ-000228 user=A23****888 name=蔡*婷 phone=0945***911 method=MOBILE_ID carrier=TEL-A model=Nova-8 os=9 result=SUCCESS
+2026-11-20 16:45:12 ERROR [verify-api] reqId=REQ-000229 user=Z19****761 name=林*文 phone=0972***692 method=MOBILE_ID carrier=TEL-C model=Lumio-2 os=9 result=FAIL errorCode=E3001 msg="Device not supported"
+2026-11-20 16:47:59 INFO  [verify-api] reqId=REQ-000230 user=X27****202 name=吳*華 phone=0912***977 method=MOBILE_ID carrier=TEL-C model=Galaxa-S3 os=13 result=SUCCESS
+2026-11-20 16:51:53 INFO  [verify-api] reqId=REQ-000231 user=H18****081 name=黃*明 phone=0980***113 method=MOBILE_ID carrier=TEL-A model=Galaxa-S3 os=13 result=SUCCESS
+2026-11-20 16:54:27 ERROR [verify-api] reqId=REQ-000232 user=S17****680 name=陳*宇 phone=0909***314 method=FIN_CERT carrier=- model=Galaxa-S3 os=12 result=FAIL errorCode=E5001 msg="Verification method not enabled"
+2026-11-20 16:58:51 INFO  [verify-api] reqId=REQ-000233 user=U15****960 name=蔡*安 phone=0948***603 method=MOBILE_ID carrier=TEL-C model=Lumio-2 os=13 result=SUCCESS
+2026-11-20 17:02:41 ERROR [verify-api] reqId=REQ-000234 user=V29****606 name=蔡*安 phone=0977***510 method=FIN_CERT carrier=- model=Lumio-2 os=14 result=FAIL errorCode=E5001 msg="Verification method not enabled"
+2026-11-20 17:06:38 ERROR [verify-api] reqId=REQ-000235 user=H10****059 name=李*傑 phone=0967***870 method=FIN_CERT carrier=- model=Galaxa-S3 os=12 result=FAIL errorCode=E5001 msg="Verification method not enabled"
+2026-11-20 17:10:46 INFO  [verify-api] reqId=REQ-000236 user=Y14****440 name=吳*瑜 phone=0986***178 method=MOBILE_ID carrier=TEL-A model=Pixelon-5 os=12 result=SUCCESS
+2026-11-20 17:14:43 INFO  [verify-api] reqId=REQ-000237 user=O14****410 name=蔡*文 phone=0914***807 method=MOBILE_ID carrier=TEL-C model=Pixelon-5 os=14 result=SUCCESS
+2026-11-20 17:19:12 INFO  [verify-api] reqId=REQ-000238 user=Z22****439 name=張*安 phone=0979***114 method=MOBILE_ID carrier=TEL-C model=Galaxa-S3 os=12 result=SUCCESS
+2026-11-20 17:22:44 INFO  [verify-api] reqId=REQ-000239 user=R23****007 name=蔡*華 phone=0909***357 method=MOBILE_ID carrier=TEL-A model=Nova-8 os=14 result=SUCCESS
+2026-11-20 17:25:26 INFO  [verify-api] reqId=REQ-000240 user=V19****813 name=劉*婷 phone=0922***846 method=MOBILE_ID carrier=TEL-B model=Lumio-2 os=14 result=SUCCESS
+2026-11-20 17:29:37 INFO  [verify-api] reqId=REQ-000241 user=Y11****958 name=陳*宇 phone=0947***095 method=MOBILE_ID carrier=TEL-A model=Pixelon-5 os=14 result=SUCCESS
+2026-11-20 17:32:53 INFO  [verify-api] reqId=REQ-000242 user=D17****038 name=張*芳 phone=0974***458 method=CITIZEN_CERT carrier=- model=Nova-8 os=14 result=SUCCESS
+2026-11-20 17:36:53 INFO  [verify-api] reqId=REQ-000243 user=V14****559 name=林*安 phone=0937***261 method=MOBILE_ID carrier=TEL-A model=Galaxa-S3 os=12 result=SUCCESS
+2026-11-20 17:40:43 INFO  [verify-api] reqId=REQ-000244 user=T16****961 name=蔡*君 phone=0977***580 method=MOBILE_ID carrier=TEL-B model=Lumio-2 os=14 result=SUCCESS
+2026-11-20 17:44:36 INFO  [verify-api] reqId=REQ-000245 user=N20****412 name=楊*瑜 phone=0932***033 method=MOBILE_ID carrier=TEL-A model=Galaxa-S3 os=13 result=SUCCESS
+2026-11-20 17:47:54 ERROR [verify-api] reqId=REQ-000246 user=T13****389 name=劉*芳 phone=0911***063 method=MOBILE_ID carrier=TEL-A model=Pixelon-5 os=9 result=FAIL errorCode=E3001 msg="Device not supported"
+2026-11-20 17:51:06 INFO  [verify-api] reqId=REQ-000247 user=F26****941 name=陳*君 phone=0974***504 method=MOBILE_ID carrier=TEL-B model=Nova-9 os=12 result=SUCCESS
+2026-11-20 17:54:47 INFO  [verify-api] reqId=REQ-000248 user=D13****493 name=蔡*婷 phone=0960***116 method=MOBILE_ID carrier=TEL-A model=Lumio-2 os=14 result=SUCCESS
+2026-11-20 17:59:03 INFO  [verify-api] reqId=REQ-000249 user=H14****450 name=張*芳 phone=0931***068 method=MOBILE_ID carrier=TEL-A model=Nova-9 os=14 result=SUCCESS
+2026-11-20 18:02:16 INFO  [verify-api] reqId=REQ-000250 user=E17****953 name=陳*傑 phone=0934***549 method=MOBILE_ID carrier=TEL-A model=Galaxa-S3 os=13 result=SUCCESS
+2026-11-20 18:04:58 INFO  [verify-api] reqId=REQ-000251 user=D11****919 name=吳*君 phone=0981***293 method=MOBILE_ID carrier=TEL-A model=Lumio-2 os=12 result=SUCCESS
+2026-11-20 18:09:05 INFO  [verify-api] reqId=REQ-000252 user=J23****093 name=林*芳 phone=0907***616 method=MOBILE_ID carrier=TEL-A model=Nova-8 os=13 result=SUCCESS
+2026-11-20 18:13:33 INFO  [verify-api] reqId=REQ-000253 user=H25****246 name=李*安 phone=0973***566 method=CITIZEN_CERT carrier=- model=Nova-8 os=13 result=SUCCESS
+2026-11-20 18:17:48 INFO  [verify-api] reqId=REQ-000254 user=V22****610 name=林*華 phone=0938***044 method=MOBILE_ID carrier=TEL-C model=Nova-9 os=13 result=SUCCESS
+2026-11-20 18:21:32 INFO  [verify-api] reqId=REQ-000255 user=J21****725 name=蔡*明 phone=0965***731 method=CITIZEN_CERT carrier=- model=Pixelon-5 os=12 result=SUCCESS
+2026-11-20 18:25:02 INFO  [verify-api] reqId=REQ-000256 user=V15****513 name=張*君 phone=0950***915 method=CITIZEN_CERT carrier=- model=Nova-8 os=13 result=SUCCESS
+2026-11-20 18:28:14 INFO  [verify-api] reqId=REQ-000257 user=X18****374 name=李*安 phone=0943***709 method=MOBILE_ID carrier=TEL-A model=Nova-9 os=13 result=SUCCESS
+2026-11-20 18:31:20 INFO  [verify-api] reqId=REQ-000258 user=Q11****134 name=張*瑜 phone=0902***406 method=CITIZEN_CERT carrier=- model=Pixelon-5 os=9 result=SUCCESS
+2026-11-20 18:35:00 INFO  [verify-api] reqId=REQ-000259 user=C10****045 name=王*芳 phone=0931***188 method=MOBILE_ID carrier=TEL-C model=Nova-9 os=12 result=SUCCESS
+2026-11-20 18:38:44 INFO  [verify-api] reqId=REQ-000260 user=Z14****327 name=吳*明 phone=0909***306 method=CITIZEN_CERT carrier=- model=Nova-8 os=14 result=SUCCESS
+2026-11-20 18:42:45 INFO  [verify-api] reqId=REQ-000261 user=H22****881 name=黃*瑜 phone=0919***186 method=MOBILE_ID carrier=TEL-C model=Galaxa-S3 os=13 result=SUCCESS
+2026-11-20 18:46:09 INFO  [verify-api] reqId=REQ-000262 user=K29****330 name=蔡*君 phone=0979***946 method=CITIZEN_CERT carrier=- model=Lumio-2 os=13 result=SUCCESS
+2026-11-20 18:50:26 INFO  [verify-api] reqId=REQ-000263 user=V19****081 name=劉*芳 phone=0995***291 method=CITIZEN_CERT carrier=- model=Galaxa-S3 os=12 result=SUCCESS
+2026-11-20 18:53:31 INFO  [verify-api] reqId=REQ-000264 user=Y25****719 name=陳*安 phone=0948***961 method=MOBILE_ID carrier=TEL-B model=Pixelon-5 os=14 result=SUCCESS
+2026-11-20 18:56:37 ERROR [verify-api] reqId=REQ-000265 user=P29****631 name=劉*宇 phone=0923***915 method=FIN_CERT carrier=- model=Nova-9 os=9 result=FAIL errorCode=E5001 msg="Verification method not enabled"
+2026-11-20 19:00:46 ERROR [verify-api] reqId=REQ-000266 user=S12****339 name=吳*婷 phone=0907***176 method=MOBILE_ID carrier=TEL-B model=Galaxa-S3 os=12 result=FAIL errorCode=E1001 msg="Invalid OTP"
+2026-11-20 19:03:59 INFO  [verify-api] reqId=REQ-000267 user=T16****546 name=陳*文 phone=0943***453 method=MOBILE_ID carrier=TEL-A model=Nova-8 os=12 result=SUCCESS
+2026-11-20 19:06:48 INFO  [verify-api] reqId=REQ-000268 user=T11****281 name=陳*芳 phone=0918***272 method=MOBILE_ID carrier=TEL-B model=Nova-9 os=13 result=SUCCESS
+2026-11-20 19:10:58 INFO  [verify-api] reqId=REQ-000269 user=T11****035 name=張*婷 phone=0918***338 method=MOBILE_ID carrier=TEL-C model=Lumio-2 os=13 result=SUCCESS
+2026-11-20 19:14:05 INFO  [verify-api] reqId=REQ-000270 user=Y17****866 name=劉*宇 phone=0992***705 method=MOBILE_ID carrier=TEL-C model=Nova-8 os=14 result=SUCCESS
+2026-11-20 19:17:25 ERROR [verify-api] reqId=REQ-000271 user=G27****795 name=王*婷 phone=0960***131 method=MOBILE_ID carrier=TEL-C model=Nova-8 os=13 result=FAIL errorCode=E1001 msg="Invalid OTP"
+2026-11-20 19:21:46 INFO  [verify-api] reqId=REQ-000272 user=W12****790 name=劉*芳 phone=0952***846 method=CITIZEN_CERT carrier=- model=Lumio-2 os=13 result=SUCCESS
+2026-11-20 19:25:15 INFO  [verify-api] reqId=REQ-000273 user=J26****972 name=楊*君 phone=0962***318 method=MOBILE_ID carrier=TEL-C model=Lumio-2 os=14 result=SUCCESS
+2026-11-20 19:28:45 INFO  [verify-api] reqId=REQ-000274 user=C23****153 name=李*宇 phone=0911***826 method=MOBILE_ID carrier=TEL-A model=Nova-8 os=14 result=SUCCESS
+2026-11-20 19:31:50 INFO  [verify-api] reqId=REQ-000275 user=Y17****561 name=吳*傑 phone=0946***920 method=CITIZEN_CERT carrier=- model=Pixelon-5 os=12 result=SUCCESS
+2026-11-20 19:34:21 INFO  [verify-api] reqId=REQ-000276 user=Y26****591 name=林*宇 phone=0927***786 method=MOBILE_ID carrier=TEL-B model=Nova-9 os=13 result=SUCCESS
+2026-11-20 19:37:16 INFO  [verify-api] reqId=REQ-000277 user=W13****167 name=林*華 phone=0953***369 method=MOBILE_ID carrier=TEL-A model=Lumio-2 os=14 result=SUCCESS
+2026-11-20 19:40:30 INFO  [verify-api] reqId=REQ-000278 user=L25****757 name=陳*宇 phone=0997***722 method=MOBILE_ID carrier=TEL-C model=Nova-9 os=12 result=SUCCESS
+2026-11-20 19:43:08 INFO  [verify-api] reqId=REQ-000279 user=B28****381 name=吳*宇 phone=0930***809 method=CITIZEN_CERT carrier=- model=Lumio-2 os=13 result=SUCCESS
+2026-11-20 19:46:26 ERROR [verify-api] reqId=REQ-000280 user=L27****853 name=楊*宇 phone=0933***816 method=MOBILE_ID carrier=TEL-C model=Galaxa-S3 os=9 result=FAIL errorCode=E3001 msg="Device not supported"
+2026-11-20 19:49:50 INFO  [verify-api] reqId=REQ-000281 user=Y28****625 name=林*華 phone=0992***881 method=MOBILE_ID carrier=TEL-A model=Pixelon-5 os=14 result=SUCCESS
+2026-11-20 19:54:06 INFO  [verify-api] reqId=REQ-000282 user=M10****916 name=黃*宇 phone=0915***402 method=MOBILE_ID carrier=TEL-A model=Lumio-2 os=13 result=SUCCESS
+2026-11-20 19:57:58 INFO  [verify-api] reqId=REQ-000283 user=Y20****604 name=蔡*宇 phone=0993***347 method=CITIZEN_CERT carrier=- model=Lumio-2 os=13 result=SUCCESS
+2026-11-20 20:01:59 INFO  [verify-api] reqId=REQ-000284 user=Z14****767 name=吳*芳 phone=0972***869 method=CITIZEN_CERT carrier=- model=Pixelon-5 os=14 result=SUCCESS
+2026-11-20 20:05:56 INFO  [verify-api] reqId=REQ-000285 user=X27****268 name=黃*華 phone=0975***956 method=MOBILE_ID carrier=TEL-A model=Pixelon-5 os=14 result=SUCCESS
+2026-11-20 20:09:01 ERROR [verify-api] reqId=REQ-000286 user=C26****114 name=楊*安 phone=0990***278 method=FIN_CERT carrier=- model=Nova-9 os=13 result=FAIL errorCode=E5001 msg="Verification method not enabled"
+2026-11-20 20:11:57 ERROR [verify-api] reqId=REQ-000287 user=B22****477 name=王*宇 phone=0938***711 method=CITIZEN_CERT carrier=- model=Lumio-2 os=12 result=FAIL errorCode=E1002 msg="OTP expired"
+2026-11-20 20:16:24 INFO  [verify-api] reqId=REQ-000288 user=R26****886 name=吳*芳 phone=0937***002 method=MOBILE_ID carrier=TEL-A model=Galaxa-S3 os=14 result=SUCCESS
+2026-11-20 20:19:19 INFO  [verify-api] reqId=REQ-000289 user=X17****366 name=吳*宇 phone=0948***874 method=MOBILE_ID carrier=TEL-C model=Galaxa-S3 os=12 result=SUCCESS
+2026-11-20 20:22:57 INFO  [verify-api] reqId=REQ-000290 user=D22****429 name=張*傑 phone=0930***823 method=MOBILE_ID carrier=TEL-A model=Pixelon-5 os=14 result=SUCCESS
+2026-11-20 20:26:59 ERROR [verify-api] reqId=REQ-000291 user=O15****806 name=蔡*文 phone=0925***986 method=CITIZEN_CERT carrier=- model=Lumio-2 os=9 result=FAIL errorCode=E3001 msg="Device not supported"
+2026-11-20 20:31:26 ERROR [verify-api] reqId=REQ-000292 user=J24****539 name=陳*華 phone=0975***923 method=MOBILE_ID carrier=TEL-A model=Galaxa-S3 os=9 result=FAIL errorCode=E3001 msg="Device not supported"
+2026-11-20 20:35:31 ERROR [verify-api] reqId=REQ-000293 user=R25****351 name=楊*瑜 phone=0996***814 method=MOBILE_ID carrier=TEL-B model=Nova-9 os=12 result=FAIL errorCode=E1001 msg="Invalid OTP"
+2026-11-20 20:38:22 INFO  [verify-api] reqId=REQ-000294 user=S13****963 name=楊*安 phone=0922***103 method=MOBILE_ID carrier=TEL-C model=Lumio-2 os=13 result=SUCCESS
+2026-11-20 20:40:56 INFO  [verify-api] reqId=REQ-000295 user=L28****236 name=楊*宇 phone=0933***188 method=MOBILE_ID carrier=TEL-C model=Nova-8 os=13 result=SUCCESS
+2026-11-20 20:43:50 INFO  [verify-api] reqId=REQ-000296 user=M10****635 name=張*文 phone=0940***892 method=MOBILE_ID carrier=TEL-A model=Nova-9 os=14 result=SUCCESS
+2026-11-20 20:47:57 INFO  [verify-api] reqId=REQ-000297 user=Z14****627 name=林*安 phone=0986***113 method=MOBILE_ID carrier=TEL-B model=Nova-9 os=13 result=SUCCESS
+2026-11-20 20:51:32 ERROR [verify-api] reqId=REQ-000298 user=L14****077 name=楊*芳 phone=0986***368 method=MOBILE_ID carrier=TEL-A model=Nova-9 os=9 result=FAIL errorCode=E3001 msg="Device not supported"
+2026-11-20 20:54:42 INFO  [verify-api] reqId=REQ-000299 user=X28****662 name=蔡*安 phone=0926***369 method=MOBILE_ID carrier=TEL-A model=Nova-9 os=14 result=SUCCESS
+2026-11-20 20:57:48 INFO  [verify-api] reqId=REQ-000300 user=Z24****368 name=劉*文 phone=0981***131 method=MOBILE_ID carrier=TEL-C model=Nova-8 os=14 result=SUCCESS
+2026-11-20 21:01:22 INFO  [verify-api] reqId=REQ-000301 user=H14****276 name=張*文 phone=0954***153 method=CITIZEN_CERT carrier=- model=Nova-9 os=12 result=SUCCESS
+2026-11-20 21:04:19 INFO  [verify-api] reqId=REQ-000302 user=X17****404 name=王*文 phone=0906***209 method=CITIZEN_CERT carrier=- model=Nova-9 os=14 result=SUCCESS
+2026-11-20 21:08:40 INFO  [verify-api] reqId=REQ-000303 user=Q22****545 name=黃*傑 phone=0919***580 method=MOBILE_ID carrier=TEL-B model=Galaxa-S3 os=14 result=SUCCESS
+2026-11-20 21:13:03 INFO  [verify-api] reqId=REQ-000304 user=J27****269 name=張*芳 phone=0962***242 method=MOBILE_ID carrier=TEL-A model=Lumio-2 os=12 result=SUCCESS
+2026-11-20 21:15:57 ERROR [verify-api] reqId=REQ-000305 user=J26****436 name=王*芳 phone=0910***069 method=MOBILE_ID carrier=TEL-C model=Galaxa-S3 os=9 result=FAIL errorCode=E1001 msg="Invalid OTP"
+2026-11-20 21:18:29 INFO  [verify-api] reqId=REQ-000306 user=Z10****880 name=張*安 phone=0901***243 method=MOBILE_ID carrier=TEL-B model=Nova-8 os=12 result=SUCCESS
+2026-11-20 21:21:31 ERROR [verify-api] reqId=REQ-000307 user=L16****284 name=楊*明 phone=0987***655 method=MOBILE_ID carrier=TEL-C model=Pixelon-5 os=9 result=FAIL errorCode=E3001 msg="Device not supported"
+2026-11-20 21:25:24 INFO  [verify-api] reqId=REQ-000308 user=D19****861 name=吳*芳 phone=0997***280 method=MOBILE_ID carrier=TEL-C model=Lumio-2 os=14 result=SUCCESS
+2026-11-20 21:29:38 ERROR [verify-api] reqId=REQ-000309 user=O14****264 name=林*婷 phone=0990***912 method=FIN_CERT carrier=- model=Pixelon-5 os=12 result=FAIL errorCode=E5001 msg="Verification method not enabled"
+2026-11-20 21:33:27 INFO  [verify-api] reqId=REQ-000310 user=Q11****925 name=楊*華 phone=0972***373 method=MOBILE_ID carrier=TEL-B model=Nova-9 os=12 result=SUCCESS
+2026-11-20 21:36:37 INFO  [verify-api] reqId=REQ-000311 user=H15****108 name=吳*瑜 phone=0972***606 method=MOBILE_ID carrier=TEL-C model=Lumio-2 os=13 result=SUCCESS
+2026-11-20 21:40:12 INFO  [verify-api] reqId=REQ-000312 user=S16****567 name=吳*安 phone=0935***583 method=MOBILE_ID carrier=TEL-C model=Nova-9 os=13 result=SUCCESS
+2026-11-20 21:43:34 ERROR [verify-api] reqId=REQ-000313 user=F16****624 name=李*文 phone=0969***765 method=FIN_CERT carrier=- model=Lumio-2 os=13 result=FAIL errorCode=E5001 msg="Verification method not enabled"
+2026-11-20 21:46:42 INFO  [verify-api] reqId=REQ-000314 user=Y11****662 name=張*宇 phone=0935***838 method=MOBILE_ID carrier=TEL-C model=Pixelon-5 os=12 result=SUCCESS
+2026-11-20 21:50:35 INFO  [verify-api] reqId=REQ-000315 user=W11****672 name=劉*瑜 phone=0956***577 method=MOBILE_ID carrier=TEL-A model=Pixelon-5 os=12 result=SUCCESS
+2026-11-20 21:53:27 INFO  [verify-api] reqId=REQ-000316 user=D25****318 name=黃*瑜 phone=0918***605 method=MOBILE_ID carrier=TEL-B model=Pixelon-5 os=14 result=SUCCESS
+2026-11-20 21:57:28 INFO  [verify-api] reqId=REQ-000317 user=T29****501 name=黃*華 phone=0937***567 method=MOBILE_ID carrier=TEL-A model=Nova-8 os=14 result=SUCCESS
+2026-11-20 22:01:48 INFO  [verify-api] reqId=REQ-000318 user=A23****705 name=蔡*安 phone=0932***654 method=MOBILE_ID carrier=TEL-B model=Nova-8 os=13 result=SUCCESS
+2026-11-20 22:12:31 INFO  [verify-api] reqId=REQ-000319 user=R29****673 name=林*君 phone=0981***511 method=MOBILE_ID carrier=TEL-A model=Nova-9 os=12 result=SUCCESS
+2026-11-20 22:27:06 ERROR [verify-api] reqId=REQ-000320 user=T24****784 name=林*芳 phone=0917***894 method=FIN_CERT carrier=- model=Galaxa-S3 os=12 result=FAIL errorCode=E5001 msg="Verification method not enabled"
+2026-11-20 22:50:19 ERROR [verify-api] reqId=REQ-000321 user=R15****531 name=李*婷 phone=0922***155 method=CITIZEN_CERT carrier=- model=Nova-9 os=9 result=FAIL errorCode=E3001 msg="Device not supported"
+2026-11-20 23:07:39 ERROR [verify-api] reqId=REQ-000322 user=G16****237 name=吳*華 phone=0965***159 method=MOBILE_ID carrier=TEL-A model=Galaxa-S3 os=9 result=FAIL errorCode=E3001 msg="Device not supported"
+2026-11-20 23:19:38 INFO  [verify-api] reqId=REQ-000323 user=B24****226 name=黃*瑜 phone=0967***806 method=MOBILE_ID carrier=TEL-A model=Galaxa-S3 os=14 result=SUCCESS
+2026-11-20 23:32:32 INFO  [verify-api] reqId=REQ-000324 user=E24****706 name=楊*華 phone=0900***674 method=MOBILE_ID carrier=TEL-A model=Pixelon-5 os=13 result=SUCCESS
+2026-11-20 23:42:41 INFO  [verify-api] reqId=REQ-000325 user=L15****103 name=張*婷 phone=0934***235 method=MOBILE_ID carrier=TEL-C model=Lumio-2 os=14 result=SUCCESS
