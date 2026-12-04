@@ -64,7 +64,7 @@ public class TextReport {
         out.println();
     }
 
-    public void printUser(Analyzer analyzer, String userId) {
+    public void printUser(Analyzer analyzer, String userId, KnowledgeBase kb) {
         List<LogEntry> records = analyzer.findByUser(userId);
         out.println("==================== 使用者查詢：" + userId + " ====================");
         if (records.isEmpty()) {
@@ -80,10 +80,28 @@ public class TextReport {
         out.printf("共 %d 筆，失敗 %d 筆%n", records.size(), fails.size());
         if (!fails.isEmpty()) {
             String top = Analyzer.mostCommonErrorCode(fails);
-            out.printf("最常見錯誤：%s %s → 建議：%s%n",
-                    top, ErrorCodes.zhDescription(top), ErrorCodes.side(top).nextStep());
+            out.printf("最常見錯誤：%s %s（%s）%n", top, ErrorCodes.zhDescription(top), ErrorCodes.side(top).label());
+            printArticle(top, kb);
         }
         out.println();
+    }
+
+    /** 依知識庫印出常見原因、排查步驟與回覆話術；知識庫沒有這個錯誤碼時，退回錯誤分類的通用建議。 */
+    private void printArticle(String errorCode, KnowledgeBase kb) {
+        kb.find(errorCode).ifPresentOrElse(a -> {
+            out.println();
+            out.println("【知識庫】常見原因：");
+            a.causes().forEach(c -> out.println("  ・" + c));
+            out.println("【知識庫】排查步驟：");
+            for (int i = 0; i < a.steps().size(); i++) {
+                out.printf("  %d. %s%n", i + 1, a.steps().get(i));
+            }
+            out.println("【知識庫】建議回覆：");
+            out.println("  " + a.reply());
+            if (a.needsEscalation()) {
+                out.println("【知識庫】無法排除時轉介：" + a.escalateTo());
+            }
+        }, () -> out.println("建議：" + ErrorCodes.side(errorCode).nextStep() + "（知識庫查無此錯誤碼）"));
     }
 
     private void printGroups(List<Analyzer.GroupStat> groups) {

@@ -2,6 +2,7 @@ package io.github.molu00.loganalyzer;
 
 import java.io.PrintStream;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.Duration;
 import java.util.List;
@@ -12,7 +13,7 @@ import java.util.List;
  * 用法：
  *   java -jar log-analyzer.jar generate [輸出資料夾]
  *   java -jar log-analyzer.jar analyze &lt;Log 檔&gt; [--maintenance 維修公告.csv] [--window 分鐘] [--min 筆數]
- *   java -jar log-analyzer.jar user &lt;Log 檔&gt; &lt;使用者 ID&gt;
+ *   java -jar log-analyzer.jar user &lt;Log 檔&gt; &lt;使用者 ID&gt; [--kb 知識庫.csv]
  */
 public class Main {
 
@@ -58,8 +59,14 @@ public class Main {
             printUsage();
             return;
         }
-        LogParser.Result parsed = new LogParser().parse(Path.of(args[1]));
-        new TextReport(System.out).printUser(new Analyzer(parsed.entries()), args[2]);
+        Path logFile = Path.of(args[1]);
+        // 沒指定知識庫時，自動找 Log 同一個資料夾裡的 knowledge-base.csv
+        Path kbFile = args.length > 4 && args[3].equals("--kb")
+                ? Path.of(args[4])
+                : logFile.toAbsolutePath().resolveSibling("knowledge-base.csv");
+        KnowledgeBase kb = Files.exists(kbFile) ? KnowledgeBase.load(kbFile) : KnowledgeBase.empty();
+        LogParser.Result parsed = new LogParser().parse(logFile);
+        new TextReport(System.out).printUser(new Analyzer(parsed.entries()), args[2], kb);
     }
 
     private static void printUsage() {
@@ -70,7 +77,7 @@ public class Main {
                       --maintenance <維修公告.csv>          比對電信商維修時段
                       --window <分鐘>                       集中失敗的時間窗（預設 5）
                       --min <筆數>                          集中失敗的最低筆數（預設 3）
-                  user <Log 檔> <使用者 ID>                 查詢單一使用者的所有紀錄
+                  user <Log 檔> <使用者 ID> [--kb 知識庫.csv]  查詢單一使用者的所有紀錄，並附上知識庫的排查建議
                 """);
     }
 }
