@@ -16,7 +16,6 @@ public class MarkdownReport {
 
     private static final DateTimeFormatter HM = DateTimeFormatter.ofPattern("HH:mm");
     private static final DateTimeFormatter FULL = SampleLogGenerator.TIME_FORMAT;
-    private static final int MAX_REQ_IDS_IN_EMAIL = 5;
 
     private final KnowledgeBase kb;
 
@@ -47,7 +46,7 @@ public class MarkdownReport {
         List<String> todos = new ArrayList<>();
         for (Analyzer.CarrierIncident i : incidents) {
             if (!i.announced()) {
-                todos.add(String.format("🔴 **%s %s～%s 集中失敗 %d 筆，查無維修公告** → 聯繫電信商確認（信件草稿見下方）",
+                todos.add(String.format("🔴 **%s %s～%s 集中失敗 %d 筆，查無維修公告** → 聯繫電信商確認（草稿見下方）",
                         i.carrier(), i.start().format(HM), i.end().format(HM), i.failures()));
             }
         }
@@ -91,6 +90,7 @@ public class MarkdownReport {
         for (Analyzer.CarrierIncident i : unannounced) {
             md.append(String.format("### 詢問電信商：%s %s～%s%n%n", i.carrier(), i.start().format(HM), i.end().format(HM)));
             md.append(blockquote(carrierInquiry(i)));
+            md.append("相關請求編號（內部查詢用，不附於信件）：").append(String.join("、", i.reqIds())).append("\n\n");
         }
         for (Analyzer.CarrierIncident i : announced) {
             md.append(String.format("### 回覆使用單位：%s 維修期間驗證失敗%n%n", i.carrier()));
@@ -173,7 +173,8 @@ public class MarkdownReport {
             md.append("> （回覆中不寫錯誤碼；來信截圖已出現錯誤碼時，再對應說明）\n");
             if (a.needsEscalation()) {
                 md.append("\n## 仍無法排除時：詢問").append(a.escalateTo()).append("（草稿）\n\n");
-                md.append(blockquote(vendorInquiry(a.escalateTo(), fails)));
+                md.append(blockquote(vendorInquiry(fails)));
+                md.append("> （確認為系統端問題時，再提供 Log 紀錄）\n");
             }
         }, () -> md.append("\n建議：").append(ErrorCodes.side(top).nextStep()).append("（知識庫查無此錯誤碼）\n"));
 
@@ -183,25 +184,33 @@ public class MarkdownReport {
 
     // ================= 信件內容 =================
 
+    /**
+     * 詢問電信商的信：電信商異常沒有公版可用，語氣保持中立，只陳述時段與現象，請對方確認。
+     */
     private String carrierInquiry(Analyzer.CarrierIncident i) {
         return String.format(
-                "您好，本服務於 %s %s～%s 期間，經 %s 的門號認證請求出現集中失敗，共 %d 筆，主要為「%s」。"
-                        + "本時段查無貴公司的維修公告。以下提供部分請求編號供查詢：%s。"
-                        + "再麻煩協助確認該時段系統是否有異常，謝謝。",
+                "您好，本服務於 %s %s～%s 期間，%s 的門號認證共有 %d 筆驗證失敗。"
+                        + "本時段查無 %s 的維修公告，想麻煩確認這個時段系統是否異常，謝謝。",
                 i.start().toLocalDate(), i.start().format(HM), i.end().format(HM), i.carrier(), i.failures(),
-                ErrorCodes.zhDescription(i.topErrorCode()), sampleIds(i.reqIds()));
+                i.carrier());
     }
 
-    private String vendorInquiry(String vendor, List<LogEntry> fails) {
+    /**
+     * 詢問驗證服務廠商的信：附上使用者個資、使用環境與驗證時間。
+     * Log 紀錄要等確認是系統端出問題時才提供，所以信裡不附請求編號。
+     */
+    private String vendorInquiry(List<LogEntry> fails) {
         LogEntry first = fails.getFirst();
         LogEntry last = fails.getLast();
         return String.format(
-                "您好，使用者 %s 於 %s～%s 以%s進行驗證，共失敗 %d 次，所選電信商為 %s，手機 %s（OS %s）。"
-                        + "已請使用單位協助確認網路環境及所選電信商，仍無法驗證成功。"
-                        + "以下提供請求編號供查詢：%s。再麻煩協助確認失敗原因，謝謝。",
-                first.user(), first.time().format(FULL), last.time().format(HM), methodName(first.method()),
-                fails.size(), first.carrier(), first.model(), first.os(),
-                sampleIds(fails.stream().map(LogEntry::reqId).toList()));
+                "您好，以下使用者以%s驗證失敗，已請使用單位協助確認網路環境及所選電信商，仍無法驗證成功，"
+                        + "想麻煩協助確認失敗原因，謝謝。%n"
+                        + ">%n"
+                        + "> - 使用者資料：（姓名、身分證字號、手機號碼，請自內部系統補上，並依公司規定方式傳送）%n"
+                        + "> - 驗證時間：%s～%s，共失敗 %d 次%n"
+                        + "> - 使用環境：手機 %s（OS %s），所選電信商 %s",
+                methodName(first.method()), first.time().format(FULL), last.time().format(HM), fails.size(),
+                first.model(), first.os(), first.carrier());
     }
 
     private String replyFor(String errorCode) {
@@ -210,13 +219,6 @@ public class MarkdownReport {
     }
 
     // ================= 小工具 =================
-
-    private static String sampleIds(List<String> ids) {
-        if (ids.size() <= MAX_REQ_IDS_IN_EMAIL) {
-            return String.join("、", ids);
-        }
-        return String.join("、", ids.subList(0, MAX_REQ_IDS_IN_EMAIL)) + " 等 " + ids.size() + " 筆";
-    }
 
     private static String methodName(String method) {
         return switch (method) {
