@@ -3,6 +3,7 @@ package io.github.molu00.loganalyzer.web;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assumptions.assumeTrue;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -152,6 +153,12 @@ class OwaspTop10Test {
     @Nested
     @DisplayName("A03 軟體供應鏈失效")
     class A03 {
+
+        /** 檢查的是 GitHub 上的設定檔；Docker 建置時不會複製 .github 資料夾，這時略過，由 CI 的測試步驟檢查。 */
+        @BeforeEach
+        void needsRepositoryFiles() {
+            assumeTrue(Files.isDirectory(Path.of(".github")), "沒有 .github 資料夾（例如在 Docker 中建置）");
+        }
 
         @Test
         void GitHub_Actions都以完整commit_SHA固定版本() throws Exception {
