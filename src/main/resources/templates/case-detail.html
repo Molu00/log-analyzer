@@ -46,7 +46,7 @@
   <div class="reply" id="reply" th:text="${c.reply()}" th:if="${c.reply() != '-'}"></div>
   <p class="note" th:if="${c.reply() == '-'}">尚未回覆。</p>
   <p th:if="${c.reply() != '-'}">
-    <button class="btn secondary" type="button" onclick="copyReply(this)">複製回覆內容</button>
+    <button class="btn secondary" type="button" id="copyReply">複製回覆內容</button>
     <span class="note">回覆中不寫錯誤碼；來信截圖已出現錯誤碼時，再對應說明。</span>
   </p>
 
@@ -80,13 +80,6 @@
     </form>
   </section>
 </main>
-<script>
-  function copyReply(button) {
-    navigator.clipboard.writeText(document.getElementById('reply').innerText).then(function () {
-      button.textContent = '已複製 ✓';
-      setTimeout(function () { button.textContent = '複製回覆內容'; }, 2000);
-    });
-  }
-</script>
+<script src="/js/case-detail.js"></script>
 </body>
 </html>

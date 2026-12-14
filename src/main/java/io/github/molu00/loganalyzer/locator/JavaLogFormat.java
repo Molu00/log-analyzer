@@ -20,13 +20,18 @@ import java.util.regex.Pattern;
  */
 public class JavaLogFormat implements LogFormat {
 
+    // 注意：這些規則會套用在使用者上傳的任意內容上。
+    // 為了避免特製的超長行讓比對變得極慢或耗盡堆疊（ReDoS），一律使用「佔有型」量詞（*+、++），
+    // 比對失敗時不回頭重試，也不使用會重複的群組，讓比對時間與行長成正比。
     private static final Pattern LEVEL = Pattern.compile("(?<![\\w.])(ERROR|FATAL|SEVERE)(?![\\w.])");
-    private static final String CLASS_NAME = "(?:[a-zA-Z_$][\\w$]*\\.)+[A-Za-z_$][\\w$]*";
+    /** 完整類別名稱，例如 java.lang.NullPointerException（至少要有一個點）。 */
+    private static final String CLASS_NAME = "[A-Za-z_$][\\w$]*+\\.[\\w$.]*+";
     private static final Pattern EXCEPTION = Pattern.compile(
-            "^(?:Exception in thread \"[^\"]*\" )?(" + CLASS_NAME + "(?:Exception|Error|Throwable))(?::\\s?(.*))?$");
-    private static final Pattern CAUSED_BY = Pattern.compile("^\\s*Caused by: (" + CLASS_NAME + ")(?::\\s?(.*))?$");
-    private static final Pattern FRAME = Pattern.compile("^\\s+at (?:[\\w.$-]+/)?(" + CLASS_NAME + ")\\.([\\w$<>]+)\\((.*)\\)\\s*$");
-    private static final Pattern STACK_OTHER = Pattern.compile("^\\s+(?:\\.\\.\\. \\d+ (?:more|common frames omitted)|Suppressed: .*)\\s*$");
+            "^(?:Exception in thread \"[^\"]*+\" )?(" + CLASS_NAME + ")(?<=Exception|Error|Throwable)(?::\\s?(.*))?$");
+    private static final Pattern CAUSED_BY = Pattern.compile("^\\s*+Caused by: (" + CLASS_NAME + ")(?::\\s?(.*))?$");
+    /** at 模組/類別.方法(檔名:行號)；類別與方法在程式裡用最後一個點分開。 */
+    private static final Pattern FRAME = Pattern.compile("^\\s++at (?:[\\w.$-]++/)?+([\\w$.<>]++)\\((.*)\\)\\s*+$");
+    private static final Pattern STACK_OTHER = Pattern.compile("^\\s++(?:\\.\\.\\. \\d++ (?:more|common frames omitted)|Suppressed: .*)$");
 
     @Override
     public String id() {
@@ -137,7 +142,7 @@ public class JavaLogFormat implements LogFormat {
             Matcher cause = CAUSED_BY.matcher(line);
             if (frame.matches()) {
                 current.frameIndexes().add(k);
-                if (options.isOwnClass(frame.group(1))) {
+                if (options.isOwnClass(className(frame.group(1)))) {
                     current.ownFrameIndexes().add(k);
                 }
             } else if (cause.matches()) {
@@ -199,7 +204,13 @@ public class JavaLogFormat implements LogFormat {
     /** 去掉開頭的「at」與模組名稱，只留「類別.方法(檔名:行號)」。 */
     private static String frameText(String line) {
         Matcher m = FRAME.matcher(line);
-        return m.matches() ? m.group(1) + "." + m.group(2) + "(" + m.group(3) + ")" : line.strip();
+        return m.matches() ? m.group(1) + "(" + m.group(2) + ")" : line.strip();
+    }
+
+    /** 「類別.方法」去掉最後的方法名稱。 */
+    private static String className(String classAndMethod) {
+        int dot = classAndMethod.lastIndexOf('.');
+        return dot < 0 ? classAndMethod : classAndMethod.substring(0, dot);
     }
 
     private static String nullToEmpty(String s) {

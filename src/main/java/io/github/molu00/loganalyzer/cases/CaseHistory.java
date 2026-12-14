@@ -55,7 +55,7 @@ public class CaseHistory {
                 printer.printRecord((Object[]) HEADERS);
             }
             printer.printRecord(LocalDateTime.now().format(TIME), caseId, action, fromStatus, toStatus,
-                    note == null || note.isBlank() ? "-" : note.strip(), user);
+                    CsvSafety.escape(note == null || note.isBlank() ? "-" : note.strip()), CsvSafety.escape(user));
         }
     }
 
@@ -70,7 +70,8 @@ public class CaseHistory {
             for (CSVRecord r : format.parse(reader)) {
                 if (r.get("caseId").equals(caseId)) {
                     entries.add(new Entry(LocalDateTime.parse(r.get("time"), TIME), r.get("caseId"),
-                            r.get("action"), r.get("fromStatus"), r.get("toStatus"), r.get("note"), r.get("user")));
+                            r.get("action"), r.get("fromStatus"), r.get("toStatus"),
+                            CsvSafety.unescape(r.get("note")), CsvSafety.unescape(r.get("user"))));
                 }
             }
         }

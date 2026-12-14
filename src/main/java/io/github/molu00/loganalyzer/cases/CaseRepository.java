@@ -49,10 +49,11 @@ public class CaseRepository {
         try (Reader reader = Files.newBufferedReader(file, StandardCharsets.UTF_8)) {
             for (CSVRecord r : READ.parse(reader)) {
                 cases.add(new CaseRecord(
-                        r.get("id"), LocalDate.parse(r.get("date")), r.get("errorCode"), r.get("method"),
-                        r.get("carrier"), field(r, "device"), r.get("model"), r.get("os"), r.get("keywords"),
-                        r.get("symptom"), r.get("cause"), r.get("handling"), r.get("reply"), r.get("escalatedTo"),
-                        r.get("status"), r.isMapped("version") ? Integer.parseInt(r.get("version")) : 0));
+                        r.get("id"), LocalDate.parse(r.get("date")), text(r, "errorCode"), text(r, "method"),
+                        text(r, "carrier"), field(r, "device"), text(r, "model"), text(r, "os"), text(r, "keywords"),
+                        text(r, "symptom"), text(r, "cause"), text(r, "handling"), text(r, "reply"),
+                        text(r, "escalatedTo"), text(r, "status"),
+                        r.isMapped("version") ? Integer.parseInt(r.get("version")) : 0));
             }
         }
         cases.sort(Comparator.comparing(CaseRecord::date).thenComparing(CaseRecord::id).reversed());
@@ -131,9 +132,12 @@ public class CaseRepository {
              CSVPrinter printer = new CSVPrinter(writer, WRITE)) {
             printer.printRecord((Object[]) HEADERS);
             for (CaseRecord c : sorted) {
-                printer.printRecord(c.id(), c.date(), c.errorCode(), c.method(), c.carrier(), c.device(),
-                        c.model(), c.os(), c.keywords(), c.symptom(), c.cause(), c.handling(), c.reply(),
-                        c.escalatedTo(), c.status(), c.version());
+                // 文字欄位都經過 CsvSafety，避免用 Excel 開啟時被當成公式執行
+                printer.printRecord(c.id(), c.date(), CsvSafety.escape(c.errorCode()), CsvSafety.escape(c.method()),
+                        CsvSafety.escape(c.carrier()), CsvSafety.escape(c.device()), CsvSafety.escape(c.model()),
+                        CsvSafety.escape(c.os()), CsvSafety.escape(c.keywords()), CsvSafety.escape(c.symptom()),
+                        CsvSafety.escape(c.cause()), CsvSafety.escape(c.handling()), CsvSafety.escape(c.reply()),
+                        CsvSafety.escape(c.escalatedTo()), CsvSafety.escape(c.status()), c.version());
             }
         }
         Files.move(temp, file, StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
@@ -144,8 +148,13 @@ public class CaseRepository {
                 c.keywords(), c.symptom(), c.cause(), c.handling(), c.reply(), c.escalatedTo(), c.status(), 0);
     }
 
+    /** 舊版檔案沒有的欄位（例如 device）視為「-」。 */
     private static String field(CSVRecord r, String name) {
-        return r.isMapped(name) ? r.get(name) : "-";
+        return r.isMapped(name) ? CsvSafety.unescape(r.get(name)) : "-";
+    }
+
+    private static String text(CSVRecord r, String name) {
+        return CsvSafety.unescape(r.get(name));
     }
 
     private String nextId(LocalDate date) throws IOException {

@@ -84,6 +84,30 @@ class CaseControllerTest {
         assertEquals(before, repo.findAll().size());
     }
 
+    @org.junit.jupiter.params.ParameterizedTest(name = "{0}={1}")
+    @org.junit.jupiter.params.provider.CsvSource({
+            "status, 已刪除", "method, ADMIN", "escalatedTo, 某人", "errorCode, E9999", "device, 冰箱"})
+    void 繞過下拉選單送出清單外的值_不會存檔(String field, String value) throws Exception {
+        int before = repo.findAll().size();
+        mvc.perform(post("/cases")
+                        .param("date", "2026-12-01").param("symptom", "症狀").param("cause", "原因").param("handling", "處理")
+                        .param(field, value))
+                .andExpect(status().isOk())
+                .andExpect(view().name("case-form"))
+                .andExpect(model().attributeExists("errors"));
+        assertEquals(before, repo.findAll().size());
+    }
+
+    @Test
+    void 欄位內容過長時不會存檔() throws Exception {
+        int before = repo.findAll().size();
+        mvc.perform(post("/cases")
+                        .param("date", "2026-12-01").param("symptom", "x".repeat(CaseController.MAX_TEXT + 1))
+                        .param("cause", "原因").param("handling", "處理"))
+                .andExpect(view().name("case-form"));
+        assertEquals(before, repo.findAll().size());
+    }
+
     @Test
     void 必填欄位沒填時不會存檔() throws Exception {
         int before = repo.findAll().size();

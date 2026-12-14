@@ -19,9 +19,9 @@ public class LinuxSystemLogFormat implements LogFormat {
 
     /** 時間 主機 程式[PID]: 訊息（時間可以是 syslog 或 ISO 8601 寫法）。 */
     private static final Pattern SYSLOG = Pattern.compile(
-            "^(?:[A-Z][a-z]{2} [ \\d]\\d \\d{2}:\\d{2}:\\d{2}|\\d{4}-\\d{2}-\\d{2}T\\S+)\\s+(\\S+)\\s+([^\\s:\\[]+)(?:\\[\\d+\\])?:\\s?(.*)$");
+            "^(?:[A-Z][a-z]{2} [ \\d]\\d \\d{2}:\\d{2}:\\d{2}|\\d{4}-\\d{2}-\\d{2}T\\S++)\\s++(\\S++)\\s++([^\\s:\\[]++)(?:\\[\\d++\\])?:\\s?(.*)$");
     /** kernel 訊息開頭的開機秒數，例如 [583214.112233]。 */
-    private static final Pattern KERNEL_UPTIME = Pattern.compile("^\\[\\s*\\d+\\.\\d+\\]\\s*");
+    private static final Pattern KERNEL_UPTIME = Pattern.compile("^\\[\\s*+\\d++\\.\\d++\\]\\s*+");
 
     record Rule(String type, Pattern pattern) {
         Rule(String type, String regex) {

@@ -1,0 +1,20 @@
+# Dependabot：每週檢查用到的套件有沒有新版本或已知漏洞，有的話自動開 Pull Request，
+# 由 CI 跑完測試後再決定是否合併。
+version: 2
+updates:
+  - package-ecosystem: maven
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      # Spring Boot 相關套件一起升級，避免版本不一致
+      spring:
+        patterns: ["org.springframework*"]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+  - package-ecosystem: docker
+    directory: /
+    schedule:
+      interval: weekly

@@ -1,0 +1,39 @@
+name: CodeQL
+# 用 GitHub 的 CodeQL 掃描程式碼中的資安漏洞（類似 Fortify、Checkmarx），結果顯示在 GitHub 的 Security 分頁
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    # 每週一掃描一次：就算程式沒改，也能發現新公布的漏洞類型
+    - cron: '23 3 * * 1'
+
+permissions:
+  contents: read
+
+jobs:
+  analyze:
+    name: 掃描 ${{ matrix.language }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
+    strategy:
+      fail-fast: false
+      matrix:
+        # Java 程式、網頁的 JavaScript，以及 GitHub Actions 工作流程本身
+        language: [java-kotlin, javascript-typescript, actions]
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - uses: github/codeql-action/init@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
+        with:
+          languages: ${{ matrix.language }}
+          build-mode: none
+          # 除了預設規則，再加上更完整的資安規則
+          queries: security-extended
+      - uses: github/codeql-action/analyze@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
+        with:
+          category: /language:${{ matrix.language }}

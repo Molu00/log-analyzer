@@ -14,6 +14,7 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.stream.Stream;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -36,6 +37,13 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
  */
 @Controller
 public class CaseController {
+
+    /** 表單下拉選單的選項；與 case-form.html 一致。 */
+    static final List<String> METHODS = List.of("MOBILE_ID", "CITIZEN_CERT", "FIN_CERT");
+    static final List<String> DEVICES = List.of("手機", "平板", "電腦");
+    static final List<String> ESCALATIONS = List.of("-", "電信商", "驗證服務廠商");
+    static final List<String> STATUSES = List.of("結案", "處理中", "等待廠商回覆");
+    static final int MAX_TEXT = 5_000;
 
     private final CaseRepository repository;
     private final CaseSearch search;
@@ -165,6 +173,10 @@ public class CaseController {
             redirect.addFlashAttribute("error", "重新開啟案件時，請填寫原因。");
             return "redirect:/cases/" + id;
         }
+        if (reason.length() > MAX_TEXT) {
+            redirect.addFlashAttribute("error", "原因最多 " + MAX_TEXT + " 字。");
+            return "redirect:/cases/" + id;
+        }
         if (!PersonalDataGuard.findPersonalData(reason).isEmpty()) {
             redirect.addFlashAttribute("error", "原因疑似包含個資，請刪除或改用遮罩後再送出。");
             return "redirect:/cases/" + id;
@@ -194,6 +206,26 @@ public class CaseController {
                 form.getCause(), form.getHandling(), form.getReply(), form.getModel(), form.getCarrier());
         if (!pii.isEmpty()) {
             errors.add("內容疑似包含個資（" + String.join("、", pii) + "），請刪除或改用遮罩後再存檔");
+        }
+        // 下拉選單的值也要在伺服器端檢查：直接送出請求就能繞過畫面上的選單
+        if (!isBlank(form.getErrorCode()) && !"-".equals(form.getErrorCode())
+                && !ErrorCodes.allCodes().contains(form.getErrorCode())) {
+            errors.add("錯誤碼不在清單中");
+        }
+        if (!METHODS.contains(form.getMethod())) {
+            errors.add("驗證方式不在清單中");
+        } else if (CaseRecord.usesDevice(form.getMethod()) && !DEVICES.contains(form.getDevice())) {
+            errors.add("使用裝置不在清單中");
+        }
+        if (!ESCALATIONS.contains(form.getEscalatedTo())) {
+            errors.add("轉介對象不在清單中");
+        }
+        if (!STATUSES.contains(form.getStatus())) {
+            errors.add("處理狀態不在清單中");
+        }
+        if (Stream.of(form.getKeywords(), form.getSymptom(), form.getCause(), form.getHandling(), form.getReply(),
+                form.getCarrier(), form.getModel(), form.getOs()).anyMatch(v -> v != null && v.length() > MAX_TEXT)) {
+            errors.add("單一欄位最多 " + MAX_TEXT + " 字");
         }
         if (errors.isEmpty()) {
             return true;

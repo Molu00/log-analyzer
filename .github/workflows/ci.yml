@@ -1,16 +1,23 @@
 name: CI
+# 第三方 Action 以完整的 commit SHA 固定版本，避免標籤被改指向惡意程式碼；Dependabot 會自動提出更新
 
 on:
   push:
     branches: [main]
   pull_request:
 
+# 預設只給讀取權限（最小權限原則）
+permissions:
+  contents: read
+
 jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-java@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5.7.0
         with:
           distribution: temurin
           java-version: '21'
@@ -22,7 +29,9 @@ jobs:
     runs-on: ubuntu-latest
     needs: test
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
       - name: 建置 Docker 映像檔
         run: docker build -t log-analyzer .
       - name: 用內建模擬資料執行一次
