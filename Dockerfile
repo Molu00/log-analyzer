@@ -9,7 +9,7 @@ COPY sample-data ./sample-data
 RUN mvn -B -q package
 
 # ---- 第二階段：只放執行需要的東西，映像檔比較小 ----
-FROM eclipse-temurin:21-jre
+FROM eclipse-temurin:25-jre
 WORKDIR /app
 COPY --from=build /src/target/log-analyzer.jar /app/log-analyzer.jar
 # 內建一份模擬資料與知識庫，不掛載資料夾也能直接試用
