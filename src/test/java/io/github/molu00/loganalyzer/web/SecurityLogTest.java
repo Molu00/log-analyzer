@@ -9,7 +9,12 @@ class SecurityLogTest {
 
     @Test
     void lineBreaksCannotForgeANewLogLine() {
-        assertEquals("/x??[資安] 假紀錄", SecurityLog.clean("/x\r\n[資安] 假紀錄"));
+        assertEquals("/x?[資安] 假紀錄", SecurityLog.clean("/x\r\n[資安] 假紀錄"));
+    }
+
+    @Test
+    void Unicode的換行字元也不能偽造紀錄行() {
+        assertEquals("a?b?c", SecurityLog.clean("a\u2028b\u0085c"));
     }
 
     @Test

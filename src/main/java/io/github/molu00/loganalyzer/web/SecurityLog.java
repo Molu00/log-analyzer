@@ -13,8 +13,9 @@ final class SecurityLog {
         if (value == null) {
             return "-";
         }
-        // 先明確去掉換行（CodeQL 認得這種寫法），再把其他控制字元也換掉
-        String s = value.replaceAll("[\r\n]", "?").replaceAll("\\p{Cntrl}", "?");
+        // \R 代表任何換行（含 CRLF 與 Unicode 的行分隔字元）。CodeQL 只認得 "\\R"、"\\n" 這類固定寫法是在去除換行，
+        // 寫成 "[\r\n]" 雖然效果相同卻會被誤判成沒清理，所以用 \R；之後再把其他控制字元也換掉
+        String s = value.replaceAll("\\R", "?").replaceAll("\\p{Cntrl}", "?");
         return s.length() > MAX ? s.substring(0, MAX) + "…" : s;
     }
 }
