@@ -13,7 +13,8 @@ final class SecurityLog {
         if (value == null) {
             return "-";
         }
-        String s = value.replaceAll("\\p{Cntrl}", "?");
+        // 先明確去掉換行（CodeQL 認得這種寫法），再把其他控制字元也換掉
+        String s = value.replaceAll("[\r\n]", "?").replaceAll("\\p{Cntrl}", "?");
         return s.length() > MAX ? s.substring(0, MAX) + "…" : s;
     }
 }
