@@ -167,6 +167,8 @@ mvn test
 
 涵蓋 Log 解析、集中失敗偵測、維修公告比對、案件查詢排序、結案鎖定與版本檢查、異動紀錄、個資偵測、Log 錯誤定位（例外鏈、自己程式的那一行、合併計數、誤判、檔案編碼）、網頁流程等。每次推送到 GitHub 都會由 GitHub Actions 自動執行測試並建置 Docker 映像。
 
+**資安測試**：[`OwaspTop10Test`](src/test/java/io/github/molu00/loganalyzer/web/OwaspTop10Test.java) 依 [OWASP Top 10:2025](https://owasp.org/Top10/2025/) 的十個分類，實際啟動網頁並送出攻擊請求，確認防護有效，例如：不允許的主機名稱、路徑穿越、XSS、範本注入、CSV 公式注入、偽造的 CSRF 憑證、超過上限的上傳檔案、錯誤頁面是否洩漏內部資訊、被拒絕的請求是否留下紀錄。另外以 GitHub CodeQL 掃描程式碼、Dependabot 檢查套件漏洞。
+
 ## 文件
 
 - 需求規格：[docs/requirements.md](docs/requirements.md)

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>發生錯誤</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header th:replace="~{layout :: header}"></header>
+<main>
+  <!-- 只顯示狀態碼與一般說明，不顯示例外類別、程式位置等內部資訊 -->
+  <h1 th:text="|發生錯誤（${status}）|">發生錯誤</h1>
+  <div class="errors-box" th:switch="${status}">
+    <span th:case="400">送出的資料格式不正確，請回到上一頁檢查後再試一次。</span>
+    <span th:case="403">這個請求被拒絕。如果是表單送出失敗，請重新整理頁面後再試一次。</span>
+    <span th:case="404">找不到這個頁面或案件。</span>
+    <span th:case="*">系統發生問題，請稍後再試。</span>
+  </div>
+  <p><a href="/cases">← 回到案件查詢</a>　<a href="/locator">Log 錯誤定位器</a></p>
+</main>
+</body>
+</html>

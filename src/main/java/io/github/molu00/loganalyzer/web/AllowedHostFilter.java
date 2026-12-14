@@ -7,6 +7,8 @@ import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.util.List;
 import java.util.Locale;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.web.filter.OncePerRequestFilter;
 
 /**
@@ -20,6 +22,8 @@ import org.springframework.web.filter.OncePerRequestFilter;
  * （例如 .app.github.dev 是 GitHub Codespaces 轉送連接埠時使用的網域）。
  */
 public class AllowedHostFilter extends OncePerRequestFilter {
+
+    private static final Logger log = LoggerFactory.getLogger(AllowedHostFilter.class);
 
     private final List<String> allowed;
 
@@ -39,6 +43,8 @@ public class AllowedHostFilter extends OncePerRequestFilter {
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain chain)
             throws ServletException, IOException {
         if (!isAllowed(request.getServerName())) {
+            // 留下紀錄：連續出現代表可能有人在嘗試攻擊
+            log.warn("[資安] 拒絕不允許的主機名稱：{}，來源 {}", SecurityLog.clean(request.getServerName()), request.getRemoteAddr());
             response.sendError(HttpServletResponse.SC_FORBIDDEN, "不允許的主機名稱");
             return;
         }
