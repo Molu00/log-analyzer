@@ -55,7 +55,8 @@ public class SecurityConfig {
     /** 被拒絕的請求（主要是 CSRF 憑證不正確）：留下紀錄後回應 403。 */
     private static void denied(HttpServletRequest request, HttpServletResponse response, AccessDeniedException e)
             throws IOException, ServletException {
-        log.warn("[資安] 拒絕請求 {} {}：{}，來源 {}", request.getMethod(), SecurityLog.clean(request.getRequestURI()),
+        log.warn("[資安] 拒絕請求 {} {}：{}，來源 {}",
+                SecurityLog.clean(request.getMethod()), SecurityLog.clean(request.getRequestURI()),
                 e.getClass().getSimpleName(), request.getRemoteAddr());
         new AccessDeniedHandlerImpl().handle(request, response, e);
     }
