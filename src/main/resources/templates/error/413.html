@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>檔案太大</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header th:replace="~{layout :: header}"></header>
+<main>
+  <h1>檔案太大</h1>
+  <div class="errors-box">上傳的檔案超過 10 MB 上限。請先用 grep 或 tail 擷取需要的時段再上傳，例如：
+    <code>grep "Dec 10 03:" /var/log/messages &gt; part.log</code></div>
+  <p><a href="/locator">← 回到 Log 錯誤定位器</a></p>
+</main>
+</body>
+</html>

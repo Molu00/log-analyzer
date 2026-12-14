@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Log 錯誤定位器</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="wide">
+<header th:replace="~{layout :: header}"></header>
+<main>
+  <h1>Log 錯誤定位器</h1>
+  <p class="hint">貼上或上傳 log，自動找出錯誤、合併相同的錯誤，並顯示前後幾行內容。
+    log 只在這台電腦的記憶體中分析，不會儲存，也不會傳送到其他地方。</p>
+
+  <div class="errors-box" th:if="${error != null}" th:text="${error}"></div>
+
+  <form id="locator-form" class="locator-form" method="post" th:action="@{/locator}" enctype="multipart/form-data"
+        th:attr="data-has-result=${result != null}" data-max-bytes="10485760">
+    <div class="formats" role="radiogroup" aria-label="log 格式">
+      <span class="formats-label">log 格式</span>
+      <label class="format-btn" th:each="f : ${formats}">
+        <input type="radio" name="format" th:value="${f.id()}" th:checked="${f.id() == format.id()}"
+               th:attr="data-own=${f.usesOwnPackages()}, data-sample=${#lists.contains(sampleFormats, f.id())}">
+        <span th:text="${f.label()}"></span>
+      </label>
+      <span class="note">Python、C#／.NET 規劃中</span>
+    </div>
+    <p class="note format-desc" th:each="f : ${formats}" th:attr="data-format=${f.id()}"
+       th:hidden="${f.id() != format.id()}" th:text="${f.description()}"></p>
+
+    <textarea name="text" class="log-input" spellcheck="false" th:text="${textTooLong} ? '' : ${text}"
+              placeholder="把 log 貼在這裡，或在下方選擇檔案"></textarea>
+    <p class="note" th:if="${textTooLong}">檔案較大，內容沒有放回輸入框；要換格式分析時請重新選擇檔案。</p>
+
+    <div class="locator-options">
+      <label>或上傳檔案
+        <input type="file" name="file" accept=".log,.txt,.out,.err,text/plain">
+      </label>
+      <label>錯誤前後顯示
+        <select name="contextLines">
+          <option th:each="n : ${contextChoices}" th:value="${n}" th:text="|${n} 行|" th:selected="${n == contextLines}"></option>
+        </select>
+      </label>
+      <label class="own-packages" th:hidden="${!format.usesOwnPackages()}">自己程式的套件
+        <input type="text" name="ownPackages" th:value="${ownPackages}" placeholder="例如 com.example（多個用逗號隔開）">
+      </label>
+    </div>
+    <div class="locator-actions">
+      <button class="btn" type="submit">開始分析</button>
+      <button class="btn secondary sample-btn" type="submit" name="sample" value="true"
+              th:hidden="${!#lists.contains(sampleFormats, format.id())}">載入範例 log</button>
+    </div>
+  </form>
+
+  <section th:if="${result != null}" id="result">
+    <p class="note" th:text="|${source}（${result.format().label()}）|"></p>
+    <div class="stats">
+      <div class="stat"><span class="num" th:text="${#numbers.formatInteger(result.totalLines(), 1, 'COMMA')}"></span><span>總行數</span></div>
+      <div class="stat"><span class="num" th:text="${#lists.size(result.findings())}"></span><span>錯誤次數</span></div>
+      <div class="stat"><span class="num" th:text="${#lists.size(result.groups())}"></span><span>錯誤種類（相同錯誤已合併）</span></div>
+    </div>
+
+    <div class="empty" th:if="${#lists.isEmpty(result.findings())}">
+      沒有找到錯誤。
+      <th:block th:if="${!#lists.isEmpty(suggestions)}">
+        這份 log 看起來比較像
+        <button type="button" class="btn secondary switch-btn" th:each="s : ${suggestions}"
+                th:attr="data-switch=${s.id()}" th:text="|改用「${s.label()}」分析|"></button>
+      </th:block>
+    </div>
+
+    <th:block th:unless="${#lists.isEmpty(result.findings())}">
+      <div class="type-chips">
+        <span class="tag" th:each="t : ${result.typeCounts()}" th:text="|${t.key} × ${t.value}|"></span>
+      </div>
+
+      <h2>錯誤彙總</h2>
+      <table class="history locator-table">
+        <thead>
+          <tr><th>#</th><th>類型</th><th>訊息</th><th>次數</th><th>第一次</th><th>最後一次</th><th>行號</th></tr>
+        </thead>
+        <tbody>
+          <tr th:each="g, it : ${result.groups()}">
+            <td><a th:href="|#g-${it.count}|" th:text="${it.count}"></a></td>
+            <td class="type" th:text="${g.type()}"></td>
+            <td class="msg" th:title="${g.message()}" th:text="${g.message()}"></td>
+            <td class="count" th:text="${g.count()}"></td>
+            <td class="time" th:text="${g.first().displayTime()}"></td>
+            <td class="time" th:text="${g.last().displayTime()}"></td>
+            <td class="lines" th:text="${g.lineNumbersText(5)}"></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>錯誤明細</h2>
+      <p class="note">每種錯誤顯示第一次出現的位置。
+        <span class="legend err">錯誤</span>
+        <span class="legend cause">Caused by</span>
+        <span class="legend root">根本原因</span>
+        <span class="legend own-key">先從這裡查（最接近根本原因的自己程式）</span>
+        <span class="legend own">自己的程式</span></p>
+
+      <div class="card error-group" th:each="g, it : ${result.groups()}" th:id="|g-${it.count}|">
+        <div class="group-head">
+          <span class="group-no" th:text="${it.count}"></span>
+          <span class="type" th:text="${g.type()}"></span>
+          <span class="status" th:text="|${g.count()} 次|"></span>
+        </div>
+        <dl>
+          <dt>訊息</dt><dd th:text="${g.message()}"></dd>
+          <th:block th:if="${#lists.size(g.first().causeChain()) > 1}">
+            <dt>例外鏈</dt><dd class="code" th:text="${#strings.listJoin(g.first().causeChain(), ' → ')}"></dd>
+          </th:block>
+          <th:block th:unless="${#strings.isEmpty(g.location())}">
+            <dt th:text="${result.format().usesOwnPackages()} ? '先從這裡查' : '主機／程式'"></dt>
+            <dd class="code" th:text="${g.location()}"></dd>
+          </th:block>
+          <dt>出現時間</dt>
+          <dd th:text="${g.count() == 1} ? ${g.first().displayTime()} : |${g.first().displayTime()} ～ ${g.last().displayTime()}|"></dd>
+          <dt>行號</dt><dd th:text="${g.lineNumbersText(30)}"></dd>
+        </dl>
+        <div class="log-excerpt">
+          <div th:each="l : ${result.excerpt(g.first())}" th:class="|ln ${l.kind().css()}|">
+            <span class="no" th:text="${l.number() == 0} ? '' : ${l.number()}"></span><code th:text="${l.text()}"></code><span
+              class="badge" th:if="${!#strings.isEmpty(l.kind().label())}" th:text="${l.kind().label()}"></span>
+          </div>
+        </div>
+      </div>
+    </th:block>
+  </section>
+</main>
+<script>
+  (function () {
+    const form = document.getElementById('locator-form');
+    const radios = form.querySelectorAll('input[name="format"]');
+    const text = form.querySelector('textarea[name="text"]');
+    function sync(radio) {
+      form.querySelector('.own-packages').hidden = radio.dataset.own !== 'true';
+      form.querySelector('.sample-btn').hidden = radio.dataset.sample !== 'true';
+      document.querySelectorAll('.format-desc').forEach(p => p.hidden = p.dataset.format !== radio.value);
+    }
+    radios.forEach(r => r.addEventListener('change', () => {
+      sync(r);
+      // 已經有分析結果時，切換格式就直接用同一份 log 重新分析
+      if (form.dataset.hasResult === 'true' && text.value.trim() !== '') {
+        form.requestSubmit();
+      }
+    }));
+    // 分析完直接捲到結果
+    const result = document.getElementById('result');
+    if (result) {
+      result.scrollIntoView();
+    }
+    // 檔案超過上限時先在瀏覽器擋下，不用等上傳完才知道
+    const file = form.querySelector('input[type="file"]');
+    const tooLarge = document.createElement('div');
+    tooLarge.className = 'errors-box';
+    tooLarge.hidden = true;
+    tooLarge.textContent = '檔案超過 10 MB 上限。請先用 grep 或 tail 擷取需要的時段再上傳。';
+    form.prepend(tooLarge);
+    form.addEventListener('submit', e => {
+      const f = file.files[0];
+      tooLarge.hidden = !(f && f.size > Number(form.dataset.maxBytes));
+      if (!tooLarge.hidden) {
+        e.preventDefault();
+      }
+    });
+    document.querySelectorAll('.switch-btn').forEach(b => b.addEventListener('click', () => {
+      const r = form.querySelector('input[name="format"][value="' + b.dataset.switch + '"]');
+      r.checked = true;
+      sync(r);
+      form.requestSubmit();
+    }));
+  })();
+</script>
+</body>
+</html>

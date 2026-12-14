@@ -8,6 +8,11 @@ import java.time.Duration;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import io.github.molu00.loganalyzer.locator.ErrorLocator;
+import io.github.molu00.loganalyzer.locator.LocatorResult;
+import io.github.molu00.loganalyzer.locator.LocatorTextReport;
+import io.github.molu00.loganalyzer.locator.LogText;
+import io.github.molu00.loganalyzer.locator.ScanOptions;
 
 /**
  * 程式進入點。
@@ -16,6 +21,7 @@ import java.util.Map;
  *   java -jar log-analyzer.jar generate [輸出資料夾]
  *   java -jar log-analyzer.jar analyze &lt;Log 檔&gt; [--maintenance 維修公告.csv] [--window 分鐘] [--min 筆數] [--kb 知識庫.csv] [--out 報告.md]
  *   java -jar log-analyzer.jar user &lt;Log 檔&gt; &lt;使用者 ID&gt; [--kb 知識庫.csv] [--out 紀錄.md]
+ *   java -jar log-analyzer.jar locate &lt;Log 檔&gt; [--format java|linux] [--package 套件] [--context 行數]
  */
 public class Main {
 
@@ -36,6 +42,7 @@ public class Main {
                     io.github.molu00.loganalyzer.web.WebApp.class, java.util.Arrays.copyOfRange(args, 1, args.length));
             case "analyze" -> analyze(args);
             case "user" -> user(args);
+            case "locate" -> locate(args);
             default -> printUsage();
         }
     }
@@ -83,6 +90,21 @@ public class Main {
         }
     }
 
+    /** Log 錯誤定位：找出錯誤、合併相同錯誤，並印出前後文。 */
+    private static void locate(String[] args) throws Exception {
+        if (args.length < 2) {
+            printUsage();
+            return;
+        }
+        Map<String, String> opts = options(args, 2);
+        String text = LogText.decode(Files.readAllBytes(Path.of(args[1])));
+        LocatorResult result = ErrorLocator.withDefaultFormats().locate(text,
+                opts.getOrDefault("--format", "java"),
+                ScanOptions.ofPackages(opts.getOrDefault("--package", "")),
+                Integer.parseInt(opts.getOrDefault("--context", "3")));
+        new LocatorTextReport(System.out).print(result);
+    }
+
     /** 讀取「--名稱 值」形式的選項。 */
     private static Map<String, String> options(String[] args, int from) {
         Map<String, String> opts = new HashMap<>();
@@ -125,6 +147,10 @@ public class Main {
                   user <Log 檔> <使用者 ID> [選項]          查詢單一使用者，附上知識庫的排查建議
                       --kb <知識庫.csv>                     指定知識庫
                       --out <紀錄.md>                       輸出成 Markdown 案件排查紀錄
+                  locate <Log 檔> [選項]                    Log 錯誤定位：找出錯誤、合併計數、顯示前後文
+                      --format <java|linux>                 log 格式（預設 java）
+                      --package <套件>                      自己程式的套件，例如 com.example（標出自己程式的那一行）
+                      --context <行數>                      錯誤前後顯示幾行（預設 3，最多 10）
                 """);
     }
 }

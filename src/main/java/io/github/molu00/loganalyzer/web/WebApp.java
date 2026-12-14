@@ -4,6 +4,7 @@ import io.github.molu00.loganalyzer.KnowledgeBase;
 import io.github.molu00.loganalyzer.cases.CaseHistory;
 import io.github.molu00.loganalyzer.cases.CaseRepository;
 import io.github.molu00.loganalyzer.cases.CaseSearch;
+import io.github.molu00.loganalyzer.locator.ErrorLocator;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -41,5 +42,11 @@ public class WebApp {
     @Bean
     CaseSearch caseSearch() {
         return new CaseSearch();
+    }
+
+    /** Log 錯誤定位器：支援的格式在 ErrorLocator.defaultFormats() 裡設定。 */
+    @Bean
+    ErrorLocator errorLocator() {
+        return ErrorLocator.withDefaultFormats();
     }
 }

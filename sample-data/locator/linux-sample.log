@@ -1,0 +1,47 @@
+Dec 10 00:00:01 app-server-01 CRON[18201]: (root) CMD (/usr/local/bin/backup.sh)
+Dec 10 00:04:12 app-server-01 backup.sh[18202]: backup finished: 152 files copied, 0 errors
+Dec 10 00:10:01 app-server-01 logrotate[18240]: rotating log /var/log/trade/error.log, log does not need rotating
+Dec 10 02:14:07 app-server-01 sshd[20311]: Failed password for root from 192.0.2.45 port 52144 ssh2
+Dec 10 02:14:09 app-server-01 sshd[20311]: Failed password for root from 192.0.2.45 port 52144 ssh2
+Dec 10 02:14:12 app-server-01 sshd[20315]: Failed password for invalid user admin from 192.0.2.45 port 52201 ssh2
+Dec 10 02:14:15 app-server-01 sshd[20318]: Failed password for root from 192.0.2.46 port 40022 ssh2
+Dec 10 02:14:18 app-server-01 sshd[20318]: Failed password for root from 192.0.2.46 port 40022 ssh2
+Dec 10 02:14:21 app-server-01 sshd[20321]: Failed password for invalid user admin from 192.0.2.46 port 40107 ssh2
+Dec 10 02:30:01 app-server-01 CRON[20410]: (root) CMD (/usr/lib/sysstat/sa1 1 1)
+Dec 10 03:00:00 app-server-01 systemd[1]: Starting report-batch.service - Monthly Report Batch...
+Dec 10 03:00:00 app-server-01 systemd[1]: Started report-batch.service - Monthly Report Batch.
+Dec 10 03:20:41 app-server-01 kernel: [583214.112233] java invoked oom-killer: gfp_mask=0x140cca(GFP_HIGHUSER_MOVABLE|__GFP_COMP), order=0, oom_score_adj=0
+Dec 10 03:20:41 app-server-01 kernel: [583214.112901] Out of memory: Killed process 7781 (java) total-vm:8123456kB, anon-rss:3998720kB, file-rss:0kB, shmem-rss:0kB, UID:1001 pgtables:8432kB oom_score_adj:0
+Dec 10 03:20:41 app-server-01 kernel: [583214.140552] oom_reaper: reaped process 7781 (java), now anon-rss:0kB, file-rss:0kB, shmem-rss:0kB
+Dec 10 03:20:41 app-server-01 systemd[1]: report-batch.service: A process of this unit has been killed by the OOM killer.
+Dec 10 03:20:41 app-server-01 systemd[1]: report-batch.service: Main process exited, code=killed, status=9/KILL
+Dec 10 03:20:41 app-server-01 systemd[1]: report-batch.service: Failed with result 'oom-kill'.
+Dec 10 03:20:41 app-server-01 systemd[1]: report-batch.service: Consumed 14min 2.113s CPU time.
+Dec 10 06:00:01 app-server-01 CRON[23011]: (root) CMD (/usr/local/bin/cleanup-tmp.sh)
+Dec 10 06:00:02 app-server-01 cleanup-tmp.sh[23012]: removed 38 files from /tmp/trade-export
+Dec 10 08:55:00 app-server-01 systemd[1]: Starting trade-service.service - Trade Service...
+Dec 10 08:59:58 app-server-01 systemd[1]: Started trade-service.service - Trade Service.
+Dec 10 09:00:10 app-server-01 systemd[1]: Starting quote-cache.service - Quote Cache Service...
+Dec 10 09:00:11 app-server-01 quote-cache[9120]: Error: unable to bind 0.0.0.0:6380: address already in use
+Dec 10 09:00:11 app-server-01 systemd[1]: quote-cache.service: Main process exited, code=exited, status=1/FAILURE
+Dec 10 09:00:11 app-server-01 systemd[1]: quote-cache.service: Failed with result 'exit-code'.
+Dec 10 09:00:11 app-server-01 systemd[1]: Failed to start quote-cache.service - Quote Cache Service.
+Dec 10 09:15:00 app-server-01 sshd[9301]: Accepted publickey for opsuser from 198.51.100.20 port 51022 ssh2: ED25519 SHA256:EXAMPLEKEYONLYFORDEMO
+Dec 10 09:15:00 app-server-01 systemd-logind[640]: New session 412 of user opsuser.
+Dec 10 09:30:12 app-server-01 dockerd[902]: time="2026-12-10T09:30:12.441+08:00" level=info msg="Container started" container=quote-agent
+Dec 10 09:31:05 app-server-01 dockerd[902]: time="2026-12-10T09:31:05.118+08:00" level=error msg="Handler for POST /v1.43/containers/create returned error: pull access denied for example/quote-cache, repository does not exist or may require 'docker login'"
+Dec 10 10:12:33 app-server-01 kernel: [608126.552410] quote-agent[3021]: segfault at 0 ip 000055d1c2a3b4c5 sp 00007ffd5e6f7a80 error 4 in quote-agent[55d1c2a00000+3b000]
+Dec 10 10:12:33 app-server-01 systemd[1]: Started systemd-coredump@3-30211-0.service - Process Core Dump (PID 30211/UID 0).
+Dec 10 10:30:58 app-server-01 nginx[1502]: 2026/12/10 10:30:58 [error] 1503#1503: *4521 connect() failed (111: Connection refused) while connecting to upstream, client: 198.51.100.23, server: trade.example.com, request: "GET /api/orders HTTP/1.1", upstream: "http://127.0.0.1:8080/api/orders"
+Dec 10 10:31:02 app-server-01 nginx[1502]: 2026/12/10 10:31:02 [error] 1503#1503: *4533 connect() failed (111: Connection refused) while connecting to upstream, client: 198.51.100.31, server: trade.example.com, request: "GET /api/accounts/balance HTTP/1.1", upstream: "http://127.0.0.1:8080/api/accounts/balance"
+Dec 10 10:31:07 app-server-01 nginx[1502]: 2026/12/10 10:31:07 [error] 1504#1504: *4540 connect() failed (111: Connection refused) while connecting to upstream, client: 198.51.100.23, server: trade.example.com, request: "GET /api/orders HTTP/1.1", upstream: "http://127.0.0.1:8080/api/orders"
+Dec 10 11:00:01 app-server-01 CRON[31002]: (root) CMD (/usr/lib/sysstat/sa1 1 1)
+Dec 10 13:05:44 app-server-01 kernel: [618427.004211] blk_update_request: I/O error, dev sdb, sector 1953124 op 0x0:(READ) flags 0x0 phys_seg 1 prio class 0
+Dec 10 14:00:03 app-server-01 settlement[33410]: write /data/settlement/20261210.csv failed: No space left on device
+Dec 10 14:00:04 app-server-01 settlement[33410]: write /data/settlement/20261210.tmp failed: No space left on device
+Dec 10 14:00:05 app-server-01 systemd[1]: settlement.service: Deactivated successfully.
+Dec 10 15:00:00 app-server-01 systemd[1]: Starting sysstat-collect.service - system activity accounting tool...
+Dec 10 15:00:00 app-server-01 systemd[1]: sysstat-collect.service: Main process exited, code=exited, status=0/SUCCESS
+Dec 10 15:00:00 app-server-01 systemd[1]: sysstat-collect.service: Deactivated successfully.
+Dec 10 17:30:01 app-server-01 sudo[34120]:  opsuser : TTY=pts/0 ; PWD=/home/opsuser ; USER=root ; COMMAND=/usr/bin/systemctl restart quote-cache
+Dec 10 17:30:01 app-server-01 sudo[34120]: pam_unix(sudo:auth): authentication failure; logname=opsuser uid=1001 euid=0 tty=/dev/pts/0 ruser=opsuser rhost=  user=opsuser
