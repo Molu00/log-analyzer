@@ -69,5 +69,5 @@ java -jar target/log-analyzer.jar web      # 開啟網頁 http://localhost:8080
 ## 完成後
 
 1. 在**提交之前**執行 `/security-review`（它檢查尚未提交的改動），把發現的問題與處理方式整理給使用者。
-2. 更新 README 與 `docs/requirements.md` 中受影響的說明；畫面有變動時更新截圖。
+2. 更新 README 與 `docs/requirements.md` 中受影響的說明；畫面有變動時更新截圖。需求有增減時，依 `requirements-docs` skill 一併更新訪談紀錄與需求確認書。
 3. **推送到 GitHub 之前，先列出改了什麼給使用者確認**，確認後才推送。

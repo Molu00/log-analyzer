@@ -172,6 +172,9 @@ mvn test
 ## 文件
 
 - 需求規格：[docs/requirements.md](docs/requirements.md)
+- 需求訪談紀錄：[docs/interview.md](docs/interview.md)（含業務流程圖）
+- 需求確認書：[docs/requirements-confirmation.md](docs/requirements-confirmation.md)（逐項附畫面）
+- 需求文件的格式與撰寫規則：[.claude/skills/requirements-docs](.claude/skills/requirements-docs/SKILL.md)（讓 AI 每次產生的文件格式一致）
 - 維運知識庫：[sample-data/knowledge-base.csv](sample-data/knowledge-base.csv)（可用 Excel 編輯）
 - 範例案件：[sample-data/cases.csv](sample-data/cases.csv)（皆為虛構）
 - Log 錯誤定位器範例：[Java 應用程式 log](sample-data/locator/java-sample.log)、[Linux 系統 log](sample-data/locator/linux-sample.log)（皆為虛構）
