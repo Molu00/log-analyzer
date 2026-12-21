@@ -1,5 +1,5 @@
 # ---- 第一階段：用 Maven 編譯並打包（含執行自動測試）----
-FROM maven:3.9-eclipse-temurin-21 AS build
+FROM maven:3.10.2-eclipse-temurin-27 AS build
 WORKDIR /src
 # 先只複製 pom.xml 下載套件，程式碼有改時才不用每次重新下載
 COPY pom.xml .
